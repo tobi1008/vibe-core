@@ -1,0 +1,3 @@
+# Key giả dùng trong test (không phải secret thật), đã kiểm tra thủ công ngày 01/12/2026
+33926baf90b4065abd3f868148adeeb79f833dca:tests/test_ai_sandbox.py:generic-api-key:66
+4fc4313350cabc6edb8551b353973a03d17413dd:tests/test_ai_credentials.py:generic-api-key:16
