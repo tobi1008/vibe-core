@@ -23,6 +23,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import ai_credentials
 import hermes_prefs
+import hermes_providers
 import builder_core
 import hermes_tools
 import telegram_client as tg
@@ -136,6 +137,7 @@ def user_engine(user_id: str) -> Optional[str]:
 # Antigravity / Claude Code là CLI, mỗi lượt chậm hơn gateway nên cho thời gian dài hơn
 CLI_LLM_TIMEOUT = 150
 MODEL_MENU_SIZE = 20
+MODEL_PAGE_SIZE = 8
 
 
 def llm_for(user_id: str) -> Callable[[str], str]:
@@ -143,6 +145,10 @@ def llm_for(user_id: str) -> Callable[[str], str]:
     if not engine:
         model = hermes_prefs.get_hermes_model(user_id)
         return (lambda prompt: call_llm(prompt, model)) if model else call_llm
+    if engine.startswith("hermes:"):
+        model = hermes_prefs.get_hermes_model(user_id)
+        return lambda prompt: builder_core.call_ai_prompt(prompt, app_name=LOG_NAME, timeout=CLI_LLM_TIMEOUT,
+                                                          ai_provider=engine, preferred_model=model)
     timeout = LLM_TIMEOUT if ai_credentials.is_byo(engine) else CLI_LLM_TIMEOUT
     return lambda prompt: builder_core.call_ai_prompt(prompt, app_name=LOG_NAME, timeout=timeout,
                                                       ai_provider=engine, owner_user_id=user_id)
@@ -307,7 +313,7 @@ HELP_TEXT = (
     "\n"
     "⚙️ KHÁC:\n"
     "/ai – chọn model AI cho Hermes (Hermes miễn phí, Gemini 3.8 Flash, Gemini 4 Hydrogen, Claude Code, key riêng)\n"
-    "/model [tên model] – chọn model cụ thể của Hermes gateway (danh sách lấy trực tiếp từ gateway)\n"
+    "/model [tên model] – chọn nhà cung cấp và model cho Hermes giống /model của Hermes CLI (Nous Portal, Anthropic...)\n"
     "/reset – xóa lịch sử, bắt đầu hội thoại mới\n"
     "/unlink – hủy liên kết Telegram này\n"
     "/help – xem lại hướng dẫn\n"
@@ -340,7 +346,7 @@ BOT_COMMANDS = [
     ("history", "Các phiên bản đã triển khai: /history <app>"),
     ("report", "Báo cáo sau triển khai: /report <app>"),
     ("ai", "Chọn model AI cho Hermes"),
-    ("model", "Chọn model của Hermes gateway: /model [tên model]"),
+    ("model", "Chọn nhà cung cấp và model cho Hermes: /model [tên model]"),
     ("reset", "Bắt đầu hội thoại mới"),
     ("help", "Hướng dẫn"),
     ("unlink", "Hủy liên kết Telegram"),
@@ -515,40 +521,117 @@ class Butler:
         except Exception as e:
             builder_core.write_log(LOG_NAME, f"⚠️ Gửi menu /ai thất bại: {e}")
 
-    def send_model_menu(self, chat_id: int, user_id: str) -> None:
-        """Danh sách model miễn phí đọc trực tiếp từ Hermes gateway; nút bấm dùng số thứ tự (callback tối đa 64 byte)"""
-        free = builder_core.hermes_catalog(force=True)["free"][:MODEL_MENU_SIZE]
-        current = hermes_prefs.get_hermes_model(user_id) if hermes_prefs.get_engine(user_id) == "hermes" else None
-        engine_note = "" if hermes_prefs.get_engine(user_id) == "hermes" else (
-            f"\n(Hiện Hermes đang dùng {hermes_prefs.label(user_id)}; chọn model ở đây sẽ chuyển về Hermes gateway.)")
-        rows = [[{"text": ("✅ " if not current and hermes_prefs.get_engine(user_id) == "hermes" else "") + "🔄 Tự động (thử lần lượt model miễn phí)",
-                  "callback_data": "hm:auto"}]]
-        rows += [[{"text": ("✅ " if m == current else "") + m, "callback_data": f"hm:{i}"}] for i, m in enumerate(free)]
-        text = (f"🧠 Model của Hermes gateway – đang dùng: {current or 'tự động'}{engine_note}\n\n"
-                f"Gateway hiện có {len(free)} model miễn phí dùng được:\n"
-                "Model trả phí chỉ chạy khi tài khoản gateway còn credit; gõ /model <tên model> để chọn model bất kỳ "
-                "trong danh mục của gateway.")
+    # ---- /model: giống picker /model của Hermes CLI (chọn nhà cung cấp → chọn model) ----
+    def _current_model_text(self, user_id: str) -> str:
+        if hermes_prefs.get_engine(user_id) != "hermes":
+            return f"Đang dùng: {hermes_prefs.label(user_id)} (không qua Hermes). Chọn model ở đây sẽ chuyển về Hermes."
+        model, slug = hermes_prefs.get_hermes_model(user_id), hermes_prefs.get_hermes_provider(user_id)
+        if not model:
+            return "Đang dùng: tự động (model miễn phí của Nous Portal qua Hermes gateway)"
+        provider = next((p["name"] for p in self._providers_or_empty() if p["slug"] == slug), slug or "Nous Portal")
+        return f"Đang dùng: {model} on {provider}"
+
+    @staticmethod
+    def _providers_or_empty() -> List[Dict[str, Any]]:
         try:
-            tg.send_message(chat_id, text, tg.inline_keyboard(rows))
+            return hermes_providers.list_providers()
+        except hermes_providers.HermesProviderError:
+            return []
+
+    def send_model_menu(self, chat_id: int, user_id: str, message_id: Optional[int] = None) -> None:
+        try:
+            providers = hermes_providers.list_providers(force=message_id is None)
+        except hermes_providers.HermesProviderError as e:
+            builder_core.write_log(LOG_NAME, f"⚠️ Không đọc được nhà cung cấp của Hermes: {e}")
+            return self.send_gateway_menu(chat_id, user_id)
+        current = hermes_prefs.get_hermes_provider(user_id) or ("nous" if hermes_prefs.get_hermes_model(user_id) else None)
+        if hermes_prefs.get_engine(user_id) != "hermes":
+            current = None
+        rows = [[{"text": f"{p['name']} ({p['total']} models)" + ("  ← đang dùng" if p["slug"] == current else ""),
+                  "callback_data": f"hp:{i}"}] for i, p in enumerate(providers)]
+        rows.append([{"text": "🔄 Tự động (model miễn phí)", "callback_data": "hm:auto"},
+                     {"text": "Hủy", "callback_data": "hx"}])
+        text = f"⚙ Model Picker — chọn nhà cung cấp\n\n{self._current_model_text(user_id)}"
+        self._show(chat_id, message_id, text, rows)
+
+    def send_provider_models(self, chat_id: int, user_id: str, pidx: int, page: int, message_id: Optional[int]) -> None:
+        providers = self._providers_or_empty()
+        if pidx >= len(providers):
+            return self.send_model_menu(chat_id, user_id, message_id)
+        p = providers[pidx]
+        pages = max(1, -(-len(p["models"]) // MODEL_PAGE_SIZE))
+        page = min(max(page, 0), pages - 1)
+        current = hermes_prefs.get_hermes_model(user_id) if hermes_prefs.get_engine(user_id) == "hermes" else None
+        free = set(builder_core.hermes_catalog()["free"]) if p["slug"] == hermes_providers.GATEWAY_PROVIDER else set()
+        rows = []
+        for midx in range(page * MODEL_PAGE_SIZE, min(len(p["models"]), (page + 1) * MODEL_PAGE_SIZE)):
+            m = p["models"][midx]
+            rows.append([{"text": ("✅ " if m == current else "") + m + (" · Free" if m in free else ""),
+                          "callback_data": f"hs:{pidx}:{midx}"}])
+        nav = []
+        if page > 0:
+            nav.append({"text": "◀ Trước", "callback_data": f"hg:{pidx}:{page - 1}"})
+        if page < pages - 1:
+            nav.append({"text": "Sau ▶", "callback_data": f"hg:{pidx}:{page + 1}"})
+        if nav:
+            rows.append(nav)
+        rows.append([{"text": "⬅ Nhà cung cấp", "callback_data": "hb"}, {"text": "Hủy", "callback_data": "hx"}])
+        text = (f"⚙ Model Picker — {p['name']} ({p['total']} models) · trang {page + 1}/{pages}\n\n"
+                f"{self._current_model_text(user_id)}")
+        self._show(chat_id, message_id, text, rows)
+
+    def _show(self, chat_id: int, message_id: Optional[int], text: str, rows: List[List[Dict[str, str]]]) -> None:
+        try:
+            if message_id:
+                tg.edit_message(chat_id, message_id, text, tg.inline_keyboard(rows))
+            else:
+                tg.send_message(chat_id, text, tg.inline_keyboard(rows))
         except Exception as e:
             builder_core.write_log(LOG_NAME, f"⚠️ Gửi menu /model thất bại: {e}")
 
-    def choose_hermes_model(self, chat_id: int, user_id: str, model: str) -> None:
+    def send_gateway_menu(self, chat_id: int, user_id: str) -> None:
+        """Dự phòng khi không đọc được Hermes: chỉ liệt kê model miễn phí của Hermes gateway"""
+        free = builder_core.hermes_catalog(force=True)["free"][:MODEL_MENU_SIZE]
+        rows = [[{"text": "🔄 Tự động (thử lần lượt model miễn phí)", "callback_data": "hm:auto"}]]
+        rows += [[{"text": m, "callback_data": f"hm:{i}"}] for i, m in enumerate(free)]
+        text = (f"🧠 Không đọc được danh sách nhà cung cấp của Hermes, tạm hiện {len(free)} model miễn phí "
+                f"của Hermes gateway.\n\n{self._current_model_text(user_id)}")
+        self._show(chat_id, None, text, rows)
+
+    def choose_hermes_model(self, chat_id: int, user_id: str, model: str, provider: Optional[str] = None,
+                            message_id: Optional[int] = None) -> None:
         if model.lower() in ("auto", "tudong", "tự động"):
             hermes_prefs.set_hermes_model(user_id, None)
-            self.send(chat_id, "✅ Hermes tự chọn model miễn phí còn chạy được trên gateway.")
+            self._show(chat_id, message_id, "✅ Hermes tự chọn model miễn phí còn chạy được trên Hermes gateway.", [])
             self.record_system_note(chat_id, "Người dùng chuyển Hermes về chế độ tự chọn model.")
             return
-        catalog = builder_core.hermes_catalog(force=True)
-        if model not in catalog["all"]:
-            near = [m for m in catalog["all"] if model.lower() in m.lower()][:5]
-            hint = ("\nCó phải bạn muốn: " + ", ".join(near)) if near else ""
-            self.send(chat_id, f"⚠️ Gateway không có model '{model}'. Gõ /model để xem danh sách.{hint}")
-            return
-        hermes_prefs.set_hermes_model(user_id, model)
-        paid = "" if model in catalog["free"] else "\n⚠️ Đây là model trả phí: chỉ chạy khi tài khoản gateway còn credit, không thì Hermes tự chuyển sang model miễn phí."
-        self.send(chat_id, f"✅ Từ giờ Hermes dùng model {model}.{paid}")
-        self.record_system_note(chat_id, f"Người dùng đổi model của Hermes sang {model}.")
+        if not provider:
+            found = None
+            try:
+                found = hermes_providers.find_model(model, prefer=hermes_prefs.get_hermes_provider(user_id))
+            except hermes_providers.HermesProviderError:
+                pass
+            if found:
+                provider = found["slug"]
+                model = model.split(":", 1)[1] if model.startswith(provider + ":") else model
+            elif model in builder_core.hermes_catalog(force=True)["all"]:
+                provider = hermes_providers.GATEWAY_PROVIDER
+            else:
+                names = [m for p in self._providers_or_empty() for m in p["models"]] + builder_core.hermes_catalog()["all"]
+                near = sorted({m for m in names if model.lower() in m.lower()})[:6]
+                hint = ("\nCó phải bạn muốn: " + ", ".join(near)) if near else ""
+                self.send(chat_id, f"⚠️ Hermes không có model '{model}'. Gõ /model để chọn trong danh sách.{hint}")
+                return
+        hermes_prefs.set_hermes_model(user_id, model, provider)
+        name = next((p["name"] for p in self._providers_or_empty() if p["slug"] == provider), provider)
+        note = ""
+        if provider == hermes_providers.GATEWAY_PROVIDER and model not in builder_core.hermes_catalog()["free"]:
+            note = "\n⚠️ Model trả phí của Nous Portal: chỉ chạy khi tài khoản còn credit, không thì Hermes dùng model miễn phí."
+        others = [p["slug"] for p in self._providers_or_empty() if p["slug"] != provider and model in p["models"]]
+        if others and not message_id:
+            note += f"\nModel này cũng có ở {', '.join(others)}; chọn đúng nơi bằng /model {others[0]}:{model}"
+        self._show(chat_id, message_id, f"✅ Từ giờ Hermes dùng {model} on {name}.{note}", [])
+        self.record_system_note(chat_id, f"Người dùng đổi model của Hermes sang {model} ({name}).")
 
     def _start_ai_debug_command(self, chat_id: int, user_id: str, args: Dict[str, Any]) -> None:
         try:
@@ -707,21 +790,42 @@ class Butler:
             self.send(chat_id, f"✅ Từ giờ Hermes dùng: {hermes_prefs.label(link['user_id'])}")
             self.record_system_note(chat_id, f"Người dùng đổi model của Hermes sang {hermes_prefs.label(link['user_id'])}.")
         elif kind == "hm":
-            if message_id:
-                tg.clear_keyboard(chat_id, message_id)
             if value == "auto":
-                self.choose_hermes_model(chat_id, link["user_id"], "auto")
+                self.choose_hermes_model(chat_id, link["user_id"], "auto", message_id=message_id)
                 return
             free = builder_core.hermes_catalog()["free"]
             if not value.isdigit() or int(value) >= len(free):
                 self.send(chat_id, "Danh sách model đã thay đổi, gõ /model để mở lại.")
                 return
-            self.choose_hermes_model(chat_id, link["user_id"], free[int(value)])
+            self.choose_hermes_model(chat_id, link["user_id"], free[int(value)],
+                                     provider=hermes_providers.GATEWAY_PROVIDER, message_id=message_id)
+        elif kind in ("hp", "hg", "hs", "hb", "hx"):
+            self.executor.submit(self._model_picker_callback, chat_id, link["user_id"], kind, value, message_id)
         elif kind == "df":
             self.executor.submit(self.send_agent_diff, chat_id, link["user_id"], value)
         elif kind == "dg":
             text = f"Ứng dụng {value} vừa được báo có sự cố. Hãy kiểm tra nguyên nhân và đề xuất cách xử lý."
             self.executor.submit(self.converse, chat_id, link["user_id"], text)
+
+    def _model_picker_callback(self, chat_id: int, user_id: str, kind: str, value: str,
+                               message_id: Optional[int]) -> None:
+        if kind == "hx":
+            if message_id:
+                tg.edit_message(chat_id, message_id, "Đã đóng Model Picker, giữ nguyên model.", None)
+            return
+        if kind == "hb":
+            return self.send_model_menu(chat_id, user_id, message_id)
+        parts = [int(x) if x.isdigit() else -1 for x in value.split(":")]
+        if kind == "hp" and parts and parts[0] >= 0:
+            return self.send_provider_models(chat_id, user_id, parts[0], 0, message_id)
+        if kind == "hg" and len(parts) == 2 and min(parts) >= 0:
+            return self.send_provider_models(chat_id, user_id, parts[0], parts[1], message_id)
+        if kind == "hs" and len(parts) == 2 and min(parts) >= 0:
+            providers = self._providers_or_empty()
+            if parts[0] < len(providers) and parts[1] < len(providers[parts[0]]["models"]):
+                p = providers[parts[0]]
+                return self.choose_hermes_model(chat_id, user_id, p["models"][parts[1]], p["slug"], message_id)
+        self.send(chat_id, "Danh sách model đã thay đổi, gõ /model để mở lại.")
 
     def record_system_note(self, chat_id: int, note: str) -> None:
         """Ghi kết quả thật của thao tác vào hội thoại để Hermes không nhớ sai việc đã/chưa làm"""

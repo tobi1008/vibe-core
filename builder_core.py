@@ -12,6 +12,7 @@ from dotenv import load_dotenv
 import ai_credentials
 import ai_sandbox
 import byo_ai
+import hermes_providers
 import network_policy
 import node_image_cleanup
 import package_limits
@@ -321,6 +322,22 @@ def run_hermes_prompt(prompt: str, app_name: str = "system", timeout: int = 90, 
 
     raise Exception(f"Tất cả các Model Hermes đều không phản hồi: {last_err}")
 
+def run_hermes_provider_prompt(slug: str, model: Optional[str], prompt: str, app_name: str = "system",
+                               timeout: int = 90) -> str:
+    """Model user chọn bằng /model trên Telegram (provider của Hermes Agent). Nous đi qua Hermes proxy;
+    nhà cung cấp khác gọi thẳng bằng thông tin đăng nhập của Hermes. Lỗi thì dùng model miễn phí của gateway."""
+    if slug == hermes_providers.GATEWAY_PROVIDER or not model:
+        return run_hermes_prompt(prompt, app_name=app_name, timeout=timeout, preferred_model=model)
+    try:
+        write_log(app_name, f"🤖 [Hermes AI] Đang gửi yêu cầu tới {slug} / {model}...")
+        reply = hermes_providers.complete(slug, model, prompt, timeout=timeout).strip()
+        write_log(app_name, f"✅ [Hermes AI] {slug} / {model} phản hồi thành công!")
+        return reply
+    except Exception as e:
+        write_log(app_name, f"⚠️ [Hermes AI] {e}. Chuyển sang model miễn phí của Hermes gateway...")
+        return run_hermes_prompt(prompt, app_name=app_name, timeout=timeout)
+
+
 def run_hermes_json(prompt: str, app_name: str = "system", timeout: int = 90, preferred_model: Optional[str] = None, max_models: Optional[int] = None) -> dict:
     """
     Gọi Hermes API và bóc tách dữ liệu JSON an toàn từ kết quả trả về.
@@ -488,6 +505,9 @@ def call_ai_json(
     """
     if ai_credentials.is_byo(ai_provider):
         return parse_ai_json(run_byo_prompt(prompt, ai_provider, app_name, owner_user_id, timeout or 120))
+    if (ai_provider or "").startswith("hermes:"):
+        return parse_ai_json(run_hermes_provider_prompt(ai_provider.split(":", 1)[1], preferred_model, prompt,
+                                                        app_name, timeout or 90))
     provider = (ai_provider or "agy").lower().strip()
     if provider in ["claude", "claude-code", "anthropic"]:
         to = timeout or 90
@@ -520,6 +540,8 @@ def call_ai_prompt(
     """
     if ai_credentials.is_byo(ai_provider):
         return run_byo_prompt(prompt, ai_provider, app_name, owner_user_id, timeout or 120)
+    if (ai_provider or "").startswith("hermes:"):
+        return run_hermes_provider_prompt(ai_provider.split(":", 1)[1], preferred_model, prompt, app_name, timeout or 90)
     provider = (ai_provider or "agy").lower().strip()
     if provider in ["claude", "claude-code", "anthropic"]:
         to = timeout or 90

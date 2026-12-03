@@ -346,31 +346,81 @@ CATALOG = {"all": ["stepfun/step-3.7-flash:free", "acme/chat-mini:free", "z-ai/g
            "free": ["stepfun/step-3.7-flash:free", "acme/chat-mini:free"]}
 
 
-def test_model_menu_lists_free_models_from_gateway(env, monkeypatch):
+PROVIDERS = [
+    {"slug": "nous", "name": "Nous Portal", "models": ["stepfun/step-3.7-flash:free", "z-ai/glm-5.4"], "total": 2},
+    {"slug": "anthropic", "name": "Anthropic", "models": [f"claude-{i}" for i in range(10)], "total": 10},
+]
+
+
+@pytest.fixture
+def picker(env, monkeypatch):
     link(111, "u-alice")
     monkeypatch.setattr(hermes_butler.builder_core, "hermes_catalog", lambda force=False: CATALOG)
+    monkeypatch.setattr(hermes_butler.hermes_providers, "list_providers", lambda force=False: PROVIDERS)
+    edits = []
+    monkeypatch.setattr(telegram_client, "edit_message",
+                        lambda chat_id, message_id, text, reply_markup=None: edits.append((text, reply_markup)))
+    return edits
+
+
+def buttons(markup):
+    return [b for row in markup["inline_keyboard"] for b in row]
+
+
+def test_model_picker_like_hermes_cli(env, picker):
+    """/model hiện nhà cung cấp như Hermes CLI, chọn nhà cung cấp rồi chọn model (có phân trang)"""
     env["bot"].handle_message(private_message(111, "/model"))
     _, text, markup = env["sent"][-1]
-    buttons = [b[0] for b in markup["inline_keyboard"]]
-    assert [b["callback_data"] for b in buttons] == ["hm:auto", "hm:0", "hm:1"]
-    assert buttons[2]["text"] == "acme/chat-mini:free" and "2 model miễn phí" in text
-    env["bot"].handle_callback(callback(111, "hm:1"))
-    assert hermes_prefs.get_engine("u-alice") == "hermes"
-    assert hermes_prefs.get_hermes_model("u-alice") == "acme/chat-mini:free"
-    assert hermes_prefs.label("u-alice") == "Hermes – acme/chat-mini:free"
+    assert text.startswith("⚙ Model Picker") and "tự động" in text
+    assert [b["text"] for b in buttons(markup)][:2] == ["Nous Portal (2 models)", "Anthropic (10 models)"]
+    env["bot"].handle_callback(callback(111, "hp:1"))
+    text, markup = picker[-1]
+    labels = [b["callback_data"] for b in buttons(markup)]
+    assert "trang 1/2" in text and labels[:8] == [f"hs:1:{i}" for i in range(8)] and "hg:1:1" in labels
+    env["bot"].handle_callback(callback(111, "hg:1:1"))
+    assert [b["callback_data"] for b in buttons(picker[-1][1])][:2] == ["hs:1:8", "hs:1:9"]
+    env["bot"].handle_callback(callback(111, "hs:1:9"))
+    assert hermes_prefs.get_hermes_provider("u-alice") == "anthropic" and hermes_prefs.get_hermes_model("u-alice") == "claude-9"
+    assert hermes_prefs.provider_for("u-alice") == "hermes:anthropic"
+    assert "claude-9 on Anthropic" in picker[-1][0]
+    env["bot"].handle_message(private_message(111, "/model"))
+    assert "Anthropic (10 models)  ← đang dùng" in [b["text"] for b in buttons(env["sent"][-1][2])]
 
 
-def test_model_command_with_name_and_auto(env, monkeypatch):
-    link(111, "u-alice")
-    monkeypatch.setattr(hermes_butler.builder_core, "hermes_catalog", lambda force=False: CATALOG)
+def test_model_command_with_name_and_auto(env, picker):
     hermes_prefs.set_engine("u-alice", "claude")
+    env["bot"].handle_message(private_message(111, "/model claude-3"))
+    assert hermes_prefs.get_engine("u-alice") == "hermes" and hermes_prefs.get_hermes_provider("u-alice") == "anthropic"
     env["bot"].handle_message(private_message(111, "/model z-ai/glm-5.4"))
-    assert hermes_prefs.get_engine("u-alice") == "hermes" and hermes_prefs.get_hermes_model("u-alice") == "z-ai/glm-5.4"
+    assert hermes_prefs.get_hermes_provider("u-alice") == "nous" and hermes_prefs.provider_for("u-alice") is None
     assert "trả phí" in env["sent"][-1][1]
     env["bot"].handle_message(private_message(111, "/model glm-9"))
     assert "không có model 'glm-9'" in env["sent"][-1][1] and hermes_prefs.get_hermes_model("u-alice") == "z-ai/glm-5.4"
     env["bot"].handle_message(private_message(111, "/model auto"))
-    assert hermes_prefs.get_hermes_model("u-alice") is None
+    assert hermes_prefs.get_hermes_model("u-alice") is None and hermes_prefs.get_hermes_provider("u-alice") is None
+
+
+def test_model_menu_falls_back_to_gateway_when_hermes_unreadable(env, monkeypatch):
+    link(111, "u-alice")
+    monkeypatch.setattr(hermes_butler.builder_core, "hermes_catalog", lambda force=False: CATALOG)
+
+    def broken(force=False):
+        raise hermes_butler.hermes_providers.HermesProviderError("không tìm thấy Python của Hermes")
+    monkeypatch.setattr(hermes_butler.hermes_providers, "list_providers", broken)
+    env["bot"].handle_message(private_message(111, "/model"))
+    _, text, markup = env["sent"][-1]
+    assert "2 model miễn phí" in text and [b["callback_data"] for b in buttons(markup)] == ["hm:auto", "hm:0", "hm:1"]
+    env["bot"].handle_callback(callback(111, "hm:1"))
+    assert hermes_prefs.get_hermes_model("u-alice") == "acme/chat-mini:free"
+
+
+def test_provider_model_is_used_for_chat(env, monkeypatch):
+    calls = []
+    monkeypatch.setattr(hermes_butler.builder_core, "call_ai_prompt",
+                        lambda prompt, **kw: calls.append((kw["ai_provider"], kw["preferred_model"])) or "{}")
+    hermes_prefs.set_hermes_model("u-alice", "claude-9", "anthropic")
+    hermes_butler.llm_for("u-alice")("xin chào")
+    assert calls == [("hermes:anthropic", "claude-9")]
 
 
 def test_chosen_hermes_model_is_used_for_chat(env, monkeypatch):

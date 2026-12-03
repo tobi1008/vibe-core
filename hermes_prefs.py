@@ -6,7 +6,8 @@ Model AI mà Hermes dùng cho từng người dùng trên Telegram (chọn bằn
 - hydrogen : Gemini 4 Hydrogen (qua Antigravity)
 - claude   : Claude Code
 - key      : API key riêng mặc định của user (OpenAI / Anthropic / Gemini / OpenAI-compatible)
-Với engine hermes, user chọn được model cụ thể của gateway bằng lệnh /model (lưu ở hermes_model).
+Với engine hermes, user chọn nhà cung cấp và model của Hermes Agent bằng lệnh /model giống Hermes CLI
+(lưu ở hermes_provider + hermes_model): nous đi qua Hermes proxy, nhà cung cấp khác qua hermes_providers.
 Áp dụng cho phần trò chuyện (điều phối công cụ) và chẩn đoán /debug. AI Debug chế độ Agent (/aidebug) chọn model riêng.
 Antigravity / Claude Code chạy bằng user vibe-ai trong thư mục trống, không có quyền vào máy chủ (ai_sandbox).
 """
@@ -71,16 +72,22 @@ def get_hermes_model(user_id: str) -> Optional[str]:
     return (_load().get(user_id) or {}).get("hermes_model") or None
 
 
-def set_hermes_model(user_id: str, model: Optional[str]) -> None:
-    """Chọn model Hermes cụ thể (None = tự động) và chuyển Hermes sang dùng gateway"""
+def get_hermes_provider(user_id: str) -> Optional[str]:
+    return (_load().get(user_id) or {}).get("hermes_provider") or None
+
+
+def set_hermes_model(user_id: str, model: Optional[str], provider: Optional[str] = None) -> None:
+    """Chọn model của Hermes (None = tự động dùng model miễn phí của gateway) và chuyển Hermes sang engine hermes"""
     with _lock:
         data = _load()
         prefs = data.setdefault(user_id, {})
         prefs["engine"] = "hermes"
+        prefs.pop("hermes_model", None)
+        prefs.pop("hermes_provider", None)
         if model:
             prefs["hermes_model"] = model
-        else:
-            prefs.pop("hermes_model", None)
+            if provider:
+                prefs["hermes_provider"] = provider
         _write(data)
 
 
@@ -88,7 +95,8 @@ def provider_for(user_id: str) -> Optional[str]:
     """Chuỗi ai_provider cho builder_core.call_ai_*: None = Hermes gateway"""
     engine = get_engine(user_id)
     if engine == "hermes":
-        return None
+        provider = get_hermes_provider(user_id)
+        return f"hermes:{provider}" if provider and provider != "nous" and get_hermes_model(user_id) else None
     if engine == "key":
         return ai_credentials.default_engine(user_id)
     return engine
@@ -102,5 +110,6 @@ def label(user_id: str) -> str:
         if cred:
             return f"Key AI riêng của bạn – {cred['provider_name']} {cred['model']}"
     if engine == "hermes" and get_hermes_model(user_id):
-        return f"Hermes – {get_hermes_model(user_id)}"
+        provider = get_hermes_provider(user_id)
+        return f"Hermes – {get_hermes_model(user_id)}" + (f" ({provider})" if provider else "")
     return ENGINES[engine]

@@ -69,7 +69,8 @@ def complete(cred: Dict[str, Any], prompt: str, timeout: int = 90, system: Optio
                                    "messages": [{"role": "user", "content": prompt}]}
         if system:
             payload["system"] = system
-        data = _post(f"{PROVIDERS['anthropic']['base_url']}/v1/messages",
+        base = (cred.get("base_url") or PROVIDERS["anthropic"]["base_url"]).rstrip("/")
+        data = _post(f"{base}/v1/messages",
                      {"x-api-key": key, "anthropic-version": ANTHROPIC_VERSION}, payload, timeout, key)
         parts = [b.get("text", "") for b in data.get("content") or [] if b.get("type") == "text"]
         if not parts:

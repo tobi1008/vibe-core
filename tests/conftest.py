@@ -154,6 +154,11 @@ def no_real_hermes_catalog(monkeypatch):
     """Không gọi /v1/models của Hermes gateway thật: dùng danh sách dự phòng HERMES_MODELS"""
     monkeypatch.setattr(builder_core, "_fetch_hermes_catalog", lambda: None)
     monkeypatch.setattr(builder_core, "_hermes_catalog", {"at": 0.0, "all": [], "free": []})
+    import hermes_providers
+    monkeypatch.setattr(hermes_providers, "HERMES_PYTHON", "/nonexistent/hermes-python")
+    monkeypatch.setattr(hermes_providers, "CACHE_FILE", "/nonexistent/hermes_providers.json")
+    monkeypatch.setattr(hermes_providers, "_providers", {"at": 0.0, "rows": []})
+    monkeypatch.setattr(hermes_providers, "_credentials", {})
 
 
 @pytest.fixture

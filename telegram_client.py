@@ -143,6 +143,17 @@ def answer_callback(callback_id: str, text: str = "") -> None:
         pass
 
 
+def edit_message(chat_id: int, message_id: int, text: str, reply_markup: Optional[Dict[str, Any]] = None) -> None:
+    """Sửa nội dung một tin đã gửi (menu nhiều bước như /model); lỗi thì gửi tin mới"""
+    payload: Dict[str, Any] = {"chat_id": chat_id, "message_id": message_id, "text": redact_secrets(text)[:MAX_MESSAGE_CHARS],
+                               "disable_web_page_preview": True, "reply_markup": reply_markup or {"inline_keyboard": []}}
+    try:
+        _call("editMessageText", payload, timeout=10)
+    except Exception as e:
+        if "not modified" not in str(e):
+            send_message(chat_id, text, reply_markup)
+
+
 def clear_keyboard(chat_id: int, message_id: int) -> None:
     """Gỡ nút bấm khỏi tin đã gửi để không bấm duyệt lần hai"""
     try:
