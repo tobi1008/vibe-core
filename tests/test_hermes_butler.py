@@ -128,6 +128,28 @@ def test_directory_down_means_no_access(env, monkeypatch):
     assert not user_directory.can_access("u-admin", "shop")
 
 
+def test_directory_fetch_retries_transient_5xx(monkeypatch):
+    calls = []
+
+    class Resp:
+        def __init__(self, code):
+            self.status_code = code
+
+        def json(self):
+            return {"users": [{"id": "u1"}], "projects": [{"app_name": "shop", "userId": "u1"}]}
+    codes = [500, 503, 200]
+    monkeypatch.setenv("VIBE_API_KEY", "k")
+    monkeypatch.setattr(user_directory, "RETRY_DELAY", 0)
+    monkeypatch.setattr(user_directory.requests, "get", lambda *a, **k: calls.append(1) or Resp(codes.pop(0)))
+    assert user_directory._fetch()["projects"][0]["app_name"] == "shop" and len(calls) == 3
+    codes[:] = [500, 500, 500]
+    with pytest.raises(user_directory.DirectoryUnavailable, match="HTTP 500 \\(đã thử 3 lần\\)"):
+        user_directory._fetch()
+    codes[:] = [401]
+    with pytest.raises(user_directory.DirectoryUnavailable, match="HTTP 401"):
+        user_directory._fetch()
+
+
 @pytest.mark.parametrize("app", ["blog", "../etc", "Shop App", "", None])
 def test_check_access_rejects_foreign_or_invalid_app(env, app):
     with pytest.raises(hermes_tools.ToolError):
@@ -376,6 +398,52 @@ def test_notify_sends_diagnose_button_for_app_alerts(env):
     assert markup["inline_keyboard"][0][0]["callback_data"] == "dg:shop"
 
 
+def test_alert_is_retried_when_recipients_unknown(env, monkeypatch):
+    """Frontend lỗi lúc gửi: cảnh báo không được mất, lượt sau phải báo lại"""
+    link(111, "u-alice")
+    mon = hermes_monitor.Monitor()
+    bad = {"level": "bad", "detail": "https://shop.example.com: không phân giải được tên miền"}
+    mon.update_check("shop", "http:shop", bad)
+    events = mon.update_check("shop", "http:shop", bad)
+
+    def down(force=False):
+        raise user_directory.DirectoryUnavailable("Frontend trả về HTTP 500")
+    working = user_directory.get_directory
+    monkeypatch.setattr(user_directory, "get_directory", down)
+    assert mon.notify(events) == events and env["sent"] == []
+    monkeypatch.setattr(user_directory, "get_directory", working)
+    events = mon.update_check("shop", "http:shop", bad)
+    assert [e["type"] for e in events] == ["alert"]
+    assert mon.notify(events) == [] and env["sent"][-1][0] == 111
+    assert mon.update_check("shop", "http:shop", bad) == []  # đã gửi được thì không báo lặp
+
+
+def test_recovery_is_retried_when_send_fails(env, monkeypatch):
+    link(111, "u-alice")
+    mon = hermes_monitor.Monitor()
+    bad, ok = {"level": "bad", "detail": "HTTP 502"}, {"level": "ok", "detail": "HTTP 200"}
+    mon.update_check("shop", "http:shop", bad)
+    mon.notify(mon.update_check("shop", "http:shop", bad))
+    events = mon.update_check("shop", "http:shop", ok)
+
+    def boom(*a, **k):
+        raise RuntimeError("Telegram lỗi")
+    working = hermes_monitor.tg.send_message
+    monkeypatch.setattr(hermes_monitor.tg, "send_message", boom)
+    assert mon.notify(events) == events
+    monkeypatch.setattr(hermes_monitor.tg, "send_message", working)
+    events = mon.update_check("shop", "http:shop", ok)
+    assert [e["type"] for e in events] == ["recovered"]
+
+
+def test_alert_without_linked_owner_is_not_retried(env):
+    mon = hermes_monitor.Monitor()
+    bad = {"level": "bad", "detail": "HTTP 502"}
+    mon.update_check("shop", "http:shop", bad)
+    assert mon.notify(mon.update_check("shop", "http:shop", bad)) == []
+    assert mon.update_check("shop", "http:shop", bad) == []
+
+
 def test_check_once_skips_app_being_deployed(env, monkeypatch):
     checked = []
     monkeypatch.setattr(hermes_monitor, "recently_deploying", lambda app: app == "shop")
@@ -387,12 +455,34 @@ def test_check_once_skips_app_being_deployed(env, monkeypatch):
 
 
 def test_daily_report_once_per_day(env):
+    link(111, "u-alice")
     mon = hermes_monitor.Monitor()
     morning = datetime(2026, 11, 27, 8, 5, tzinfo=hermes_monitor.TZ)
     assert not mon.daily_report_due(datetime(2026, 11, 27, 7, 0, tzinfo=hermes_monitor.TZ))
     assert mon.daily_report_due(morning)
-    mon.state["last_daily"] = "2026-11-27"
+    mon.state["daily_sent"] = {"111": "2026-11-27"}
     assert not mon.daily_report_due(morning)
+
+
+def test_daily_report_retries_chat_that_failed(env, monkeypatch):
+    """Sáng 03/12 frontend trả HTTP 500 nên báo cáo không gửi được và bị bỏ luôn cả ngày"""
+    link(111, "u-alice")
+    link(222, "u-bob")
+    mon = hermes_monitor.Monitor()
+    real = mon.daily_report_for
+
+    def flaky(user_id):
+        if user_id == "u-bob":
+            raise user_directory.DirectoryUnavailable("Frontend trả về HTTP 500")
+        return real(user_id)
+    monkeypatch.setattr(mon, "daily_report_for", flaky)
+    mon.send_daily_reports()
+    assert [m[0] for m in env["sent"]] == [111]
+    assert mon.daily_report_due(datetime.now(hermes_monitor.TZ).replace(hour=9))
+    monkeypatch.setattr(mon, "daily_report_for", real)
+    mon.send_daily_reports()
+    assert [m[0] for m in env["sent"]] == [111, 222]  # chỉ gửi lại cho chat bị lỗi
+    assert not mon.daily_report_due(datetime.now(hermes_monitor.TZ).replace(hour=9))
 
 
 def test_daily_report_content_per_user(env):
@@ -870,12 +960,12 @@ def test_test_report_goes_only_to_requester_and_keeps_schedule(env, monkeypatch)
     link(222, "u-alice")
     monkeypatch.setattr(hermes_monitor, "collect_latest", lambda apps: FRESH)
     mon = hermes_monitor.Monitor()
-    mon.state["last_daily"] = "2026-11-26"
+    mon.state["daily_sent"] = {"111": "2026-11-26"}
     assert mon.send_test_report("u-admin") == 1
     assert [m[0] for m in env["sent"]] == [111]
     assert env["sent"][0][1].startswith("🧪 Gửi thử") and "📋 Báo cáo hằng ngày" in env["sent"][0][1]
     assert "shop" not in env["sent"][0][1] and "ổ đĩa 40%" in env["sent"][0][1]
-    assert mon.state["last_daily"] == "2026-11-26" and mon.latest == {}
+    assert mon.state["daily_sent"] == {"111": "2026-11-26"} and mon.latest == {}
 
 
 def test_test_report_api(env, client, monkeypatch):

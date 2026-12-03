@@ -20,6 +20,8 @@ FRONTEND_URL = os.getenv("FRONTEND_URL", "https://vibe.quyenlt.com").rstrip("/")
 DIRECTORY_PATH = "/api/internal/telegram/directory"
 CACHE_SECONDS = 60
 REQUEST_TIMEOUT = 10
+FETCH_ATTEMPTS = 3
+RETRY_DELAY = 2  # giây, tăng dần giữa các lần thử
 
 _COMPONENT_SUFFIX = re.compile(r"-(be|fe|db|monorepo)$")
 
@@ -40,16 +42,27 @@ def _fetch() -> Dict[str, Any]:
     api_key = os.getenv("VIBE_API_KEY", "")
     if not api_key:
         raise DirectoryUnavailable("VIBE_API_KEY chưa được cấu hình")
-    try:
-        resp = requests.get(
-            f"{FRONTEND_URL}{DIRECTORY_PATH}",
-            headers={"X-API-Key": api_key},
-            timeout=REQUEST_TIMEOUT,
-        )
-    except requests.RequestException as e:
-        raise DirectoryUnavailable(f"Không kết nối được frontend: {e}") from e
-    if resp.status_code != 200:
-        raise DirectoryUnavailable(f"Frontend trả về HTTP {resp.status_code}")
+    error = ""
+    for attempt in range(FETCH_ATTEMPTS):
+        if attempt:
+            time.sleep(RETRY_DELAY * attempt)
+        try:
+            resp = requests.get(
+                f"{FRONTEND_URL}{DIRECTORY_PATH}",
+                headers={"X-API-Key": api_key},
+                timeout=REQUEST_TIMEOUT,
+            )
+        except requests.RequestException as e:
+            error = f"Không kết nối được frontend: {e}"
+            continue
+        if resp.status_code >= 500:  # lỗi tạm thời (DB của frontend khởi động chậm…): thử lại
+            error = f"Frontend trả về HTTP {resp.status_code}"
+            continue
+        if resp.status_code != 200:
+            raise DirectoryUnavailable(f"Frontend trả về HTTP {resp.status_code}")
+        break
+    else:
+        raise DirectoryUnavailable(f"{error} (đã thử {FETCH_ATTEMPTS} lần)")
     payload = resp.json()
     users = {u["id"]: u for u in payload.get("users", []) if u.get("id")}
     projects = [p for p in payload.get("projects", []) if p.get("app_name") and p.get("userId")]

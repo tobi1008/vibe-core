@@ -11,6 +11,8 @@ Mỗi ngày lúc DAILY_REPORT_HOUR giờ (GMT+7) gửi báo cáo tổng hợp.
 
 Người nhận: cảnh báo và báo cáo của app chỉ gửi cho chủ app (app không có chủ trên web thì gửi admin);
 cảnh báo VPS chỉ gửi admin. Admin không nhận tin về app của người dùng khác.
+Tin không gửi được (frontend lỗi nên không biết người nhận, Telegram lỗi) được thử lại ở lượt sau;
+báo cáo hằng ngày theo dõi riêng từng chat và thử lại tới khi gửi được trong ngày.
 Toàn bộ là mã nguồn kiểm tra theo luật, không gọi LLM; người dùng bấm "Nhờ Hermes kiểm tra" nếu muốn chẩn đoán.
 """
 
@@ -184,7 +186,7 @@ class Monitor:
         except Exception:
             data = {}
         data.setdefault("checks", {})
-        data.setdefault("last_daily", "")
+        data.setdefault("daily_sent", {})  # chat_id -> ngày đã gửi báo cáo hằng ngày
         return data
 
     def _save_state(self) -> None:
@@ -207,12 +209,12 @@ class Monitor:
 
         if level == "ok":
             if prev.get("alerted"):
-                events.append({"type": "recovered", "scope": scope, "detail": result["detail"]})
+                events.append({"type": "recovered", "scope": scope, "key": full_key, "detail": result["detail"]})
             prev.update({"fails": 0, "alerted": False})
         else:
             prev["fails"] = prev.get("fails", 0) + 1
             if prev["fails"] >= FAIL_THRESHOLD and not prev.get("alerted"):
-                events.append({"type": "alert", "scope": scope, "level": level, "detail": result["detail"]})
+                events.append({"type": "alert", "scope": scope, "key": full_key, "level": level, "detail": result["detail"]})
                 prev["alerted"] = True
 
         restarts = result.get("restarts")
@@ -246,7 +248,8 @@ class Monitor:
 
     # ---- người nhận ----
     @staticmethod
-    def recipients(scope: str) -> List[int]:
+    def recipients(scope: str) -> Optional[List[int]]:
+        """Các chat nhận tin của scope; None khi chưa biết được người nhận (frontend lỗi)"""
         try:
             if scope == "vps":
                 users = set(user_directory.admin_ids())
@@ -254,7 +257,7 @@ class Monitor:
                 # Chỉ chủ app; app không có chủ (cấu hình mồ côi) thì báo admin để dọn
                 users = set(user_directory.owners_of(scope)) or set(user_directory.admin_ids())
         except user_directory.DirectoryUnavailable:
-            return []
+            return None
         chats: List[int] = []
         for uid in sorted(users):
             chats.extend(telegram_links.chats_for_user(uid))
@@ -270,17 +273,48 @@ class Monitor:
         icon = STATUS_ICON.get(event.get("level", "bad"), "🔴")
         return f"{icon} [{where}] Phát hiện sự cố:\n{event['detail']}"
 
-    def notify(self, events: List[Dict[str, Any]]) -> None:
+    def notify(self, events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """Gửi các sự kiện; trả về sự kiện chưa gửi được (đã được xếp để thử lại ở lượt sau)"""
+        failed: List[Dict[str, Any]] = []
         for event in events:
-            text = self.format_event(event)
-            markup = None
-            if event["scope"] != "vps" and event["type"] in ("alert", "restart"):
-                markup = tg.inline_keyboard([[{"text": "🔍 Nhờ Hermes kiểm tra", "callback_data": f"dg:{event['scope']}"}]])
-            for chat_id in self.recipients(event["scope"]):
-                try:
-                    tg.send_message(chat_id, text, markup)
-                except Exception as e:
-                    builder_core.write_log(LOG_NAME, f"⚠️ Gửi cảnh báo tới {chat_id} lỗi: {e}")
+            if not self._deliver(event):
+                failed.append(event)
+                self._retry_later(event)
+        if failed:
+            self._save_state()
+        return failed
+
+    def _deliver(self, event: Dict[str, Any]) -> bool:
+        """True khi đã gửi tới ít nhất một chat, hoặc scope không có ai liên kết Telegram để nhận"""
+        chats = self.recipients(event["scope"])
+        if chats is None:
+            builder_core.write_log(LOG_NAME, f"⚠️ Chưa biết người nhận tin {event['type']} của {event['scope']} "
+                                             "(frontend lỗi), thử lại lượt sau")
+            return False
+        text = self.format_event(event)
+        markup = None
+        if event["scope"] != "vps" and event["type"] in ("alert", "restart"):
+            markup = tg.inline_keyboard([[{"text": "🔍 Nhờ Hermes kiểm tra", "callback_data": f"dg:{event['scope']}"}]])
+        sent = 0
+        for chat_id in chats:
+            try:
+                tg.send_message(chat_id, text, markup)
+                sent += 1
+            except Exception as e:
+                builder_core.write_log(LOG_NAME, f"⚠️ Gửi {event['type']} của {event['scope']} tới {chat_id} lỗi: {e}")
+        if sent:
+            builder_core.write_log(LOG_NAME, f"📨 Đã gửi {event['type']} của {event['scope']} tới {sent} chat: {event['detail']}")
+        return sent > 0 or not chats
+
+    def _retry_later(self, event: Dict[str, Any]) -> None:
+        """Đặt lại trạng thái để lượt kiểm tra sau sinh lại đúng sự kiện này"""
+        check = self.state["checks"].get(event.get("key", ""))
+        if check is None:
+            return  # restart: chỉ là thông báo phụ, không thử lại
+        if event["type"] == "alert":
+            check["alerted"] = False  # số lần lỗi vẫn ≥ ngưỡng nên lượt sau sẽ báo lại
+        elif event["type"] == "recovered":
+            check["alerted"] = True  # lượt sau vẫn ok nên sẽ báo hồi phục lại
 
     # ---- báo cáo hằng ngày ----
     def app_summary(self, app: str) -> str:
@@ -315,16 +349,28 @@ class Monitor:
 
     def daily_report_due(self, now: Optional[datetime] = None) -> bool:
         now = now or datetime.now(TZ)
-        return now.hour >= DAILY_REPORT_HOUR and self.state.get("last_daily") != now.strftime("%Y-%m-%d")
+        return now.hour >= DAILY_REPORT_HOUR and bool(self._daily_pending(now))
+
+    def _daily_pending(self, now: datetime) -> Dict[int, Dict[str, Any]]:
+        """Các chat chưa nhận được báo cáo hằng ngày hôm nay"""
+        today = now.strftime("%Y-%m-%d")
+        sent = self.state.setdefault("daily_sent", {})
+        return {chat: link for chat, link in telegram_links.all_links().items() if sent.get(str(chat)) != today}
 
     def send_daily_reports(self) -> None:
-        self.state["last_daily"] = datetime.now(TZ).strftime("%Y-%m-%d")
-        self._save_state()
-        for chat_id, link in telegram_links.all_links().items():
+        """Gửi cho từng chat chưa nhận; chat gửi lỗi sẽ được thử lại ở lượt kiểm tra sau"""
+        now = datetime.now(TZ)
+        sent = self.state.setdefault("daily_sent", {})
+        for chat_id, link in self._daily_pending(now).items():
             try:
                 tg.send_message(chat_id, self.daily_report_for(link["user_id"]))
+                sent[str(chat_id)] = now.strftime("%Y-%m-%d")
+                builder_core.write_log(LOG_NAME, f"📨 Đã gửi báo cáo hằng ngày tới {chat_id}")
             except Exception as e:
-                builder_core.write_log(LOG_NAME, f"⚠️ Gửi báo cáo ngày tới {chat_id} lỗi: {e}")
+                builder_core.write_log(LOG_NAME, f"⚠️ Gửi báo cáo ngày tới {chat_id} lỗi: {e}, thử lại lượt sau")
+        linked = {str(c) for c in telegram_links.all_links()}
+        self.state["daily_sent"] = {c: d for c, d in sent.items() if c in linked}
+        self._save_state()
 
     def send_test_report(self, user_id: str) -> int:
         """Admin bấm "Gửi thử" trên web: kiểm tra mới ngay rồi gửi báo cáo cho các chat của chính user đó.
@@ -348,11 +394,9 @@ class Monitor:
                 stop.wait(30)
                 continue
             try:
-                events = self.check_once()
-                if telegram_links.all_links():
-                    self.notify(events)
-                    if self.daily_report_due():
-                        self.send_daily_reports()
+                self.notify(self.check_once())
+                if self.daily_report_due():
+                    self.send_daily_reports()
             except Exception as e:
                 builder_core.write_log(LOG_NAME, f"⚠️ Vòng giám sát lỗi: {e}")
             stop.wait(MONITOR_INTERVAL)
