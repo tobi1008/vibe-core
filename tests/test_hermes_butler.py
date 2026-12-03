@@ -12,6 +12,7 @@ from fastapi.testclient import TestClient
 
 import hermes_butler
 import hermes_monitor
+import hermes_prefs
 import hermes_tools
 import main
 import telegram_client
@@ -337,6 +338,50 @@ def test_split_long_message():
     assert len(parts) > 1
     assert all(len(p) <= 520 for p in parts)
     assert parts[-1].endswith(f"({len(parts)}/{len(parts)})")
+
+
+# ─────────────────────────── /model: chọn model của Hermes gateway ───────────────────────────
+
+CATALOG = {"all": ["stepfun/step-3.7-flash:free", "acme/chat-mini:free", "z-ai/glm-5.4"],
+           "free": ["stepfun/step-3.7-flash:free", "acme/chat-mini:free"]}
+
+
+def test_model_menu_lists_free_models_from_gateway(env, monkeypatch):
+    link(111, "u-alice")
+    monkeypatch.setattr(hermes_butler.builder_core, "hermes_catalog", lambda force=False: CATALOG)
+    env["bot"].handle_message(private_message(111, "/model"))
+    _, text, markup = env["sent"][-1]
+    buttons = [b[0] for b in markup["inline_keyboard"]]
+    assert [b["callback_data"] for b in buttons] == ["hm:auto", "hm:0", "hm:1"]
+    assert buttons[2]["text"] == "acme/chat-mini:free" and "2 model miễn phí" in text
+    env["bot"].handle_callback(callback(111, "hm:1"))
+    assert hermes_prefs.get_engine("u-alice") == "hermes"
+    assert hermes_prefs.get_hermes_model("u-alice") == "acme/chat-mini:free"
+    assert hermes_prefs.label("u-alice") == "Hermes – acme/chat-mini:free"
+
+
+def test_model_command_with_name_and_auto(env, monkeypatch):
+    link(111, "u-alice")
+    monkeypatch.setattr(hermes_butler.builder_core, "hermes_catalog", lambda force=False: CATALOG)
+    hermes_prefs.set_engine("u-alice", "claude")
+    env["bot"].handle_message(private_message(111, "/model z-ai/glm-5.4"))
+    assert hermes_prefs.get_engine("u-alice") == "hermes" and hermes_prefs.get_hermes_model("u-alice") == "z-ai/glm-5.4"
+    assert "trả phí" in env["sent"][-1][1]
+    env["bot"].handle_message(private_message(111, "/model glm-9"))
+    assert "không có model 'glm-9'" in env["sent"][-1][1] and hermes_prefs.get_hermes_model("u-alice") == "z-ai/glm-5.4"
+    env["bot"].handle_message(private_message(111, "/model auto"))
+    assert hermes_prefs.get_hermes_model("u-alice") is None
+
+
+def test_chosen_hermes_model_is_used_for_chat(env, monkeypatch):
+    calls = []
+    monkeypatch.setattr(hermes_butler.builder_core, "run_hermes_prompt",
+                        lambda prompt, **kw: calls.append(kw["preferred_model"]) or '{"reply": "ok"}')
+    hermes_prefs.set_hermes_model("u-alice", "acme/chat-mini:free")
+    hermes_butler.llm_for("u-alice")("xin chào")
+    hermes_prefs.set_hermes_model("u-alice", None)
+    hermes_butler.llm_for("u-alice")("xin chào")
+    assert calls == ["acme/chat-mini:free", None]
 
 
 # ─────────────────────────── Hermes Monitor ───────────────────────────

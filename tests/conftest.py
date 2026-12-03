@@ -149,6 +149,13 @@ def kube(monkeypatch):
     return fake
 
 
+@pytest.fixture(autouse=True)
+def no_real_hermes_catalog(monkeypatch):
+    """Không gọi /v1/models của Hermes gateway thật: dùng danh sách dự phòng HERMES_MODELS"""
+    monkeypatch.setattr(builder_core, "_fetch_hermes_catalog", lambda: None)
+    monkeypatch.setattr(builder_core, "_hermes_catalog", {"at": 0.0, "all": [], "free": []})
+
+
 @pytest.fixture
 def client(paths):
     from fastapi.testclient import TestClient

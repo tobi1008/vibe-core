@@ -137,7 +137,7 @@ def get_ai_providers():
     - providers: engine viết cấu hình Nixpacks / K3s (Antigravity, Claude Code)
     - verifier : Hermes Agent kiểm tra tổng thể ở bước cuối pipeline
     """
-    from builder_core import AGY_MODELS, HERMES_MODELS, CLAUDE_MODELS, HYDROGEN_MODELS
+    from builder_core import AGY_MODELS, CLAUDE_MODELS, HYDROGEN_MODELS, hermes_free_models
     return {
         "status": "success",
         "default": "agy",
@@ -169,7 +169,7 @@ def get_ai_providers():
             "name": "Hermes Agent (Open-Source LLMs)",
             "badge": "Kiểm tra sau triển khai",
             "description": "Tự động chạy ở bước cuối mỗi lần Deploy / CI-CD: kiểm tra Pod, sự kiện K3s và log để kết luận ứng dụng chạy ổn định hay lỗi ở mã nguồn / cấu hình K3s",
-            "models": HERMES_MODELS
+            "models": hermes_free_models()
         }
     }
 

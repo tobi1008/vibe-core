@@ -123,8 +123,9 @@ def approval_keyboard(approval: Dict[str, Any]) -> Dict[str, Any]:
 
 # ─────────────────────────── Vòng lặp tác tử ───────────────────────────
 
-def call_llm(prompt: str) -> str:
-    return builder_core.run_hermes_prompt(prompt, app_name=LOG_NAME, timeout=LLM_TIMEOUT, max_models=3)
+def call_llm(prompt: str, model: Optional[str] = None) -> str:
+    return builder_core.run_hermes_prompt(prompt, app_name=LOG_NAME, timeout=LLM_TIMEOUT, max_models=3,
+                                          preferred_model=model)
 
 
 def user_engine(user_id: str) -> Optional[str]:
@@ -134,12 +135,14 @@ def user_engine(user_id: str) -> Optional[str]:
 
 # Antigravity / Claude Code là CLI, mỗi lượt chậm hơn gateway nên cho thời gian dài hơn
 CLI_LLM_TIMEOUT = 150
+MODEL_MENU_SIZE = 20
 
 
 def llm_for(user_id: str) -> Callable[[str], str]:
     engine = user_engine(user_id)
     if not engine:
-        return call_llm
+        model = hermes_prefs.get_hermes_model(user_id)
+        return (lambda prompt: call_llm(prompt, model)) if model else call_llm
     timeout = LLM_TIMEOUT if ai_credentials.is_byo(engine) else CLI_LLM_TIMEOUT
     return lambda prompt: builder_core.call_ai_prompt(prompt, app_name=LOG_NAME, timeout=timeout,
                                                       ai_provider=engine, owner_user_id=user_id)
@@ -205,7 +208,7 @@ def run_agent(chat_id: int, user_id: str, history: List[Dict[str, str]], message
         except Exception as e:
             builder_core.write_log(LOG_NAME, f"⚠️ Hermes LLM lỗi: {e}")
             own = f" ({hermes_prefs.label(user_id)})" if user_engine(user_id) else " (đã thử 3 model)"
-            return {"reply": f"⚠️ Hermes LLM đang không phản hồi{own}. Thử lại sau ít phút, hoặc đổi model bằng /ai.",
+            return {"reply": f"⚠️ Hermes LLM đang không phản hồi{own}. Thử lại sau ít phút, hoặc đổi model bằng /ai hay /model.",
                     "approvals": approvals}
 
         tool_name = decision.get("tool")
@@ -304,6 +307,7 @@ HELP_TEXT = (
     "\n"
     "⚙️ KHÁC:\n"
     "/ai – chọn model AI cho Hermes (Hermes miễn phí, Gemini 3.8 Flash, Gemini 4 Hydrogen, Claude Code, key riêng)\n"
+    "/model [tên model] – chọn model cụ thể của Hermes gateway (danh sách lấy trực tiếp từ gateway)\n"
     "/reset – xóa lịch sử, bắt đầu hội thoại mới\n"
     "/unlink – hủy liên kết Telegram này\n"
     "/help – xem lại hướng dẫn\n"
@@ -336,6 +340,7 @@ BOT_COMMANDS = [
     ("history", "Các phiên bản đã triển khai: /history <app>"),
     ("report", "Báo cáo sau triển khai: /report <app>"),
     ("ai", "Chọn model AI cho Hermes"),
+    ("model", "Chọn model của Hermes gateway: /model [tên model]"),
     ("reset", "Bắt đầu hội thoại mới"),
     ("help", "Hướng dẫn"),
     ("unlink", "Hủy liên kết Telegram"),
@@ -445,6 +450,12 @@ class Butler:
                 self.executor.submit(self._direct_tool, chat_id, user_id, tool, args)
         elif command == "/ai":
             self.send_ai_menu(chat_id, user_id)
+        elif command == "/model":
+            parts = text.split(maxsplit=1)
+            if len(parts) == 2:
+                self.executor.submit(self.choose_hermes_model, chat_id, user_id, parts[1].strip())
+            else:
+                self.executor.submit(self.send_model_menu, chat_id, user_id)
         elif command == "/aidebug":
             parts = text.split(maxsplit=3)
             if len(parts) < 3:
@@ -503,6 +514,41 @@ class Butler:
             tg.send_message(chat_id, text, tg.inline_keyboard(rows))
         except Exception as e:
             builder_core.write_log(LOG_NAME, f"⚠️ Gửi menu /ai thất bại: {e}")
+
+    def send_model_menu(self, chat_id: int, user_id: str) -> None:
+        """Danh sách model miễn phí đọc trực tiếp từ Hermes gateway; nút bấm dùng số thứ tự (callback tối đa 64 byte)"""
+        free = builder_core.hermes_catalog(force=True)["free"][:MODEL_MENU_SIZE]
+        current = hermes_prefs.get_hermes_model(user_id) if hermes_prefs.get_engine(user_id) == "hermes" else None
+        engine_note = "" if hermes_prefs.get_engine(user_id) == "hermes" else (
+            f"\n(Hiện Hermes đang dùng {hermes_prefs.label(user_id)}; chọn model ở đây sẽ chuyển về Hermes gateway.)")
+        rows = [[{"text": ("✅ " if not current and hermes_prefs.get_engine(user_id) == "hermes" else "") + "🔄 Tự động (thử lần lượt model miễn phí)",
+                  "callback_data": "hm:auto"}]]
+        rows += [[{"text": ("✅ " if m == current else "") + m, "callback_data": f"hm:{i}"}] for i, m in enumerate(free)]
+        text = (f"🧠 Model của Hermes gateway – đang dùng: {current or 'tự động'}{engine_note}\n\n"
+                f"Gateway hiện có {len(free)} model miễn phí dùng được:\n"
+                "Model trả phí chỉ chạy khi tài khoản gateway còn credit; gõ /model <tên model> để chọn model bất kỳ "
+                "trong danh mục của gateway.")
+        try:
+            tg.send_message(chat_id, text, tg.inline_keyboard(rows))
+        except Exception as e:
+            builder_core.write_log(LOG_NAME, f"⚠️ Gửi menu /model thất bại: {e}")
+
+    def choose_hermes_model(self, chat_id: int, user_id: str, model: str) -> None:
+        if model.lower() in ("auto", "tudong", "tự động"):
+            hermes_prefs.set_hermes_model(user_id, None)
+            self.send(chat_id, "✅ Hermes tự chọn model miễn phí còn chạy được trên gateway.")
+            self.record_system_note(chat_id, "Người dùng chuyển Hermes về chế độ tự chọn model.")
+            return
+        catalog = builder_core.hermes_catalog(force=True)
+        if model not in catalog["all"]:
+            near = [m for m in catalog["all"] if model.lower() in m.lower()][:5]
+            hint = ("\nCó phải bạn muốn: " + ", ".join(near)) if near else ""
+            self.send(chat_id, f"⚠️ Gateway không có model '{model}'. Gõ /model để xem danh sách.{hint}")
+            return
+        hermes_prefs.set_hermes_model(user_id, model)
+        paid = "" if model in catalog["free"] else "\n⚠️ Đây là model trả phí: chỉ chạy khi tài khoản gateway còn credit, không thì Hermes tự chuyển sang model miễn phí."
+        self.send(chat_id, f"✅ Từ giờ Hermes dùng model {model}.{paid}")
+        self.record_system_note(chat_id, f"Người dùng đổi model của Hermes sang {model}.")
 
     def _start_ai_debug_command(self, chat_id: int, user_id: str, args: Dict[str, Any]) -> None:
         try:
@@ -660,6 +706,17 @@ class Butler:
                 return
             self.send(chat_id, f"✅ Từ giờ Hermes dùng: {hermes_prefs.label(link['user_id'])}")
             self.record_system_note(chat_id, f"Người dùng đổi model của Hermes sang {hermes_prefs.label(link['user_id'])}.")
+        elif kind == "hm":
+            if message_id:
+                tg.clear_keyboard(chat_id, message_id)
+            if value == "auto":
+                self.choose_hermes_model(chat_id, link["user_id"], "auto")
+                return
+            free = builder_core.hermes_catalog()["free"]
+            if not value.isdigit() or int(value) >= len(free):
+                self.send(chat_id, "Danh sách model đã thay đổi, gõ /model để mở lại.")
+                return
+            self.choose_hermes_model(chat_id, link["user_id"], free[int(value)])
         elif kind == "df":
             self.executor.submit(self.send_agent_diff, chat_id, link["user_id"], value)
         elif kind == "dg":

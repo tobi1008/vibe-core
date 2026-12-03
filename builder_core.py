@@ -55,15 +55,52 @@ HEADERS = {
     "Content-Type": "application/json",
     "Authorization": f"Bearer {os.getenv('INTERNAL_BEARER_TOKEN', '')}"
 }
+# Dự phòng khi không đọc được danh mục của gateway. Model miễn phí trên gateway thay đổi liên tục
+# (các model :free cũ đã bị gỡ hoặc hết hạn miễn phí 12/2026), nên danh sách thật lấy từ /v1/models.
 HERMES_MODELS = [
-    "upstage/solar-mini4:free",
-    "meituan/longcat-2.5-preview:free",
-    "poolside/laguna-xs-2.1:free",
-    "poolside/laguna-s-2.1:free",
     "stepfun/step-3.7-flash:free",
-    "reflection/beam-1.0-501b-a23b:free",
-    "ornith/ornith-1.5-122b:free",
 ]
+HERMES_MODELS_URL = os.getenv("HERMES_MODELS_URL", HERMES_API_URL.rsplit("/chat/completions", 1)[0] + "/models")
+HERMES_CATALOG_TTL = 600
+_hermes_catalog: Dict[str, Any] = {"at": 0.0, "all": [], "free": []}
+
+
+def _is_free_chat_model(m: Dict[str, Any]) -> bool:
+    pricing = m.get("pricing") or {}
+    free = str(m.get("id", "")).endswith(":free") or (
+        str(pricing.get("prompt")) in ("0", "0.0") and str(pricing.get("completion")) in ("0", "0.0"))
+    outputs = (m.get("architecture") or {}).get("output_modalities") or ["text"]
+    endpoints = m.get("endpoints")
+    chat = endpoints is None or any(e.endswith("/chat/completions") for e in endpoints)
+    return free and "text" in outputs and chat
+
+
+def _fetch_hermes_catalog() -> Optional[Dict[str, List[str]]]:
+    """Đọc danh mục model của Hermes gateway; None khi không gọi được"""
+    try:
+        resp = requests.get(HERMES_MODELS_URL, headers=HEADERS, timeout=10)
+        data = resp.json().get("data") if resp.status_code == 200 else None
+    except Exception:
+        return None
+    if not isinstance(data, list):
+        return None
+    ids = [m["id"] for m in data if isinstance(m, dict) and m.get("id")]
+    return {"all": ids, "free": [m["id"] for m in data if isinstance(m, dict) and m.get("id") and _is_free_chat_model(m)]}
+
+
+def hermes_catalog(force: bool = False) -> Dict[str, List[str]]:
+    """{"all": mọi model gateway có, "free": model miễn phí dùng được để chat}; lưu đệm 10 phút"""
+    if force or time.time() - _hermes_catalog["at"] > HERMES_CATALOG_TTL or not _hermes_catalog["free"]:
+        fresh = _fetch_hermes_catalog()
+        if fresh and fresh["free"]:
+            _hermes_catalog.update(fresh, at=time.time())
+    if _hermes_catalog["free"]:
+        return {"all": list(_hermes_catalog["all"]), "free": list(_hermes_catalog["free"])}
+    return {"all": list(HERMES_MODELS), "free": list(HERMES_MODELS)}
+
+
+def hermes_free_models() -> List[str]:
+    return hermes_catalog()["free"]
 
 # Engine được phép viết cấu hình Nixpacks/K3s. Hermes không viết cấu hình mà đóng vai
 # AI Agent kiểm tra tổng thể ở bước cuối pipeline (xem hermes_verifier.py)
@@ -241,8 +278,9 @@ def run_hermes_prompt(prompt: str, app_name: str = "system", timeout: int = 90, 
     Thực thi prompt thông qua Hermes API gateway (OpenAI-compatible HTTP endpoint).
     Tự động fallback giữa các mô hình trong HERMES_MODELS (tối đa max_models model nếu có).
     """
-    models_to_try = [preferred_model] if preferred_model and preferred_model in HERMES_MODELS else []
-    for m in HERMES_MODELS:
+    # Model user chọn bằng /model thử trước (kể cả model trả phí nếu gateway có credit), rồi tới model miễn phí
+    models_to_try = [preferred_model] if preferred_model and "/" in preferred_model else []
+    for m in hermes_free_models():
         if m not in models_to_try:
             models_to_try.append(m)
     if max_models:

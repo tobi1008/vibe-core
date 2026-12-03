@@ -10,6 +10,8 @@ import pytest
 
 import builder_core
 
+REAL_FETCH = builder_core._fetch_hermes_catalog
+
 
 class Res:
     def __init__(self, returncode=0, stdout="", stderr=""):
@@ -208,6 +210,7 @@ def test_hermes_success(monkeypatch, logs):
 
 
 def test_hermes_fallback_on_429_error_and_exception(monkeypatch, logs):
+    monkeypatch.setattr(builder_core, "HERMES_MODELS", ["a/m1:free", "a/m2:free", "a/m3:free", "a/m4:free"])
     seq = iter([Resp(429), Resp(500, text="loi may chu"), RuntimeError("mat ket noi"), Resp(200, "ok")])
 
     def post(*a, **kw):
@@ -223,6 +226,7 @@ def test_hermes_fallback_on_429_error_and_exception(monkeypatch, logs):
 
 
 def test_hermes_max_models_limits_attempts(monkeypatch, logs):
+    monkeypatch.setattr(builder_core, "HERMES_MODELS", ["a/m1:free", "a/m2:free", "a/m3:free", "a/m4:free"])
     count = []
 
     def post(*a, **kw):
@@ -245,6 +249,48 @@ def test_hermes_preferred_model_first(monkeypatch, logs):
     monkeypatch.setattr(builder_core.requests, "post", post)
     builder_core.run_hermes_prompt("hi", preferred_model=builder_core.HERMES_MODELS[-1])
     assert models == [builder_core.HERMES_MODELS[-1]]
+
+
+GATEWAY_MODELS = [
+    {"id": "z-ai/glm-5.4", "pricing": {"prompt": "0.0000014", "completion": "0.0000044"}},
+    {"id": "stepfun/step-3.7-flash:free", "pricing": {"prompt": "0", "completion": "0"}},
+    {"id": "acme/chat-mini", "pricing": {"prompt": "0", "completion": "0"},
+     "endpoints": ["/api/v1/chat/completions"]},
+    {"id": "perplexity/pplx-embed-v1-0.6b:free", "pricing": {"prompt": "0", "completion": "0"},
+     "architecture": {"output_modalities": ["embeddings"]}},
+]
+
+
+def test_hermes_catalog_lists_free_chat_models_from_gateway(monkeypatch):
+    """12/2026 các model :free cứng trong code đã bị gỡ: danh sách phải đọc từ gateway"""
+    class R:
+        status_code = 200
+
+        def json(self):
+            return {"data": GATEWAY_MODELS}
+    monkeypatch.setattr(builder_core.requests, "get", lambda *a, **k: R())
+    monkeypatch.setattr(builder_core, "_fetch_hermes_catalog", REAL_FETCH)
+    catalog = builder_core.hermes_catalog(force=True)
+    assert catalog["free"] == ["stepfun/step-3.7-flash:free", "acme/chat-mini"]
+    assert "z-ai/glm-5.4" in catalog["all"]
+
+
+def test_hermes_catalog_falls_back_when_gateway_down():
+    assert builder_core.hermes_catalog(force=True)["free"] == builder_core.HERMES_MODELS
+
+
+def test_hermes_user_model_tried_before_free_models(monkeypatch, logs):
+    models = []
+
+    def post(url, headers=None, json=None, timeout=None):
+        models.append(json["model"])
+        return Resp(402 if json["model"] == "z-ai/glm-5.4" else 200, "ok")
+    monkeypatch.setattr(builder_core.requests, "post", post)
+    assert builder_core.run_hermes_prompt("hi", preferred_model="z-ai/glm-5.4") == "ok"
+    assert models == ["z-ai/glm-5.4", builder_core.HERMES_MODELS[0]]
+    models.clear()
+    builder_core.run_hermes_prompt("hi", preferred_model="gemini-3.8-flash-low")  # tên model của engine khác: bỏ qua
+    assert models == [builder_core.HERMES_MODELS[0]]
 
 
 @pytest.mark.parametrize("output,expected", [

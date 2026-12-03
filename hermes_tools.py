@@ -383,7 +383,9 @@ def diagnose(user_id: str, args: Dict[str, Any]) -> Dict[str, Any]:
     # Model user chọn bằng /ai (mặc định: key riêng nếu có, không thì Hermes)
     import hermes_prefs
     engine = hermes_prefs.provider_for(user_id) or "hermes"
-    result = query_hermes_diagnostics(context, user_note=args.get("note"), ai_provider=engine, owner_user_id=user_id)
+    model = hermes_prefs.get_hermes_model(user_id) if engine == "hermes" else None
+    result = query_hermes_diagnostics(context, preferred_model=model, user_note=args.get("note"),
+                                      ai_provider=engine, owner_user_id=user_id)
     result["app"] = app
     return result
 
