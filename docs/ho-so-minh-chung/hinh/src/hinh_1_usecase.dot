@@ -1,0 +1,33 @@
+digraph UC {
+  rankdir=LR; newrank=true; nodesep=0.18; ranksep=0.9;
+  fontname="Arial"; node[fontname="Arial", fontsize=15]; edge[fontname="Arial", fontsize=11, color="#444444", arrowhead=none];
+  user  [shape=none, image="actor.png", imagepos=tc, labelloc=b, height=1.25, label="Người dùng"];
+  admin [shape=none, image="actor.png", imagepos=tc, labelloc=b, height=1.25, label="Quản trị viên"];
+  github[shape=none, image="actor.png", imagepos=tc, labelloc=b, height=1.25, label="GitHub"];
+  tele  [shape=none, image="actor.png", imagepos=tc, labelloc=b, height=1.25, label="Telegram"];
+  subgraph cluster_sys { label="Hệ thống Vibe Hosting"; fontsize=17; style=rounded; margin=18;
+    node[shape=ellipse, width=4.2];
+    UC01[label="UC01 Đăng ký / Đăng nhập"]; UC02[label="UC02 Liên kết GitHub"];
+    UC03[label="UC03 Triển khai repo đơn"]; UC04[label="UC04 Triển khai kèm CSDL"];
+    UC05[label="UC05 Fullstack / monorepo"]; UC06[label="UC06 Triển khai CMS"];
+    UC07[label="UC07 Triển khai từ tệp nén"]; UC08[label="UC08 Theo dõi log"];
+    UC09[label="UC09 Bật, tắt CI/CD"]; UC10[label="UC10 Lịch sử và rollback"];
+    UC11[label="UC11 Sửa mã và push GitHub"]; UC12[label="UC12 AI Debug"];
+    UC13[label="UC13 Xóa ứng dụng"]; UC18[label="UC18 Gắn key AI riêng"];
+    UC21[label="UC21 Theo dõi tài nguyên và tên miền"];
+    UC19[label="UC19 Chat với Hermes qua Telegram"]; UC20[label="UC20 Giám sát và cảnh báo"];
+    UC14[label="UC14 Quản lý người dùng"]; UC15[label="UC15 Đăng nhập thay"]; UC17[label="UC17 Quản lý gói hosting"];
+    UC16[label="UC16 Tự build lại khi push"];
+    ENG[label="Chọn AI Engine", style=dashed, width=2.6];
+  }
+  {rank=same; UC01; UC02; UC03; UC04; UC05; UC06; UC07; UC08; UC09; UC10; UC11; UC12; UC13; UC18; UC21; UC19; UC20; UC14; UC15; UC17; UC16}
+  {rank=same; ENG; github; tele}
+  UC01->UC02->UC03->UC04->UC05->UC06->UC07->UC08->UC09->UC10->UC11->UC12->UC13->UC18->UC21->UC19->UC20->UC14->UC15->UC17->UC16 [style=invis];
+  user->{UC01 UC02 UC03 UC04 UC05 UC06 UC07 UC08 UC09 UC10 UC11 UC12 UC13 UC18 UC21 UC19 UC20};
+  admin->{UC14 UC15 UC17};
+  UC03->ENG [style=dashed, arrowhead=vee, label="«include»"];
+  UC12->ENG [style=dashed, arrowhead=vee, label="«include»"];
+  UC04->UC03 [style=dashed, arrowhead=vee, label="«extend»", constraint=false];
+  UC02->github; UC11->github; UC16->github;
+  UC19->tele; UC20->tele;
+}

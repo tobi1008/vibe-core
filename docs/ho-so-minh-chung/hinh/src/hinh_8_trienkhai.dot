@@ -1,0 +1,36 @@
+digraph D {
+  rankdir=LR; compound=true; newrank=true; nodesep=0.3; ranksep=0.8;
+  fontname="Arial"; node[fontname="Arial", fontsize=13, shape=component, style=filled, fillcolor=white, color="#333333"];
+  edge[fontname="Arial", fontsize=11, color="#444444", arrowsize=0.8];
+  subgraph cluster_dev { label="«device» Máy người dùng"; style=rounded; fontsize=15; margin=12;
+    browser [label="Trình duyệt web"]; tgapp [label="Ứng dụng Telegram"]; }
+  subgraph cluster_fe { label="«node» Máy chủ Frontend"; style=rounded; fontsize=15; margin=12;
+    next [label="«execution env» Node.js\nNext.js 16, vibe.quyenlt.com"];
+    pg [shape=cylinder, label="PostgreSQL"]; }
+  subgraph cluster_mgr { label="«node» Nút quản lý, api.quyenlt.com"; style=rounded; fontsize=15; margin=12;
+    api [label="«systemd» vibe-api.service\nUvicorn + FastAPI :8080\nluồng Hermes Butler, Hermes Monitor"];
+    gw [label="Hermes gateway\n127.0.0.1:8645", fillcolor="#efe7f5"];
+    docker [label="Docker Engine + Nixpacks"];
+    ai [label="AI CLI: agy, claude\nchạy dưới user vibe-ai", fillcolor="#edf1fa"];
+    fs [shape=folder, label="/opt/vibe-hosting\nworkspaces, logs, apps_config.json"];
+    kcfg [shape=note, label="kubeconfig"]; }
+  subgraph cluster_k3s { label="«node» Nút tính toán – «execution env» K3s"; style="rounded,dashed"; fontsize=15; margin=12;
+    traefik [label="Traefik :80/:443"]; cm [label="cert-manager"];
+    pods [label="Pods ứng dụng\nNetworkPolicy, limits theo gói"]; sts [shape=cylinder, label="StatefulSet CSDL + PVC"]; }
+  subgraph cluster_ext { label="Dịch vụ bên ngoài"; style=rounded; fontsize=15; margin=12;
+    gh [label="GitHub"]; tg [label="Telegram Bot API"]; hub [label="Docker Hub"]; le [label="Let's Encrypt"]; }
+  browser -> next [label="HTTPS"]; next -> pg [label="TCP 5432"];
+  next -> api [label="HTTPS REST\nX-API-Key"];
+  api -> next [style=dashed, xlabel="tra cứu chủ sở hữu app"];
+  tgapp -> tg; api -> tg [dir=both];
+  gh -> api [label="Webhook"];
+  api -> gw [label="HTTP nội bộ"]; api -> docker; api -> ai; api -> fs;
+  api -> kcfg; kcfg -> traefik [label="Kubernetes API", lhead=cluster_k3s];
+  docker -> hub [label="push"]; hub -> pods [label="pull"];
+  le -> cm [dir=back, label="ACME"]; traefik -> pods; pods -> sts;
+  {rank=same; browser; tgapp}
+  {rank=same; next; gh}
+  {rank=same; gw; docker; ai; fs; kcfg; tg}
+  {rank=same; traefik; cm; hub}
+  browser -> traefik [style=dashed, label="HTTPS tên miền ứng dụng"];
+}

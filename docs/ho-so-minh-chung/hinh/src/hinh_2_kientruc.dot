@@ -1,0 +1,47 @@
+digraph G {
+  compound=true; newrank=true; nodesep=0.35; ranksep=0.55;
+  fontname="Arial"; node[fontname="Arial", fontsize=13, shape=box, style="rounded,filled", fillcolor=white, color="#333333", margin="0.15,0.07"];
+  edge[fontname="Arial", fontsize=11, color="#444444", arrowsize=0.8];
+  user [label="Người dùng\nTrình duyệt", fillcolor="#f0f0f0"];
+  tguser [label="Người dùng\nỨng dụng Telegram", fillcolor="#f0f0f0"];
+  subgraph cluster_fe { label="Vibe Hosting Frontend – Next.js, vibe.quyenlt.com"; fontsize=15; style=rounded; color="#555555"; margin=14;
+    ui  [label="Giao diện React\nDashboard, Wizard, Editor, Usage, Domains, Activity"];
+    bff [label="API Routes – BFF\nNextAuth, phân quyền, giới hạn gói hosting"];
+    pg  [shape=cylinder, style=filled, label="PostgreSQL – Prisma\nUser, Project, Package,\nActivityLog, AppAllocation"];
+  }
+  github [label="GitHub\nRepo, OAuth, Webhook", fillcolor="#f0f0f0"];
+  tg [label="Telegram Bot API", fillcolor="#f0f0f0"];
+  subgraph cluster_core { label="Nút quản lý – Vibe Core API, api.quyenlt.com"; fontsize=15; style=rounded; color="#555555"; margin=14;
+    api [label="FastAPI main.py\nX-API-Key, kiểm tra đầu vào"];
+    builder [label="Builder cores\nsingle, db, fullstack, monorepo, CMS, archive"];
+    debug [label="AI Debug và Agent mode"];
+    fm [label="File Manager API"];
+    cicd [label="cicd_core\nwebhook → rebuild"];
+    verifier [label="Hermes Verifier\nkiểm tra sau triển khai"];
+    butler [label="Hermes Butler\nbot Telegram, duyệt thao tác"];
+    monitor [label="Hermes Monitor\n5 phút một lần, báo cáo 8:00"];
+    engines [label="AI Engines\nAntigravity, Gemini 4 Hydrogen,\nClaude Code, key AI riêng", fillcolor="#edf1fa"];
+    gw [label="Hermes gateway\n127.0.0.1:8645, /v1/models", fillcolor="#efe7f5"];
+    nix [label="Nixpacks + Docker"];
+    cfg [shape=folder, style=filled, label="apps_config.json\nlogs, workspaces"];
+  }
+  hub [label="Docker Hub", fillcolor="#f0f0f0"];
+  le [label="Let's Encrypt", fillcolor="#f0f0f0"];
+  subgraph cluster_k3s { label="Cụm K3s"; fontsize=15; style="rounded,dashed"; color="#555555"; margin=14;
+    traefik [label="Traefik Ingress\n+ cert-manager"];
+    pods [label="Pods ứng dụng\nlimits theo gói, NetworkPolicy"];
+    db [shape=cylinder, style=filled, label="StatefulSet CSDL\n+ PVC"];
+  }
+  user -> ui [label="HTTPS"]; ui -> bff; bff -> pg; bff -> github [label="OAuth, push code"];
+  bff -> api [label="REST + X-API-Key"];
+  github -> cicd [label="webhook push\nHMAC-SHA256"];
+  tguser -> tg; tg -> butler [dir=both]; monitor -> tg [label="cảnh báo"];
+  api -> {builder debug fm cicd};
+  builder -> engines [label="sinh cấu hình"]; debug -> engines; builder -> nix; cicd -> nix; builder -> cfg;
+  {verifier butler} -> gw; debug -> gw;
+  builder -> verifier;
+  nix -> hub [label="push image"]; hub -> pods [label="pull"];
+  builder -> traefik [label="kubectl apply", lhead=cluster_k3s];
+  traefik -> pods; pods -> db; traefik -> le [style=dashed, label="ACME HTTP-01"];
+  user -> traefik [style=dashed, label="https://<domain>"];
+}
