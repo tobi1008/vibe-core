@@ -1,0 +1,237 @@
+2026-12-11 16:56:50 🚀 [INIT] Bắt đầu quy trình Deploy từ file nén: bug-config (bug-config.zip) - AI: HYDROGEN...
+2026-12-11 16:56:50 
+2026-12-11 16:56:50 === [BẮT ĐẦU DEPLOY TỪ FILE NÉN] bug-config (AI Engine: HYDROGEN) ===
+2026-12-11 16:56:50 [1] Đang tiến hành giải nén file: bug-config_bug-config.zip...
+2026-12-11 16:56:50 ✅ Giải nén và chuẩn hóa cấu trúc thư mục thành công!
+2026-12-11 16:56:50 [1.5] [AUTO-HEAL] Đang tự động quét và sửa lỗi IP nội bộ (localhost -> 0.0.0.0)...
+2026-12-11 16:56:50 [2] Đang quét cấu trúc mã nguồn dự án...
+2026-12-11 16:56:50 > Chạy lệnh: tree -L 3 -I node_modules|.git|venv|vendor|dist|build|target|wp-includes|wp-admin|.cache /opt/vibe-hosting/workspaces/bug-config
+2026-12-11 16:56:50 /opt/vibe-hosting/workspaces/bug-config
+2026-12-11 16:56:50 ├── config
+2026-12-11 16:56:50 │   └── development.json
+2026-12-11 16:56:50 ├── package.json
+2026-12-11 16:56:50 └── server.js
+2026-12-11 16:56:50 
+2026-12-11 16:56:50 1 directory, 3 files
+2026-12-11 16:56:50 
+2026-12-11 16:56:50 
+2026-12-11 16:56:50 [3] (Lần thử 1/3) Bắt đầu gọi Antigravity AI phân tích mã nguồn...
+2026-12-11 16:56:50 🤖 [AI Engine: HYDROGEN] Đang phân tích mã nguồn giải nén và sinh cấu hình...
+2026-12-11 16:56:50 🤖 [Antigravity AI] Đang gửi yêu cầu tới Model [gemini-4-hydrogen-medium]...
+2026-12-11 16:57:04 ✅ [Antigravity AI] Model [gemini-4-hydrogen-medium] phản hồi thành công!
+2026-12-11 16:57:04 [4] Đang lưu cấu hình K3s & Nixpacks...
+2026-12-11 16:57:04 [5] Bắt đầu build Docker image (tobi1008/bug-config:1796983009)...
+2026-12-11 16:57:04 > Chạy lệnh: nixpacks build . --name tobi1008/bug-config:1796983009
+2026-12-11 16:58:16 
+2026-12-11 16:58:16 ╔════════ Nixpacks v1.41.0 ═══════╗
+2026-12-11 16:58:16 ║ setup      │ nodejs_20, npm-9_x ║
+2026-12-11 16:58:16 ║─────────────────────────────────║
+2026-12-11 16:58:16 ║ install    │ npm i              ║
+2026-12-11 16:58:16 ║─────────────────────────────────║
+2026-12-11 16:58:16 ║ start      │ npm start          ║
+2026-12-11 16:58:16 ╚═════════════════════════════════╝
+2026-12-11 16:58:16 
+2026-12-11 16:58:16 === Successfully Built! ===
+2026-12-11 16:58:16 
+2026-12-11 16:58:16 Run:
+2026-12-11 16:58:16   docker run -it tobi1008/bug-config:1796983009
+2026-12-11 16:58:16 
+2026-12-11 16:58:16 [6] Đang đẩy Image lên Docker Hub (tobi1008)...
+2026-12-11 16:58:16 > Chạy lệnh: docker push tobi1008/bug-config:1796983009
+2026-12-11 16:59:06 The push refers to repository [docker.io/tobi1008/bug-config]
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Waiting
+2026-12-11 16:59:06 2726e237d1a3: Waiting
+2026-12-11 16:59:06 44136fa355b3: Waiting
+2026-12-11 16:59:06 7962e2b983fd: Mounted from tobi1008/wp-demo
+2026-12-11 16:59:06 2726e237d1a3: Mounted from tobi1008/wp-demo
+2026-12-11 16:59:06 b65af0a51d86: Waiting
+2026-12-11 16:59:06 866b26ac4e47: Waiting
+2026-12-11 16:59:06 79f7ca18effc: Waiting
+2026-12-11 16:59:06 b65af0a51d86: Waiting
+2026-12-11 16:59:06 866b26ac4e47: Waiting
+2026-12-11 16:59:06 44136fa355b3: Mounted from tobi1008/wp-demo
+2026-12-11 16:59:06 2a877f2c84bd: Waiting
+2026-12-11 16:59:06 2a877f2c84bd: Waiting
+2026-12-11 16:59:06 b65af0a51d86: Waiting
+2026-12-11 16:59:06 866b26ac4e47: Waiting
+2026-12-11 16:59:06 2a877f2c84bd: Waiting
+2026-12-11 16:59:06 b65af0a51d86: Waiting
+2026-12-11 16:59:06 866b26ac4e47: Waiting
+2026-12-11 16:59:06 2a877f2c84bd: Waiting
+2026-12-11 16:59:06 b65af0a51d86: Waiting
+2026-12-11 16:59:06 866b26ac4e47: Waiting
+2026-12-11 16:59:06 b65af0a51d86: Waiting
+2026-12-11 16:59:06 866b26ac4e47: Waiting
+2026-12-11 16:59:06 2a877f2c84bd: Waiting
+2026-12-11 16:59:06 2a877f2c84bd: Waiting
+2026-12-11 16:59:06 b65af0a51d86: Mounted from tobi1008/wp-demo
+2026-12-11 16:59:06 866b26ac4e47: Mounted from tobi1008/wp-demo
+2026-12-11 16:59:06 2a877f2c84bd: Mounted from tobi1008/wp-demo
+2026-12-11 16:59:06 79f7ca18effc: Pushed
+2026-12-11 16:59:06 81192c5bd9b0: Waiting
+2026-12-11 16:59:06 81192c5bd9b0: Waiting
+2026-12-11 16:59:06 81192c5bd9b0: Waiting
+2026-12-11 16:59:06 81192c5bd9b0: Waiting
+2026-12-11 16:59:06 81192c5bd9b0: Waiting
+2026-12-11 16:59:06 81192c5bd9b0: Pushed
+2026-12-11 16:59:06 cacdb69fd166: Waiting
+2026-12-11 16:59:06 cacdb69fd166: Waiting
+2026-12-11 16:59:06 cacdb69fd166: Waiting
+2026-12-11 16:59:06 cacdb69fd166: Waiting
+2026-12-11 16:59:06 cacdb69fd166: Waiting
+2026-12-11 16:59:06 cacdb69fd166: Waiting
+2026-12-11 16:59:06 fa9132b64527: Waiting
+2026-12-11 16:59:06 fa9132b64527: Waiting
+2026-12-11 16:59:06 fa9132b64527: Waiting
+2026-12-11 16:59:06 fa9132b64527: Waiting
+2026-12-11 16:59:06 fa9132b64527: Waiting
+2026-12-11 16:59:06 fa9132b64527: Waiting
+2026-12-11 16:59:06 f5da8de63e61: Waiting
+2026-12-11 16:59:06 f5da8de63e61: Waiting
+2026-12-11 16:59:06 f5da8de63e61: Waiting
+2026-12-11 16:59:06 f5da8de63e61: Waiting
+2026-12-11 16:59:06 f5da8de63e61: Waiting
+2026-12-11 16:59:06 fa9132b64527: Pushed
+2026-12-11 16:59:06 f5da8de63e61: Waiting
+2026-12-11 16:59:06 cc9ca46a5064: Waiting
+2026-12-11 16:59:06 f5da8de63e61: Waiting
+2026-12-11 16:59:06 cc9ca46a5064: Waiting
+2026-12-11 16:59:06 f5da8de63e61: Waiting
+2026-12-11 16:59:06 cc9ca46a5064: Waiting
+2026-12-11 16:59:06 f5da8de63e61: Waiting
+2026-12-11 16:59:06 cc9ca46a5064: Waiting
+2026-12-11 16:59:06 f5da8de63e61: Waiting
+2026-12-11 16:59:06 cc9ca46a5064: Waiting
+2026-12-11 16:59:06 f5da8de63e61: Waiting
+2026-12-11 16:59:06 cc9ca46a5064: Waiting
+2026-12-11 16:59:06 4f4fb700ef54: Waiting
+2026-12-11 16:59:06 4f4fb700ef54: Waiting
+2026-12-11 16:59:06 4f4fb700ef54: Waiting
+2026-12-11 16:59:06 4f4fb700ef54: Waiting
+2026-12-11 16:59:06 cc9ca46a5064: Pushed
+2026-12-11 16:59:06 4f4fb700ef54: Waiting
+2026-12-11 16:59:06 4f4fb700ef54: Waiting
+2026-12-11 16:59:06 4f4fb700ef54: Waiting
+2026-12-11 16:59:06 4f4fb700ef54: Waiting
+2026-12-11 16:59:06 4f4fb700ef54: Waiting
+2026-12-11 16:59:06 4f4fb700ef54: Mounted from tobi1008/wp-demo
+2026-12-11 16:59:06 f5da8de63e61: Pushed
+2026-12-11 16:59:06 cacdb69fd166: Pushed
+2026-12-11 16:59:06 1796983009: digest: sha256:7cb91a8091566000e5911bfa0fc16668db5ab130140625f630e2713d85abc956 size: 856
+2026-12-11 16:59:06 
+2026-12-11 16:59:06 [7] Yêu cầu K3s triển khai ứng dụng (Kèm tên miền & SSL)...
+2026-12-11 16:59:06 📦 [GÓI HOSTING] Áp giới hạn tài nguyên của gói vào deployment.yaml
+2026-12-11 16:59:06 > Chạy lệnh: kubectl apply -f k8s/deployment.yaml
+2026-12-11 16:59:06 deployment.apps/bug-config created
+2026-12-11 16:59:06 
+2026-12-11 16:59:06 > Chạy lệnh: kubectl apply -f k8s/service.yaml
+2026-12-11 16:59:07 service/bug-config created
+2026-12-11 16:59:07 
+2026-12-11 16:59:07 > Chạy lệnh: kubectl apply -f k8s/ingress.yaml
+2026-12-11 16:59:07 ingress.networking.k8s.io/bug-config created
+2026-12-11 16:59:07 
+2026-12-11 16:59:07 
+2026-12-11 16:59:07 🩺 [HERMES VERIFIER] Đang kiểm tra tổng thể trạng thái ứng dụng trên K3s...
+2026-12-11 17:00:49 🩺 [HERMES VERIFIER] Kết quả kiểm tra tổng thể
+2026-12-11 17:00:49    Trạng thái : ✅ Hoạt động ổn định
+2026-12-11 17:00:49    Workload   : deployment/bug-config (1/1 Ready)
+2026-12-11 17:00:49    Đánh giá   : Đã có 1/1 replica Ready, Pod đang Running, container đã Started và không có restart hay sự cố lỗi nào. Phân tích log cho thấy ứng dụng đã khởi động thành công.
+2026-12-11 17:00:49    Bằng chứng : - deployment/bug-config: ready_replicas 1/1
+2026-12-11 17:00:49    Bằng chứng : - Pod bug-config-56b96fdcf8-jt547: phase Running, container ready true, restarts 0, state running
+2026-12-11 17:00:49    Bằng chứng : - Sự kiện K3s: Successfully pulled image, Container created, Container started
+2026-12-11 17:00:49    Bằng chứng : - pod_logs: "npm warn config production Use `--omit=dev` instead." (chỉ là cảnh báo)
+2026-12-11 17:00:49    (Phân tích bởi: hermes, 102.5s)
+2026-12-11 17:00:49 
+2026-12-11 17:00:49 === HOÀN TẤT TRIỂN KHAI ===
+2026-12-11 17:00:49 === [HOÀN TẤT] Ứng dụng từ file nén đã online tại https://bug-config.vibe.quyenlt.com ===
+2026-12-11 17:00:49 DONE

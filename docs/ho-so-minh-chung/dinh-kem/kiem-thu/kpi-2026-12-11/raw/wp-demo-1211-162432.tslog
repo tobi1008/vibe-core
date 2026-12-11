@@ -1,0 +1,263 @@
+2026-12-11 16:24:32 🚀 [INIT] Bắt đầu quy trình Deploy CMS/Open-Source (CUSTOM): wp-demo (wp-demo.vibe.quyenlt.com) - Clean DB (MYSQL) - AI: HYDROGEN...
+2026-12-11 16:24:32 
+2026-12-11 16:24:32 === [BẮT ĐẦU TRIỂN KHAI CMS / MÃ NGUỒN MỞ] wp-demo (MYSQL) (AI: HYDROGEN) ===
+2026-12-11 16:24:32 [0] Đang kéo mã nguồn từ GitHub: https://github.com/WordPress/WordPress.git...
+2026-12-11 16:24:32 > Chạy lệnh: git clone --depth 1 https://github.com/WordPress/WordPress.git /opt/vibe-hosting/workspaces/wp-demo
+2026-12-11 16:24:32 
+2026-12-11 16:24:32 [1] Đang chuẩn bị Database nội bộ (MYSQL)...
+2026-12-11 16:24:32 [2] Đang triển khai Pod Database (MYSQL) lên K3s...
+2026-12-11 16:24:32 📦 [GÓI HOSTING] Áp giới hạn tài nguyên của gói vào db.yaml
+2026-12-11 16:24:32 > Chạy lệnh: kubectl apply -f k8s/db.yaml
+2026-12-11 16:24:32 persistentvolumeclaim/wp-demo-db-pvc created
+2026-12-11 16:24:32 statefulset.apps/wp-demo-db created
+2026-12-11 16:24:32 service/wp-demo-db-svc created
+2026-12-11 16:24:32 
+2026-12-11 16:24:32 [3] Đang chờ Pod Database khởi động...
+2026-12-11 16:24:46 ✅ Database đã sẵn sàng: wp-demo-db-0
+2026-12-11 16:24:46 ℹ️ [DB Status] Chế độ Database Trắng (Clean DB) - Đã khởi tạo MYSQL sạch. Người dùng có thể thiết lập ứng dụng trực tiếp.
+2026-12-11 16:24:46 
+2026-12-11 16:24:46 [4] Đang phân tích mã nguồn và cấu hình kết nối Database...
+2026-12-11 16:24:46    -> [WordPress Setup] Phát hiện mã nguồn WordPress! Đang tự động cấu hình Database...
+2026-12-11 16:24:46    -> [WordPress Setup] Đã cấu hình wp-config.php (Database, Secret Salts, SSL Traefik, FS_METHOD direct) và Nixpacks PHP 8.2 thành công!
+2026-12-11 16:24:46    -> [WordPress Setup] Đã khởi tạo cấu hình wp-config.php, Salt, SSL Traefik và Nixpacks PHP 8.2.
+2026-12-11 16:24:46 [AI (HYDROGEN)] Đang phân tích mã nguồn Backend và cấu hình kết nối DB...
+2026-12-11 16:24:46    -> [Auto-Patch WordPress] Đã tự động cấu hình Database vào wp-config.php thành công!
+2026-12-11 16:24:46 🤖 [Antigravity AI] Đang gửi yêu cầu tới Model [gemini-4-hydrogen-medium]...
+2026-12-11 16:25:00 ✅ [Antigravity AI] Model [gemini-4-hydrogen-medium] phản hồi thành công!
+2026-12-11 16:25:00 ℹ️ [Fallback Cấu Hình] Chuyển sang cơ chế tự động tiêm cấu hình kết nối Database mặc định...
+2026-12-11 16:25:00    -> [WordPress Setup] Phát hiện mã nguồn WordPress! Đang tự động cấu hình Database...
+2026-12-11 16:25:00    -> [WordPress Setup] Đã cấu hình wp-config.php (Database, Secret Salts, SSL Traefik, FS_METHOD direct) và Nixpacks PHP 8.2 thành công!
+2026-12-11 16:25:08    -> [Auto-Config] Đã trỏ cấu hình Database trong wp-config-sample.php về wp-demo-db-svc
+2026-12-11 16:25:08    -> [Auto-Config] Đã trỏ cấu hình Database trong wp-includes/SimplePie/src/Cache/MySQL.php về wp-demo-db-svc
+2026-12-11 16:25:08    -> Cổng hoạt động của Backend: 80
+2026-12-11 16:25:08 
+2026-12-11 16:25:08 [5] Đang Build Docker Image (tobi1008/wp-demo:1796981108)...
+2026-12-11 16:25:08 > Chạy lệnh: nixpacks build . --name tobi1008/wp-demo:1796981108
+2026-12-11 16:25:43 
+2026-12-11 16:25:43 ╔══════════════════════════════ Nixpacks v1.41.0 ══════════════════════════════╗
+2026-12-11 16:25:43 ║ setup      │ php82, php82Extensions.mysqli, php82Extensions.curl,            ║
+2026-12-11 16:25:43 ║            │ php82Extensions.gd, php82Extensions.mbstring,                   ║
+2026-12-11 16:25:43 ║            │ php82Extensions.xml, php82Extensions.zip,                       ║
+2026-12-11 16:25:43 ║            │ php82Extensions.openssl                                         ║
+2026-12-11 16:25:43 ║──────────────────────────────────────────────────────────────────────────────║
+2026-12-11 16:25:43 ║ install    │ mkdir -p /var/log/nginx && mkdir -p /var/cache/nginx            ║
+2026-12-11 16:25:43 ║──────────────────────────────────────────────────────────────────────────────║
+2026-12-11 16:25:43 ║ start      │ php -S 0.0.0.0:80                                               ║
+2026-12-11 16:25:43 ╚══════════════════════════════════════════════════════════════════════════════╝
+2026-12-11 16:25:43 
+2026-12-11 16:25:43 === Successfully Built! ===
+2026-12-11 16:25:43 
+2026-12-11 16:25:43 Run:
+2026-12-11 16:25:43   docker run -it tobi1008/wp-demo:1796981108
+2026-12-11 16:25:43 
+2026-12-11 16:25:43 [6] Đang đẩy Image lên Docker Hub...
+2026-12-11 16:25:43 > Chạy lệnh: docker push tobi1008/wp-demo:1796981108
+2026-12-11 16:26:42 The push refers to repository [docker.io/tobi1008/wp-demo]
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 44136fa355b3: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Waiting
+2026-12-11 16:26:42 2726e237d1a3: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 7962e2b983fd: Mounted from tobi1008/vietvoicestudio
+2026-12-11 16:26:42 2726e237d1a3: Mounted from tobi1008/vietvoicestudio
+2026-12-11 16:26:42 b65af0a51d86: Waiting
+2026-12-11 16:26:42 866b26ac4e47: Waiting
+2026-12-11 16:26:42 ac7484091e97: Waiting
+2026-12-11 16:26:42 b65af0a51d86: Waiting
+2026-12-11 16:26:42 866b26ac4e47: Waiting
+2026-12-11 16:26:42 b65af0a51d86: Waiting
+2026-12-11 16:26:42 866b26ac4e47: Waiting
+2026-12-11 16:26:42 b65af0a51d86: Waiting
+2026-12-11 16:26:42 866b26ac4e47: Waiting
+2026-12-11 16:26:42 866b26ac4e47: Waiting
+2026-12-11 16:26:42 b65af0a51d86: Waiting
+2026-12-11 16:26:42 e06c082a0e22: Waiting
+2026-12-11 16:26:42 b65af0a51d86: Mounted from tobi1008/vietvoicestudio
+2026-12-11 16:26:42 866b26ac4e47: Waiting
+2026-12-11 16:26:42 44136fa355b3: Pushed
+2026-12-11 16:26:42 2a877f2c84bd: Waiting
+2026-12-11 16:26:42 66ce0e1d87b5: Waiting
+2026-12-11 16:26:42 866b26ac4e47: Mounted from tobi1008/vietvoicestudio
+2026-12-11 16:26:42 198405128ba3: Waiting
+2026-12-11 16:26:42 2a877f2c84bd: Waiting
+2026-12-11 16:26:42 e06c082a0e22: Waiting
+2026-12-11 16:26:42 198405128ba3: Waiting
+2026-12-11 16:26:42 2a877f2c84bd: Waiting
+2026-12-11 16:26:42 e06c082a0e22: Waiting
+2026-12-11 16:26:42 66ce0e1d87b5: Waiting
+2026-12-11 16:26:42 198405128ba3: Waiting
+2026-12-11 16:26:42 2a877f2c84bd: Waiting
+2026-12-11 16:26:42 e06c082a0e22: Waiting
+2026-12-11 16:26:42 66ce0e1d87b5: Waiting
+2026-12-11 16:26:42 ac7484091e97: Pushed
+2026-12-11 16:26:42 198405128ba3: Waiting
+2026-12-11 16:26:42 2a877f2c84bd: Waiting
+2026-12-11 16:26:42 e06c082a0e22: Waiting
+2026-12-11 16:26:42 66ce0e1d87b5: Waiting
+2026-12-11 16:26:42 098997082844: Waiting
+2026-12-11 16:26:42 66ce0e1d87b5: Waiting
+2026-12-11 16:26:42 098997082844: Waiting
+2026-12-11 16:26:42 198405128ba3: Waiting
+2026-12-11 16:26:42 2a877f2c84bd: Waiting
+2026-12-11 16:26:42 e06c082a0e22: Waiting
+2026-12-11 16:26:42 46278e1aac37: Waiting
+2026-12-11 16:26:42 198405128ba3: Waiting
+2026-12-11 16:26:42 2a877f2c84bd: Mounted from tobi1008/vietvoicestudio
+2026-12-11 16:26:42 e06c082a0e22: Waiting
+2026-12-11 16:26:42 66ce0e1d87b5: Waiting
+2026-12-11 16:26:42 098997082844: Waiting
+2026-12-11 16:26:42 198405128ba3: Waiting
+2026-12-11 16:26:42 e06c082a0e22: Waiting
+2026-12-11 16:26:42 66ce0e1d87b5: Waiting
+2026-12-11 16:26:42 098997082844: Waiting
+2026-12-11 16:26:42 46278e1aac37: Waiting
+2026-12-11 16:26:42 e06c082a0e22: Waiting
+2026-12-11 16:26:42 66ce0e1d87b5: Waiting
+2026-12-11 16:26:42 098997082844: Waiting
+2026-12-11 16:26:42 46278e1aac37: Waiting
+2026-12-11 16:26:42 198405128ba3: Waiting
+2026-12-11 16:26:42 098997082844: Waiting
+2026-12-11 16:26:42 46278e1aac37: Waiting
+2026-12-11 16:26:42 198405128ba3: Waiting
+2026-12-11 16:26:42 e06c082a0e22: Waiting
+2026-12-11 16:26:42 66ce0e1d87b5: Waiting
+2026-12-11 16:26:42 46278e1aac37: Waiting
+2026-12-11 16:26:42 198405128ba3: Waiting
+2026-12-11 16:26:42 e06c082a0e22: Waiting
+2026-12-11 16:26:42 66ce0e1d87b5: Waiting
+2026-12-11 16:26:42 e06c082a0e22: Waiting
+2026-12-11 16:26:42 66ce0e1d87b5: Waiting
+2026-12-11 16:26:42 46278e1aac37: Waiting
+2026-12-11 16:26:42 46278e1aac37: Waiting
+2026-12-11 16:26:42 e06c082a0e22: Waiting
+2026-12-11 16:26:42 e06c082a0e22: Waiting
+2026-12-11 16:26:42 46278e1aac37: Waiting
+2026-12-11 16:26:42 46278e1aac37: Waiting
+2026-12-11 16:26:42 4f4fb700ef54: Waiting
+2026-12-11 16:26:42 e06c082a0e22: Pushed
+2026-12-11 16:26:42 66ce0e1d87b5: Pushed
+2026-12-11 16:26:42 4f4fb700ef54: Waiting
+2026-12-11 16:26:42 4f4fb700ef54: Waiting
+2026-12-11 16:26:42 46278e1aac37: Pushed
+2026-12-11 16:26:42 4f4fb700ef54: Waiting
+2026-12-11 16:26:42 4f4fb700ef54: Waiting
+2026-12-11 16:26:42 4f4fb700ef54: Waiting
+2026-12-11 16:26:42 4f4fb700ef54: Mounted from tobi1008/vietvoicestudio
+2026-12-11 16:26:42 198405128ba3: Pushed
+2026-12-11 16:26:42 098997082844: Pushed
+2026-12-11 16:26:42 1796981108: digest: sha256:d54c0068fd6b18e9bf2effb5a68215e85e77f38664b8cb33973751de51077fc4 size: 856
+2026-12-11 16:26:42 
+2026-12-11 16:26:42 [7] Đang khởi chạy Ứng dụng Web trên K3s...
+2026-12-11 16:26:42 📦 [GÓI HOSTING] Áp giới hạn tài nguyên của gói vào deployment.yaml
+2026-12-11 16:26:42 > Chạy lệnh: kubectl apply -f k8s/deployment.yaml
+2026-12-11 16:26:42 deployment.apps/wp-demo created
+2026-12-11 16:26:42 
+2026-12-11 16:26:42 > Chạy lệnh: kubectl apply -f k8s/service.yaml
+2026-12-11 16:26:42 service/wp-demo-svc created
+2026-12-11 16:26:42 
+2026-12-11 16:26:42 > Chạy lệnh: kubectl apply -f k8s/ingress.yaml
+2026-12-11 16:26:42 ingress.networking.k8s.io/wp-demo-ingress created
+2026-12-11 16:26:42 
+2026-12-11 16:26:42 
+2026-12-11 16:26:42 🩺 [HERMES VERIFIER] Đang kiểm tra tổng thể trạng thái ứng dụng trên K3s...
+2026-12-11 16:28:27 🩺 [HERMES VERIFIER] Kết quả kiểm tra tổng thể
+2026-12-11 16:28:27    Trạng thái : ✅ Hoạt động ổn định
+2026-12-11 16:28:27    Workload   : statefulset/wp-demo-db (1/1 Ready)
+2026-12-11 16:28:27    Workload   : deployment/wp-demo (1/1 Ready)
+2026-12-11 16:28:27    Đánh giá   : Ứng dụng wp-demo đã triển khai thành công. Pod wp-demo-7cd968744f-x2hhj đang ở trạng thái Running, container ready với 0 restart, và deployment/wp-demo có 1/1 replica sẵn sàng.
+2026-12-11 16:28:27    Bằng chứng : - deployment/wp-demo: replicas 1, ready_replicas 1
+2026-12-11 16:28:27    Bằng chứng : - pod wp-demo-7cd968744f-x2hhj: phase Running, container wp-demo ready true, restarts 0, state running
+2026-12-11 16:28:27    Bằng chứng : - pod_logs cho thấy PHP Development Server đã khởi động trên 0.0.0.0:80 và ghi nhận yêu cầu HTTP GET / trả 302
+2026-12-11 16:28:27    Bằng chứng : - Rollout sẵn sàng: True; Lỗi pipeline: Không có
+2026-12-11 16:28:27    Bằng chứng : - Pod wp-demo-db-0 cũng Running và ready với 0 restart
+2026-12-11 16:28:27    (Phân tích bởi: hermes, 105.0s)
+2026-12-11 16:28:27 
+2026-12-11 16:28:27 === HOÀN TẤT TRIỂN KHAI CMS / OPEN-SOURCE ===
+2026-12-11 16:28:27 🌐 Truy cập ứng dụng: https://wp-demo.vibe.quyenlt.com
+2026-12-11 16:28:27 🗄️ Database (MYSQL): wp-demo-db-svc (DB: wp_demo_db, User: wp_demo)
+2026-12-11 16:28:27 DONE

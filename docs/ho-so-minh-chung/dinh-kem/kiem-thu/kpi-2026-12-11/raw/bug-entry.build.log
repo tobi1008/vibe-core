@@ -1,0 +1,181 @@
+🚀 [INIT] Bắt đầu quy trình Deploy từ file nén: bug-entry (bug-entry.zip) - AI: HYDROGEN...
+
+=== [BẮT ĐẦU DEPLOY TỪ FILE NÉN] bug-entry (AI Engine: HYDROGEN) ===
+[1] Đang tiến hành giải nén file: bug-entry_bug-entry.zip...
+✅ Giải nén và chuẩn hóa cấu trúc thư mục thành công!
+[1.5] [AUTO-HEAL] Đang tự động quét và sửa lỗi IP nội bộ (localhost -> 0.0.0.0)...
+[2] Đang quét cấu trúc mã nguồn dự án...
+> Chạy lệnh: tree -L 3 -I node_modules|.git|venv|vendor|dist|build|target|wp-includes|wp-admin|.cache /opt/vibe-hosting/workspaces/bug-entry
+/opt/vibe-hosting/workspaces/bug-entry
+├── package.json
+└── server.js
+
+0 directories, 2 files
+
+
+[3] (Lần thử 1/3) Bắt đầu gọi Antigravity AI phân tích mã nguồn...
+🤖 [AI Engine: HYDROGEN] Đang phân tích mã nguồn giải nén và sinh cấu hình...
+🤖 [Antigravity AI] Đang gửi yêu cầu tới Model [gemini-4-hydrogen-medium]...
+✅ [Antigravity AI] Model [gemini-4-hydrogen-medium] phản hồi thành công!
+ 🛠️ [AUTO-HEAL] AI đang tự động vá lỗi file cấu hình: package.json...
+[4] Đang lưu cấu hình K3s & Nixpacks...
+[5] Bắt đầu build Docker image (tobi1008/bug-entry:1796981968)...
+> Chạy lệnh: nixpacks build . --name tobi1008/bug-entry:1796981968
+
+╔════════ Nixpacks v1.41.0 ═══════╗
+║ setup      │ nodejs_20, npm-9_x ║
+║─────────────────────────────────║
+║ install    │ npm i              ║
+║─────────────────────────────────║
+║ start      │ node server.js     ║
+╚═════════════════════════════════╝
+
+=== Successfully Built! ===
+
+Run:
+  docker run -it tobi1008/bug-entry:1796981968
+
+[6] Đang đẩy Image lên Docker Hub (tobi1008)...
+> Chạy lệnh: docker push tobi1008/bug-entry:1796981968
+The push refers to repository [docker.io/tobi1008/bug-entry]
+44136fa355b3: Waiting
+44136fa355b3: Waiting
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Mounted from tobi1008/wp-demo
+2726e237d1a3: Waiting
+2726e237d1a3: Waiting
+2726e237d1a3: Waiting
+2726e237d1a3: Mounted from tobi1008/wp-demo
+f35de0fa948b: Waiting
+f35de0fa948b: Waiting
+f35de0fa948b: Waiting
+f35de0fa948b: Waiting
+f35de0fa948b: Waiting
+f35de0fa948b: Waiting
+7962e2b983fd: Waiting
+f35de0fa948b: Waiting
+7962e2b983fd: Waiting
+7962e2b983fd: Waiting
+7962e2b983fd: Waiting
+7962e2b983fd: Waiting
+7962e2b983fd: Waiting
+7962e2b983fd: Mounted from tobi1008/wp-demo
+b65af0a51d86: Waiting
+f35de0fa948b: Pushed
+b65af0a51d86: Waiting
+b65af0a51d86: Waiting
+b65af0a51d86: Waiting
+b65af0a51d86: Waiting
+b65af0a51d86: Mounted from tobi1008/wp-demo
+866b26ac4e47: Waiting
+866b26ac4e47: Waiting
+866b26ac4e47: Waiting
+866b26ac4e47: Waiting
+866b26ac4e47: Waiting
+866b26ac4e47: Mounted from tobi1008/wp-demo
+2a877f2c84bd: Waiting
+2a877f2c84bd: Waiting
+2a877f2c84bd: Waiting
+2a877f2c84bd: Waiting
+2a877f2c84bd: Waiting
+2a877f2c84bd: Waiting
+2a877f2c84bd: Mounted from tobi1008/wp-demo
+65a72215f912: Waiting
+65a72215f912: Waiting
+65a72215f912: Waiting
+65a72215f912: Waiting
+65a72215f912: Waiting
+65a72215f912: Waiting
+65a72215f912: Pushed
+0bdba7206960: Waiting
+0bdba7206960: Waiting
+0bdba7206960: Waiting
+0bdba7206960: Waiting
+0bdba7206960: Waiting
+0bdba7206960: Waiting
+17755c84c083: Waiting
+17755c84c083: Waiting
+17755c84c083: Waiting
+17755c84c083: Waiting
+17755c84c083: Waiting
+17755c84c083: Waiting
+17755c84c083: Waiting
+17755c84c083: Waiting
+17755c84c083: Waiting
+17755c84c083: Waiting
+17755c84c083: Waiting
+211b6d121f01: Waiting
+211b6d121f01: Waiting
+211b6d121f01: Waiting
+211b6d121f01: Waiting
+211b6d121f01: Waiting
+211b6d121f01: Waiting
+211b6d121f01: Waiting
+211b6d121f01: Waiting
+211b6d121f01: Waiting
+17755c84c083: Pushed
+55a5b396ee66: Waiting
+55a5b396ee66: Waiting
+55a5b396ee66: Waiting
+55a5b396ee66: Waiting
+55a5b396ee66: Waiting
+55a5b396ee66: Waiting
+211b6d121f01: Pushed
+55a5b396ee66: Pushed
+4f4fb700ef54: Waiting
+4f4fb700ef54: Waiting
+4f4fb700ef54: Waiting
+4f4fb700ef54: Waiting
+4f4fb700ef54: Waiting
+4f4fb700ef54: Mounted from tobi1008/wp-demo
+0bdba7206960: Pushed
+1796981968: digest: sha256:8790b6221246756dc1afea48fab32296b393bb3cc510226ab94e737ab58a2c11 size: 856
+
+[7] Yêu cầu K3s triển khai ứng dụng (Kèm tên miền & SSL)...
+📦 [GÓI HOSTING] Áp giới hạn tài nguyên của gói vào deployment.yaml
+> Chạy lệnh: kubectl apply -f k8s/deployment.yaml
+deployment.apps/bug-entry created
+
+> Chạy lệnh: kubectl apply -f k8s/service.yaml
+service/bug-entry created
+
+> Chạy lệnh: kubectl apply -f k8s/ingress.yaml
+ingress.networking.k8s.io/bug-entry created
+
+
+🩺 [HERMES VERIFIER] Đang kiểm tra tổng thể trạng thái ứng dụng trên K3s...
+🩺 [HERMES VERIFIER] Kết quả kiểm tra tổng thể
+   Trạng thái : ✅ Hoạt động ổn định
+   Workload   : deployment/bug-entry (1/1 Ready)
+   Đánh giá   : Ứng dụng bug-entry đã triển khai thành công: Pod đang Running, container Ready, 1/1 replica sẵn sàng và không có sự cố lỗi nào.
+   Bằng chứng : - deployment/bug-entry: replicas 1, ready_replicas 1
+   Bằng chứng : - Pod bug-entry-855c6b5cd6-6xnr9: phase Running, container bug-entry ready=true, restarts=0, state running
+   Bằng chứng : - Sự kiện K3s: Pulling image tobi1008/bug-entry:1796981968 → Pulled thành công → Container created → Container started
+   Bằng chứng : - Rollout sẵn sàng: True
+   Bằng chứng : - Phân loại sơ bộ: healthy
+   (Phân tích bởi: hermes, 72.2s)
+
+=== HOÀN TẤT TRIỂN KHAI ===
+=== [HOÀN TẤT] Ứng dụng từ file nén đã online tại https://bug-entry.vibe.quyenlt.com ===
+DONE

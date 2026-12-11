@@ -1,0 +1,894 @@
+2026-12-11 16:49:56 🚀 [INIT] Đã tiếp nhận yêu cầu triển khai Fullstack (2 Repos): sample-notes - AI: HYDROGEN
+2026-12-11 16:49:56    - Frontend: sample-notes.vibe.quyenlt.com (https://github.com/tobi1008/vibe-sample-fe)
+2026-12-11 16:49:56    - Backend : api-sample-notes.vibe.quyenlt.com (https://github.com/tobi1008/vibe-sample-be)
+2026-12-11 16:49:56    - Database: MYSQL
+2026-12-11 16:49:56 ---------------------------------------------------
+2026-12-11 16:49:56 
+2026-12-11 16:49:56 === [BẮT ĐẦU TRIỂN KHAI FULLSTACK] sample-notes (AI Engine: HYDROGEN) ===
+2026-12-11 16:49:56 
+2026-12-11 16:49:56 --- BƯỚC 1: KHỞI TẠO DATABASE CHUNG (MYSQL) ---
+2026-12-11 16:49:56 📦 [GÓI HOSTING] Áp giới hạn tài nguyên của gói vào db.yaml
+2026-12-11 16:49:56 > Chạy lệnh: kubectl apply -f /opt/vibe-hosting/workspaces/sample-notes-be/k8s/db.yaml
+2026-12-11 16:49:56 persistentvolumeclaim/sample-notes-db-pvc created
+2026-12-11 16:49:56 statefulset.apps/sample-notes-db created
+2026-12-11 16:49:56 service/sample-notes-db-svc created
+2026-12-11 16:49:56 
+2026-12-11 16:49:56 
+2026-12-11 16:49:56 --- BƯỚC 2: TRIỂN KHAI BACKEND (api-sample-notes.vibe.quyenlt.com) ---
+2026-12-11 16:49:56 > Chạy lệnh: rm -rf /opt/vibe-hosting/workspaces/sample-notes-be
+2026-12-11 16:49:56 > Chạy lệnh: git clone https://github.com/tobi1008/vibe-sample-be /opt/vibe-hosting/workspaces/sample-notes-be
+2026-12-11 16:49:56 [AI (HYDROGEN)] Đang phân tích mã nguồn Backend và cấu hình kết nối DB...
+2026-12-11 16:49:56 🤖 [Antigravity AI] Đang gửi yêu cầu tới Model [gemini-4-hydrogen-medium]...
+2026-12-11 16:49:56 ✅ [Antigravity AI] Model [gemini-4-hydrogen-medium] phản hồi thành công!
+2026-12-11 16:49:56 ⚠️ [LỖI JSON AGY] Không thể parse JSON từ output của agy: Expecting value: line 1 column 1 (char 0)
+2026-12-11 16:49:56 Raw Output: Dữ liệu trong yêu cầu hiện tại **thiếu mã nguồn và file cấu hình** (chỉ mới có `package.json`), nên chưa đủ thông tin để xác định file cần sửa, giữ nguyên các cấu hình hiện có, cũng như xác định chính xác `app_port` mà backend đang lắng nghe.
+2026-12-11 16:49:56 
+2026-12-11 16:49:56 Vui lòng cung cấp thêm:
+2026-12-11 16:49:56 1. Nội dung file `server.js` (en...
+2026-12-11 16:49:56 ⚠️ Tất cả các Model AI (HYDROGEN) đều không phản hồi: Expecting value: line 1 column 1 (char 0).
+2026-12-11 16:49:56 ℹ️ [Fallback Cấu Hình] Chuyển sang cơ chế tự động tiêm cấu hình kết nối Database mặc định...
+2026-12-11 16:49:56    -> [Auto-Config] Đã trỏ cấu hình Database trong db.js về sample-notes-db-svc
+2026-12-11 16:49:56    -> Cổng hoạt động của Backend: 3000
+2026-12-11 16:49:56 Đang build Backend Image (tobi1008/sample-notes-be:1796981785)...
+2026-12-11 16:49:56 > Chạy lệnh: nixpacks build . --name tobi1008/sample-notes-be:1796981785
+2026-12-11 16:49:56 
+2026-12-11 16:49:56 ╔════════ Nixpacks v1.41.0 ═══════╗
+2026-12-11 16:49:56 ║ setup      │ nodejs_24, npm-9_x ║
+2026-12-11 16:49:56 ║─────────────────────────────────║
+2026-12-11 16:49:56 ║ install    │ npm ci             ║
+2026-12-11 16:49:56 ║─────────────────────────────────║
+2026-12-11 16:49:56 ║ start      │ npm run start      ║
+2026-12-11 16:49:56 ╚═════════════════════════════════╝
+2026-12-11 16:49:56 
+2026-12-11 16:49:56 === Successfully Built! ===
+2026-12-11 16:49:56 
+2026-12-11 16:49:56 Run:
+2026-12-11 16:49:56   docker run -it tobi1008/sample-notes-be:1796981785
+2026-12-11 16:49:56 
+2026-12-11 16:49:56 > Chạy lệnh: docker push tobi1008/sample-notes-be:1796981785
+2026-12-11 16:49:56 The push refers to repository [docker.io/tobi1008/sample-notes-be]
+2026-12-11 16:49:56 7962e2b983fd: Waiting
+2026-12-11 16:49:56 2726e237d1a3: Waiting
+2026-12-11 16:49:56 526fe68bf18c: Waiting
+2026-12-11 16:49:56 44136fa355b3: Waiting
+2026-12-11 16:49:56 526fe68bf18c: Waiting
+2026-12-11 16:49:56 44136fa355b3: Waiting
+2026-12-11 16:49:56 7962e2b983fd: Waiting
+2026-12-11 16:49:56 2726e237d1a3: Waiting
+2026-12-11 16:49:56 2726e237d1a3: Waiting
+2026-12-11 16:49:56 526fe68bf18c: Waiting
+2026-12-11 16:49:56 44136fa355b3: Waiting
+2026-12-11 16:49:56 7962e2b983fd: Waiting
+2026-12-11 16:49:56 2726e237d1a3: Waiting
+2026-12-11 16:49:56 526fe68bf18c: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 526fe68bf18c: Waiting
+2026-12-11 16:49:57 526fe68bf18c: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 526fe68bf18c: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 526fe68bf18c: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 526fe68bf18c: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 526fe68bf18c: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 526fe68bf18c: Waiting
+2026-12-11 16:49:57 526fe68bf18c: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 526fe68bf18c: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 526fe68bf18c: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 526fe68bf18c: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 526fe68bf18c: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 526fe68bf18c: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 526fe68bf18c: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 526fe68bf18c: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 526fe68bf18c: Waiting
+2026-12-11 16:49:57 526fe68bf18c: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 866b26ac4e47: Waiting
+2026-12-11 16:49:57 2a877f2c84bd: Waiting
+2026-12-11 16:49:57 44136fa355b3: Mounted from tobi1008/wp-demo
+2026-12-11 16:49:57 7962e2b983fd: Mounted from tobi1008/wp-demo
+2026-12-11 16:49:57 2726e237d1a3: Mounted from tobi1008/wp-demo
+2026-12-11 16:49:57 b65af0a51d86: Waiting
+2026-12-11 16:49:57 b65af0a51d86: Waiting
+2026-12-11 16:49:57 866b26ac4e47: Waiting
+2026-12-11 16:49:57 2a877f2c84bd: Waiting
+2026-12-11 16:49:57 b65af0a51d86: Waiting
+2026-12-11 16:49:57 866b26ac4e47: Waiting
+2026-12-11 16:49:57 2a877f2c84bd: Waiting
+2026-12-11 16:49:57 2a877f2c84bd: Waiting
+2026-12-11 16:49:57 b65af0a51d86: Waiting
+2026-12-11 16:49:57 866b26ac4e47: Waiting
+2026-12-11 16:49:57 b65af0a51d86: Waiting
+2026-12-11 16:49:57 866b26ac4e47: Waiting
+2026-12-11 16:49:57 2a877f2c84bd: Waiting
+2026-12-11 16:49:57 b65af0a51d86: Waiting
+2026-12-11 16:49:57 866b26ac4e47: Waiting
+2026-12-11 16:49:57 2a877f2c84bd: Waiting
+2026-12-11 16:49:57 b9e83dda27ad: Waiting
+2026-12-11 16:49:57 6b904df9b5d3: Waiting
+2026-12-11 16:49:57 b65af0a51d86: Mounted from tobi1008/wp-demo
+2026-12-11 16:49:57 866b26ac4e47: Mounted from tobi1008/wp-demo
+2026-12-11 16:49:57 2a877f2c84bd: Waiting
+2026-12-11 16:49:57 2a877f2c84bd: Waiting
+2026-12-11 16:49:57 b9e83dda27ad: Waiting
+2026-12-11 16:49:57 6b904df9b5d3: Waiting
+2026-12-11 16:49:57 526fe68bf18c: Pushed
+2026-12-11 16:49:57 b9e83dda27ad: Waiting
+2026-12-11 16:49:57 6b904df9b5d3: Waiting
+2026-12-11 16:49:57 2769804dc44f: Waiting
+2026-12-11 16:49:57 078b1defd82f: Waiting
+2026-12-11 16:49:57 741736f906c5: Waiting
+2026-12-11 16:49:57 2a877f2c84bd: Mounted from tobi1008/wp-demo
+2026-12-11 16:49:57 741736f906c5: Waiting
+2026-12-11 16:49:57 b9e83dda27ad: Waiting
+2026-12-11 16:49:57 6b904df9b5d3: Waiting
+2026-12-11 16:49:57 2769804dc44f: Waiting
+2026-12-11 16:49:57 078b1defd82f: Waiting
+2026-12-11 16:49:57 2769804dc44f: Waiting
+2026-12-11 16:49:57 078b1defd82f: Waiting
+2026-12-11 16:49:57 741736f906c5: Waiting
+2026-12-11 16:49:57 b9e83dda27ad: Waiting
+2026-12-11 16:49:57 6b904df9b5d3: Waiting
+2026-12-11 16:49:57 b9e83dda27ad: Waiting
+2026-12-11 16:49:57 6b904df9b5d3: Waiting
+2026-12-11 16:49:57 2769804dc44f: Waiting
+2026-12-11 16:49:57 078b1defd82f: Waiting
+2026-12-11 16:49:57 741736f906c5: Waiting
+2026-12-11 16:49:57 2769804dc44f: Waiting
+2026-12-11 16:49:57 078b1defd82f: Waiting
+2026-12-11 16:49:57 741736f906c5: Waiting
+2026-12-11 16:49:57 2769804dc44f: Waiting
+2026-12-11 16:49:57 078b1defd82f: Waiting
+2026-12-11 16:49:57 741736f906c5: Waiting
+2026-12-11 16:49:57 4f4fb700ef54: Waiting
+2026-12-11 16:49:57 b9e83dda27ad: Pushed
+2026-12-11 16:49:57 4f4fb700ef54: Waiting
+2026-12-11 16:49:57 4f4fb700ef54: Waiting
+2026-12-11 16:49:57 741736f906c5: Pushed
+2026-12-11 16:49:57 4f4fb700ef54: Waiting
+2026-12-11 16:49:57 4f4fb700ef54: Waiting
+2026-12-11 16:49:57 2769804dc44f: Pushed
+2026-12-11 16:49:57 4f4fb700ef54: Mounted from tobi1008/wp-demo
+2026-12-11 16:49:57 078b1defd82f: Pushed
+2026-12-11 16:49:57 6b904df9b5d3: Pushed
+2026-12-11 16:49:57 1796981785: digest: sha256:5bef03de070f5a96d71507010265c5fa5cf8f0641ba999df6eda469c49358f45 size: 856
+2026-12-11 16:49:57 
+2026-12-11 16:49:57 📦 [GÓI HOSTING] Áp giới hạn tài nguyên của gói vào deployment.yaml
+2026-12-11 16:49:57 > Chạy lệnh: kubectl apply -f /opt/vibe-hosting/workspaces/sample-notes-be/k8s/deployment.yaml
+2026-12-11 16:49:57 deployment.apps/sample-notes-be created
+2026-12-11 16:49:57 
+2026-12-11 16:49:57 > Chạy lệnh: kubectl apply -f /opt/vibe-hosting/workspaces/sample-notes-be/k8s/service.yaml
+2026-12-11 16:49:57 service/sample-notes-be-svc created
+2026-12-11 16:49:57 
+2026-12-11 16:49:57 > Chạy lệnh: kubectl apply -f /opt/vibe-hosting/workspaces/sample-notes-be/k8s/ingress.yaml
+2026-12-11 16:49:57 ingress.networking.k8s.io/sample-notes-be-ingress created
+2026-12-11 16:49:57 
+2026-12-11 16:49:57 ✅ Backend đã online tại: https://api-sample-notes.vibe.quyenlt.com
+2026-12-11 16:49:57 
+2026-12-11 16:49:57 --- BƯỚC 3: TRIỂN KHAI FRONTEND (sample-notes.vibe.quyenlt.com) ---
+2026-12-11 16:49:57 > Chạy lệnh: git clone https://github.com/tobi1008/vibe-sample-fe /opt/vibe-hosting/workspaces/sample-notes-fe
+2026-12-11 16:49:57 [FE Linker] Đang liên kết Frontend tới Backend API (https://api-sample-notes.vibe.quyenlt.com)...
+2026-12-11 16:49:57    -> Cổng hoạt động của Frontend: 3000
+2026-12-11 16:49:57 Đang build Frontend Image (tobi1008/sample-notes-fe:1796981945)...
+2026-12-11 16:49:57 > Chạy lệnh: nixpacks build . --name tobi1008/sample-notes-fe:1796981945
+2026-12-11 16:49:57 
+2026-12-11 16:49:57 ╔══════════════════════════════ Nixpacks v1.41.0 ══════════════════════════════╗
+2026-12-11 16:49:57 ║ setup      │ nodejs_18, npm-9_x                                              ║
+2026-12-11 16:49:57 ║──────────────────────────────────────────────────────────────────────────────║
+2026-12-11 16:49:57 ║ caddy      │ pkgs: caddy                                                     ║
+2026-12-11 16:49:57 ║            │ cmds: caddy fmt --overwrite /assets/Caddyfile                   ║
+2026-12-11 16:49:57 ║──────────────────────────────────────────────────────────────────────────────║
+2026-12-11 16:49:57 ║ install    │ npm ci                                                          ║
+2026-12-11 16:49:57 ║──────────────────────────────────────────────────────────────────────────────║
+2026-12-11 16:49:57 ║ build      │ npm run build                                                   ║
+2026-12-11 16:49:57 ║──────────────────────────────────────────────────────────────────────────────║
+2026-12-11 16:49:57 ║ start      │ exec caddy run --config /assets/Caddyfile --adapter caddyfile   ║
+2026-12-11 16:49:57 ║            │ 2>&1                                                            ║
+2026-12-11 16:49:57 ╚══════════════════════════════════════════════════════════════════════════════╝
+2026-12-11 16:49:57 
+2026-12-11 16:49:57 === Successfully Built! ===
+2026-12-11 16:49:57 
+2026-12-11 16:49:57 Run:
+2026-12-11 16:49:57   docker run -it tobi1008/sample-notes-fe:1796981945
+2026-12-11 16:49:57 
+2026-12-11 16:49:57 > Chạy lệnh: docker push tobi1008/sample-notes-fe:1796981945
+2026-12-11 16:49:57 The push refers to repository [docker.io/tobi1008/sample-notes-fe]
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 18da2cf6e57b: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 44136fa355b3: Waiting
+2026-12-11 16:49:57 7962e2b983fd: Waiting
+2026-12-11 16:49:57 2726e237d1a3: Waiting
+2026-12-11 16:49:57 44136fa355b3: Mounted from tobi1008/wp-demo
+2026-12-11 16:49:57 7962e2b983fd: Mounted from tobi1008/wp-demo
+2026-12-11 16:49:57 2726e237d1a3: Mounted from tobi1008/wp-demo
+2026-12-11 16:49:57 b65af0a51d86: Waiting
+2026-12-11 16:49:57 866b26ac4e47: Waiting
+2026-12-11 16:49:57 2a877f2c84bd: Waiting
+2026-12-11 16:49:57 b65af0a51d86: Waiting
+2026-12-11 16:49:57 866b26ac4e47: Waiting
+2026-12-11 16:49:57 2a877f2c84bd: Waiting
+2026-12-11 16:49:57 b65af0a51d86: Waiting
+2026-12-11 16:49:57 866b26ac4e47: Waiting
+2026-12-11 16:49:57 2a877f2c84bd: Waiting
+2026-12-11 16:49:57 b65af0a51d86: Waiting
+2026-12-11 16:49:57 866b26ac4e47: Waiting
+2026-12-11 16:49:57 2a877f2c84bd: Waiting
+2026-12-11 16:49:57 b65af0a51d86: Waiting
+2026-12-11 16:49:57 866b26ac4e47: Waiting
+2026-12-11 16:49:57 2a877f2c84bd: Waiting
+2026-12-11 16:49:57 7ae49979207b: Waiting
+2026-12-11 16:49:57 f248fc546cbe: Waiting
+2026-12-11 16:49:57 b65af0a51d86: Mounted from tobi1008/wp-demo
+2026-12-11 16:49:57 866b26ac4e47: Waiting
+2026-12-11 16:49:57 2a877f2c84bd: Mounted from tobi1008/wp-demo
+2026-12-11 16:49:57 7ae49979207b: Waiting
+2026-12-11 16:49:57 f248fc546cbe: Waiting
+2026-12-11 16:49:57 a1366216f1c8: Waiting
+2026-12-11 16:49:57 dd4e458f6d9c: Waiting
+2026-12-11 16:49:57 866b26ac4e47: Mounted from tobi1008/wp-demo
+2026-12-11 16:49:57 18da2cf6e57b: Pushed
+2026-12-11 16:49:57 7ae49979207b: Waiting
+2026-12-11 16:49:57 f248fc546cbe: Waiting
+2026-12-11 16:49:57 a1366216f1c8: Waiting
+2026-12-11 16:49:57 dd4e458f6d9c: Waiting
+2026-12-11 16:49:57 7ae49979207b: Waiting
+2026-12-11 16:49:57 f248fc546cbe: Waiting
+2026-12-11 16:49:57 a1366216f1c8: Waiting
+2026-12-11 16:49:57 dd4e458f6d9c: Waiting
+2026-12-11 16:49:57 a1366216f1c8: Waiting
+2026-12-11 16:49:57 dd4e458f6d9c: Waiting
+2026-12-11 16:49:57 7ae49979207b: Waiting
+2026-12-11 16:49:57 f248fc546cbe: Waiting
+2026-12-11 16:49:57 7ae49979207b: Waiting
+2026-12-11 16:49:57 f248fc546cbe: Waiting
+2026-12-11 16:49:57 a1366216f1c8: Waiting
+2026-12-11 16:49:57 dd4e458f6d9c: Waiting
+2026-12-11 16:49:57 7384bc07803d: Waiting
+2026-12-11 16:49:57 7384bc07803d: Waiting
+2026-12-11 16:49:57 a1366216f1c8: Waiting
+2026-12-11 16:49:57 dd4e458f6d9c: Waiting
+2026-12-11 16:49:57 7384bc07803d: Waiting
+2026-12-11 16:49:57 7384bc07803d: Waiting
+2026-12-11 16:49:57 7384bc07803d: Waiting
+2026-12-11 16:49:57 7384bc07803d: Waiting
+2026-12-11 16:49:57 a1366216f1c8: Pushed
+2026-12-11 16:49:57 66fc01bd85aa: Waiting
+2026-12-11 16:49:57 13e8cc43a892: Waiting
+2026-12-11 16:49:57 7ae49979207b: Pushed
+2026-12-11 16:49:57 66fc01bd85aa: Waiting
+2026-12-11 16:49:57 13e8cc43a892: Waiting
+2026-12-11 16:49:57 66fc01bd85aa: Waiting
+2026-12-11 16:49:57 13e8cc43a892: Waiting
+2026-12-11 16:49:57 66fc01bd85aa: Waiting
+2026-12-11 16:49:57 13e8cc43a892: Waiting
+2026-12-11 16:49:57 66fc01bd85aa: Waiting
+2026-12-11 16:49:57 13e8cc43a892: Waiting
+2026-12-11 16:49:57 66fc01bd85aa: Waiting
+2026-12-11 16:49:57 13e8cc43a892: Waiting
+2026-12-11 16:49:57 13e8cc43a892: Waiting
+2026-12-11 16:49:57 7384bc07803d: Pushed
+2026-12-11 16:49:57 4f4fb700ef54: Waiting
+2026-12-11 16:49:57 4f4fb700ef54: Waiting
+2026-12-11 16:49:57 4f4fb700ef54: Waiting
+2026-12-11 16:49:57 4f4fb700ef54: Waiting
+2026-12-11 16:49:57 4f4fb700ef54: Waiting
+2026-12-11 16:49:57 8c80c25b3dc5: Waiting
+2026-12-11 16:49:57 4f4fb700ef54: Mounted from tobi1008/wp-demo
+2026-12-11 16:49:57 8c80c25b3dc5: Waiting
+2026-12-11 16:49:57 8c80c25b3dc5: Waiting
+2026-12-11 16:49:57 8c80c25b3dc5: Waiting
+2026-12-11 16:49:57 13e8cc43a892: Pushed
+2026-12-11 16:49:57 8c80c25b3dc5: Waiting
+2026-12-11 16:49:57 4f4fb700ef54: Mounted from tobi1008/wp-demo
+2026-12-11 16:49:57 3ea72a0ec8e1: Waiting
+2026-12-11 16:49:57 8c80c25b3dc5: Waiting
+2026-12-11 16:49:57 3ea72a0ec8e1: Waiting
+2026-12-11 16:49:57 3ea72a0ec8e1: Waiting
+2026-12-11 16:49:57 8c80c25b3dc5: Waiting
+2026-12-11 16:49:57 3ea72a0ec8e1: Waiting
+2026-12-11 16:49:57 66fc01bd85aa: Pushed
+2026-12-11 16:49:57 011680414f36: Waiting
+2026-12-11 16:49:57 3ea72a0ec8e1: Waiting
+2026-12-11 16:49:57 011680414f36: Waiting
+2026-12-11 16:49:57 3ea72a0ec8e1: Waiting
+2026-12-11 16:49:57 011680414f36: Waiting
+2026-12-11 16:49:57 3ea72a0ec8e1: Waiting
+2026-12-11 16:49:57 011680414f36: Waiting
+2026-12-11 16:49:57 011680414f36: Waiting
+2026-12-11 16:49:57 011680414f36: Pushed
+2026-12-11 16:49:57 4f4fb700ef54: Mounted from tobi1008/wp-demo
+2026-12-11 16:49:57 3ea72a0ec8e1: Pushed
+2026-12-11 16:49:57 8c80c25b3dc5: Pushed
+2026-12-11 16:49:57 f248fc546cbe: Pushed
+2026-12-11 16:49:57 dd4e458f6d9c: Pushed
+2026-12-11 16:49:57 1796981945: digest: sha256:f0704a2e6d91afae63a804faf31473e9f9a45271767fb765a8e787b88ce849c7 size: 856
+2026-12-11 16:49:57 
+2026-12-11 16:49:57 📦 [GÓI HOSTING] Áp giới hạn tài nguyên của gói vào deployment.yaml
+2026-12-11 16:49:57 > Chạy lệnh: kubectl apply -f /opt/vibe-hosting/workspaces/sample-notes-fe/k8s/deployment.yaml
+2026-12-11 16:49:57 deployment.apps/sample-notes-fe created
+2026-12-11 16:49:57 
+2026-12-11 16:49:57 > Chạy lệnh: kubectl apply -f /opt/vibe-hosting/workspaces/sample-notes-fe/k8s/service.yaml
+2026-12-11 16:49:57 service/sample-notes-fe-svc created
+2026-12-11 16:49:57 
+2026-12-11 16:49:57 > Chạy lệnh: kubectl apply -f /opt/vibe-hosting/workspaces/sample-notes-fe/k8s/ingress.yaml
+2026-12-11 16:49:57 ingress.networking.k8s.io/sample-notes-fe-ingress created
+2026-12-11 16:49:57 
+2026-12-11 16:49:57 ✅ Frontend đã online tại: https://sample-notes.vibe.quyenlt.com
+2026-12-11 16:49:57 
+2026-12-11 16:49:57 🩺 [HERMES VERIFIER] Đang kiểm tra tổng thể trạng thái ứng dụng trên K3s...
+2026-12-11 16:49:57 🩺 [HERMES VERIFIER] Kết quả kiểm tra tổng thể
+2026-12-11 16:49:57    Trạng thái : ❌ Lỗi mã nguồn (container crash khi chạy)
+2026-12-11 16:49:57    Workload   : statefulset/sample-notes-db (1/1 Ready)
+2026-12-11 16:49:57    Workload   : deployment/sample-notes-be (0/1 Ready)
+2026-12-11 16:49:57    Workload   : deployment/sample-notes-fe (1/1 Ready)
+2026-12-11 16:49:57    Đánh giá   : Pod frontend và MySQL đã Ready, nhưng pod backend sample-notes-be đang ở CrashLoopBackOff (4 lần khởi động lại, exit code 1) vì ứng dụng Node không kết nối được MySQL do lỗi xác thực caching_sha2_password khi không dùng TLS. Đây là lỗi ở tầng ứng dụng/cấu hình kết nối DB của backend, không phải lỗi build hay hạ tầng pipeline.
+2026-12-11 16:49:57    Bằng chứng : - deployment/sample-notes-be: ready_replicas=0, pod state=waiting reason=CrashLoopBackOff, last_terminated reason=Error exit_code=1, restarts=4
+2026-12-11 16:49:57    Bằng chứng : - Pod logs backend: 'DB init failed: Server requested authentication using caching_sha2_password, which needs the server's RSA public key... set allowPublicKeyRetrieval to true...'
+2026-12-11 16:49:57    Bằng chứng : - Deployment sample-notes-fe: ready_replicas=1, pod Running và ready
+2026-12-11 16:49:57    Bằng chứng : - Deployment statefulset/sample-notes-db: ready_replicas=1, pod Running và ready, logs MySQL ghi 'ready for connections' port 3306
+2026-12-11 16:49:57    Bằng chứng : - Sự kiện K3s gần nhất: Pulled image backend thành công và BackOff restarting failed container sample-notes-be
+2026-12-11 16:49:57    Bằng chứng : - Kết luận build/pipeline: không có lỗi pipeline, image backend đã build và push thành công
+2026-12-11 16:49:57    Gợi ý      : - Cấu hình backend để kết nối MySQL an toàn: bật TLS cho kết nối MySQL hoặc cấp đúng public key/chứng chỉ được tin cậy; nếu chấp nhận rủi ro trong môi trường nội bộ thì có thể bật allowPublicKeyRetrieval=true.
+2026-12-11 16:49:57    Gợi ý      : - Kiểm tra thông tin đăng nhập MySQL và tham số kết nối trong backend (host, port, user, password, database) để đảm bảo khớp với service sample-notes-db-svc và database/user đã tạo.
+2026-12-11 16:49:57    Gợi ý      : - Sau khi sửa, rebuild/redeploy backend để pod thoát CrashLoopBackOff và trở nên Ready.
+2026-12-11 16:49:57    (Phân tích bởi: hermes, 195.6s)
+2026-12-11 16:49:57 === [THẤT BẠI] sample-notes chưa chạy ổn định, xem báo cáo Hermes ở trên ===
+2026-12-11 16:49:57 ERROR
+2026-12-11 16:49:57 
+2026-12-11 16:49:57 === [BẮT ĐẦU CI/CD REDEPLOY] sample-notes (Nhánh: main | Pull Git: True) ===
+2026-12-11 16:49:57 🔍 Phát hiện cấu trúc Fullstack 2 Repositories riêng biệt.
+2026-12-11 16:49:57 
+2026-12-11 16:49:57 🚀 [CI/CD - BACKEND] Bắt đầu quy trình đóng gói tại: /opt/vibe-hosting/workspaces/sample-notes-be
+2026-12-11 16:49:57    📌 Nguồn mã nguồn ưu tiên: https://github.com/tobi1008/vibe-sample-be
+2026-12-11 16:49:57    [1] Đang đồng bộ và fetch mã nguồn từ remote origin...
+2026-12-11 16:49:57 > Chạy lệnh: git fetch --all
+2026-12-11 16:49:57 Fetching origin
+2026-12-11 16:49:57 
+2026-12-11 16:49:57    -> Reset mã nguồn theo nhánh: origin/main
+2026-12-11 16:49:57 > Chạy lệnh: git reset --hard origin/main
+2026-12-11 16:49:57 HEAD is now at 06f9a62 Khởi tạo dự án mẫu cho thực nghiệm Vibe Hosting
+2026-12-11 16:49:57 
+2026-12-11 16:49:57    🔍 [AUTO-PATCH] Quét và chuẩn hóa CommonJS/ESM cho backend...
+2026-12-11 16:49:57    [2] Đang đóng gói Docker Image phiên bản mới: tobi1008/sample-notes-be:1796982593...
+2026-12-11 16:49:57    📦 [CI/CD NIXPACKS] Chuẩn bị đóng gói Docker Image: tobi1008/sample-notes-be:1796982593...
+2026-12-11 16:49:57 > Chạy lệnh: nixpacks build . --name tobi1008/sample-notes-be:1796982593 --env NIXPACKS_INSTALL_CMD=npm install --legacy-peer-deps --env NIXPACKS_NODE_VERSION=20
+2026-12-11 16:49:59 
+2026-12-11 16:49:59 ╔══════════════ Nixpacks v1.41.0 ═════════════╗
+2026-12-11 16:49:59 ║ setup      │ nodejs_20, npm-9_x             ║
+2026-12-11 16:49:59 ║─────────────────────────────────────────────║
+2026-12-11 16:49:59 ║ install    │ npm install --legacy-peer-deps ║
+2026-12-11 16:49:59 ║─────────────────────────────────────────────║
+2026-12-11 16:49:59 ║ start      │ npm run start                  ║
+2026-12-11 16:49:59 ╚═════════════════════════════════════════════╝
+2026-12-11 16:49:59 
+2026-12-11 16:49:59 === Successfully Built! ===
+2026-12-11 16:49:59 
+2026-12-11 16:49:59 Run:
+2026-12-11 16:49:59   docker run -it tobi1008/sample-notes-be:1796982593
+2026-12-11 16:49:59 
+2026-12-11 16:49:59    [3] Đang đẩy Image lên Docker Hub...
+2026-12-11 16:49:59 > Chạy lệnh: docker push tobi1008/sample-notes-be:1796982593
+2026-12-11 16:50:08 The push refers to repository [docker.io/tobi1008/sample-notes-be]
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 7962e2b983fd: Waiting
+2026-12-11 16:50:08 2726e237d1a3: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 7962e2b983fd: Waiting
+2026-12-11 16:50:08 2726e237d1a3: Waiting
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 7962e2b983fd: Waiting
+2026-12-11 16:50:08 2726e237d1a3: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 7962e2b983fd: Waiting
+2026-12-11 16:50:08 2726e237d1a3: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 7962e2b983fd: Waiting
+2026-12-11 16:50:08 2726e237d1a3: Waiting
+2026-12-11 16:50:08 7962e2b983fd: Waiting
+2026-12-11 16:50:08 2726e237d1a3: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 7962e2b983fd: Waiting
+2026-12-11 16:50:08 2726e237d1a3: Waiting
+2026-12-11 16:50:08 2726e237d1a3: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 7962e2b983fd: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 7962e2b983fd: Waiting
+2026-12-11 16:50:08 2726e237d1a3: Waiting
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 7962e2b983fd: Waiting
+2026-12-11 16:50:08 2726e237d1a3: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 7962e2b983fd: Waiting
+2026-12-11 16:50:08 2726e237d1a3: Waiting
+2026-12-11 16:50:08 7962e2b983fd: Waiting
+2026-12-11 16:50:08 2726e237d1a3: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 7962e2b983fd: Waiting
+2026-12-11 16:50:08 2726e237d1a3: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 7962e2b983fd: Waiting
+2026-12-11 16:50:08 2726e237d1a3: Waiting
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 7962e2b983fd: Waiting
+2026-12-11 16:50:08 2726e237d1a3: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 7962e2b983fd: Waiting
+2026-12-11 16:50:08 2726e237d1a3: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 7962e2b983fd: Waiting
+2026-12-11 16:50:08 2726e237d1a3: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 b65af0a51d86: Waiting
+2026-12-11 16:50:08 866b26ac4e47: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 7962e2b983fd: Layer already exists
+2026-12-11 16:50:08 2726e237d1a3: Layer already exists
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 b65af0a51d86: Waiting
+2026-12-11 16:50:08 866b26ac4e47: Waiting
+2026-12-11 16:50:08 866b26ac4e47: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 44136fa355b3: Waiting
+2026-12-11 16:50:08 b65af0a51d86: Waiting
+2026-12-11 16:50:08 65a72215f912: Waiting
+2026-12-11 16:50:08 b65af0a51d86: Layer already exists
+2026-12-11 16:50:08 866b26ac4e47: Layer already exists
+2026-12-11 16:50:08 0bdba7206960: Waiting
+2026-12-11 16:50:08 b333a6c12031: Waiting
+2026-12-11 16:50:08 44136fa355b3: Already exists
+2026-12-11 16:50:08 2a877f2c84bd: Waiting
+2026-12-11 16:50:08 2a877f2c84bd: Waiting
+2026-12-11 16:50:08 65a72215f912: Waiting
+2026-12-11 16:50:08 0bdba7206960: Waiting
+2026-12-11 16:50:08 0bdba7206960: Waiting
+2026-12-11 16:50:08 4e1b15ea0816: Waiting
+2026-12-11 16:50:08 2a877f2c84bd: Layer already exists
+2026-12-11 16:50:08 65a72215f912: Waiting
+2026-12-11 16:50:08 4e1b15ea0816: Waiting
+2026-12-11 16:50:08 65a72215f912: Waiting
+2026-12-11 16:50:08 0bdba7206960: Waiting
+2026-12-11 16:50:08 0bdba7206960: Waiting
+2026-12-11 16:50:08 4e1b15ea0816: Waiting
+2026-12-11 16:50:08 65a72215f912: Waiting
+2026-12-11 16:50:08 0bdba7206960: Waiting
+2026-12-11 16:50:08 4e1b15ea0816: Waiting
+2026-12-11 16:50:08 65a72215f912: Waiting
+2026-12-11 16:50:08 0bdba7206960: Waiting
+2026-12-11 16:50:08 4e1b15ea0816: Waiting
+2026-12-11 16:50:08 65a72215f912: Waiting
+2026-12-11 16:50:08 4e1b15ea0816: Waiting
+2026-12-11 16:50:08 65a72215f912: Waiting
+2026-12-11 16:50:08 0bdba7206960: Waiting
+2026-12-11 16:50:08 65a72215f912: Waiting
+2026-12-11 16:50:08 0bdba7206960: Waiting
+2026-12-11 16:50:08 e794348ea03a: Waiting
+2026-12-11 16:50:08 65a72215f912: Waiting
+2026-12-11 16:50:08 636f0d83363b: Waiting
+2026-12-11 16:50:08 0bdba7206960: Waiting
+2026-12-11 16:50:08 b333a6c12031: Pushed
+2026-12-11 16:50:08 e794348ea03a: Waiting
+2026-12-11 16:50:08 65a72215f912: Waiting
+2026-12-11 16:50:08 636f0d83363b: Waiting
+2026-12-11 16:50:08 0bdba7206960: Waiting
+2026-12-11 16:50:08 e794348ea03a: Waiting
+2026-12-11 16:50:08 65a72215f912: Mounted from tobi1008/bug-syntax
+2026-12-11 16:50:08 636f0d83363b: Waiting
+2026-12-11 16:50:08 0bdba7206960: Mounted from tobi1008/bug-syntax
+2026-12-11 16:50:08 715b660325d5: Waiting
+2026-12-11 16:50:08 636f0d83363b: Waiting
+2026-12-11 16:50:08 715b660325d5: Waiting
+2026-12-11 16:50:08 e794348ea03a: Waiting
+2026-12-11 16:50:08 636f0d83363b: Waiting
+2026-12-11 16:50:08 715b660325d5: Waiting
+2026-12-11 16:50:08 e794348ea03a: Waiting
+2026-12-11 16:50:08 715b660325d5: Waiting
+2026-12-11 16:50:08 e794348ea03a: Waiting
+2026-12-11 16:50:08 636f0d83363b: Waiting
+2026-12-11 16:50:08 715b660325d5: Waiting
+2026-12-11 16:50:08 636f0d83363b: Waiting
+2026-12-11 16:50:08 636f0d83363b: Waiting
+2026-12-11 16:50:08 715b660325d5: Waiting
+2026-12-11 16:50:08 4e1b15ea0816: Pushed
+2026-12-11 16:50:08 715b660325d5: Pushed
+2026-12-11 16:50:08 636f0d83363b: Pushed
+2026-12-11 16:50:08 e794348ea03a: Pushed
+2026-12-11 16:50:08 1796982593: digest: sha256:06b388489f85b008d92753e94a3180bf26ce1e79ac3725bb6d65e5a8ef713386 size: 856
+2026-12-11 16:50:08 
+2026-12-11 16:50:08    [4] Cập nhật phiên bản Deployment 'sample-notes-be' trên K3s...
+2026-12-11 16:50:08 > Chạy lệnh: kubectl set image deployment/sample-notes-be sample-notes-be=tobi1008/sample-notes-be:1796982593 -n default
+2026-12-11 16:50:08 deployment.apps/sample-notes-be image updated
+2026-12-11 16:50:08 
+2026-12-11 16:50:08 ✅ [CI/CD - BACKEND] Triển khai thành công bản dựng: 1796982593 từ kho https://github.com/tobi1008/vibe-sample-be!
+2026-12-11 16:50:08 
+2026-12-11 16:50:08 🚀 [CI/CD - FRONTEND] Bắt đầu quy trình đóng gói tại: /opt/vibe-hosting/workspaces/sample-notes-fe
+2026-12-11 16:50:08    📌 Nguồn mã nguồn ưu tiên: https://github.com/tobi1008/vibe-sample-fe
+2026-12-11 16:50:08    [1] Đang đồng bộ và fetch mã nguồn từ remote origin...
+2026-12-11 16:50:08 > Chạy lệnh: git fetch --all
+2026-12-11 16:50:09 Fetching origin
+2026-12-11 16:50:09 
+2026-12-11 16:50:09    -> Reset mã nguồn theo nhánh: origin/main
+2026-12-11 16:50:09 > Chạy lệnh: git reset --hard origin/main
+2026-12-11 16:50:09 HEAD is now at 3457293 Khởi tạo dự án mẫu cho thực nghiệm Vibe Hosting
+2026-12-11 16:50:09 
+2026-12-11 16:50:09    🔗 [FE LINKER] Đảm bảo cấu hình Backend API (https://api-sample-notes.vibe.quyenlt.com)...
+2026-12-11 16:50:09 [FE Linker] Đang liên kết Frontend tới Backend API (https://api-sample-notes.vibe.quyenlt.com)...
+2026-12-11 16:50:09    [2] Đang đóng gói Docker Image phiên bản mới: tobi1008/sample-notes-fe:1796982608...
+2026-12-11 16:50:09    📦 [CI/CD NIXPACKS] Chuẩn bị đóng gói Docker Image: tobi1008/sample-notes-fe:1796982608...
+2026-12-11 16:50:09 > Chạy lệnh: nixpacks build . --name tobi1008/sample-notes-fe:1796982608 --env NIXPACKS_INSTALL_CMD=npm install --legacy-peer-deps --env NIXPACKS_NODE_VERSION=20
+2026-12-11 16:52:04 
+2026-12-11 16:52:04 ╔══════════════════════════════ Nixpacks v1.41.0 ══════════════════════════════╗
+2026-12-11 16:52:04 ║ setup      │ nodejs_20, npm-9_x                                              ║
+2026-12-11 16:52:04 ║──────────────────────────────────────────────────────────────────────────────║
+2026-12-11 16:52:04 ║ caddy      │ pkgs: caddy                                                     ║
+2026-12-11 16:52:04 ║            │ cmds: caddy fmt --overwrite /assets/Caddyfile                   ║
+2026-12-11 16:52:04 ║──────────────────────────────────────────────────────────────────────────────║
+2026-12-11 16:52:04 ║ install    │ npm install --legacy-peer-deps                                  ║
+2026-12-11 16:52:04 ║──────────────────────────────────────────────────────────────────────────────║
+2026-12-11 16:52:04 ║ build      │ npm run build                                                   ║
+2026-12-11 16:52:04 ║──────────────────────────────────────────────────────────────────────────────║
+2026-12-11 16:52:04 ║ start      │ exec caddy run --config /assets/Caddyfile --adapter caddyfile   ║
+2026-12-11 16:52:04 ║            │ 2>&1                                                            ║
+2026-12-11 16:52:04 ╚══════════════════════════════════════════════════════════════════════════════╝
+2026-12-11 16:52:04 
+2026-12-11 16:52:04 === Successfully Built! ===
+2026-12-11 16:52:04 
+2026-12-11 16:52:04 Run:
+2026-12-11 16:52:04   docker run -it tobi1008/sample-notes-fe:1796982608
+2026-12-11 16:52:04 
+2026-12-11 16:52:04    [3] Đang đẩy Image lên Docker Hub...
+2026-12-11 16:52:04 > Chạy lệnh: docker push tobi1008/sample-notes-fe:1796982608
+2026-12-11 16:52:39 The push refers to repository [docker.io/tobi1008/sample-notes-fe]
+2026-12-11 16:52:39 0e7a4ccf381b: Waiting
+2026-12-11 16:52:39 44136fa355b3: Waiting
+2026-12-11 16:52:39 7962e2b983fd: Waiting
+2026-12-11 16:52:39 2726e237d1a3: Waiting
+2026-12-11 16:52:39 0e7a4ccf381b: Waiting
+2026-12-11 16:52:39 44136fa355b3: Waiting
+2026-12-11 16:52:39 7962e2b983fd: Waiting
+2026-12-11 16:52:39 2726e237d1a3: Waiting
+2026-12-11 16:52:39 0e7a4ccf381b: Waiting
+2026-12-11 16:52:39 44136fa355b3: Waiting
+2026-12-11 16:52:39 7962e2b983fd: Waiting
+2026-12-11 16:52:39 2726e237d1a3: Waiting
+2026-12-11 16:52:39 7962e2b983fd: Waiting
+2026-12-11 16:52:39 2726e237d1a3: Waiting
+2026-12-11 16:52:39 0e7a4ccf381b: Waiting
+2026-12-11 16:52:39 44136fa355b3: Waiting
+2026-12-11 16:52:39 2726e237d1a3: Waiting
+2026-12-11 16:52:39 0e7a4ccf381b: Waiting
+2026-12-11 16:52:39 44136fa355b3: Waiting
+2026-12-11 16:52:39 7962e2b983fd: Waiting
+2026-12-11 16:52:39 7962e2b983fd: Waiting
+2026-12-11 16:52:39 2726e237d1a3: Waiting
+2026-12-11 16:52:39 0e7a4ccf381b: Waiting
+2026-12-11 16:52:39 44136fa355b3: Waiting
+2026-12-11 16:52:39 0e7a4ccf381b: Waiting
+2026-12-11 16:52:39 44136fa355b3: Waiting
+2026-12-11 16:52:39 7962e2b983fd: Waiting
+2026-12-11 16:52:39 2726e237d1a3: Waiting
+2026-12-11 16:52:39 0e7a4ccf381b: Waiting
+2026-12-11 16:52:39 44136fa355b3: Waiting
+2026-12-11 16:52:39 7962e2b983fd: Waiting
+2026-12-11 16:52:39 2726e237d1a3: Waiting
+2026-12-11 16:52:39 2726e237d1a3: Waiting
+2026-12-11 16:52:39 0e7a4ccf381b: Waiting
+2026-12-11 16:52:39 44136fa355b3: Waiting
+2026-12-11 16:52:39 7962e2b983fd: Waiting
+2026-12-11 16:52:39 2726e237d1a3: Waiting
+2026-12-11 16:52:39 0e7a4ccf381b: Waiting
+2026-12-11 16:52:39 44136fa355b3: Waiting
+2026-12-11 16:52:39 7962e2b983fd: Waiting
+2026-12-11 16:52:39 0e7a4ccf381b: Waiting
+2026-12-11 16:52:39 44136fa355b3: Waiting
+2026-12-11 16:52:39 7962e2b983fd: Waiting
+2026-12-11 16:52:39 2726e237d1a3: Waiting
+2026-12-11 16:52:39 0e7a4ccf381b: Waiting
+2026-12-11 16:52:39 44136fa355b3: Waiting
+2026-12-11 16:52:39 7962e2b983fd: Waiting
+2026-12-11 16:52:40 2726e237d1a3: Waiting
+2026-12-11 16:52:40 0e7a4ccf381b: Waiting
+2026-12-11 16:52:40 44136fa355b3: Waiting
+2026-12-11 16:52:40 7962e2b983fd: Waiting
+2026-12-11 16:52:40 2726e237d1a3: Waiting
+2026-12-11 16:52:40 0e7a4ccf381b: Waiting
+2026-12-11 16:52:40 44136fa355b3: Waiting
+2026-12-11 16:52:40 7962e2b983fd: Waiting
+2026-12-11 16:52:40 2726e237d1a3: Waiting
+2026-12-11 16:52:40 0e7a4ccf381b: Waiting
+2026-12-11 16:52:40 44136fa355b3: Waiting
+2026-12-11 16:52:40 7962e2b983fd: Waiting
+2026-12-11 16:52:40 2726e237d1a3: Waiting
+2026-12-11 16:52:40 b65af0a51d86: Waiting
+2026-12-11 16:52:40 0e7a4ccf381b: Waiting
+2026-12-11 16:52:40 44136fa355b3: Already exists
+2026-12-11 16:52:40 7962e2b983fd: Waiting
+2026-12-11 16:52:40 2726e237d1a3: Waiting
+2026-12-11 16:52:40 0e7a4ccf381b: Waiting
+2026-12-11 16:52:40 7962e2b983fd: Waiting
+2026-12-11 16:52:40 2726e237d1a3: Waiting
+2026-12-11 16:52:40 b65af0a51d86: Waiting
+2026-12-11 16:52:40 0e7a4ccf381b: Waiting
+2026-12-11 16:52:40 866b26ac4e47: Waiting
+2026-12-11 16:52:40 7962e2b983fd: Layer already exists
+2026-12-11 16:52:40 2726e237d1a3: Waiting
+2026-12-11 16:52:40 b65af0a51d86: Waiting
+2026-12-11 16:52:40 0e7a4ccf381b: Waiting
+2026-12-11 16:52:40 866b26ac4e47: Waiting
+2026-12-11 16:52:40 2a877f2c84bd: Waiting
+2026-12-11 16:52:40 2726e237d1a3: Layer already exists
+2026-12-11 16:52:40 b65af0a51d86: Waiting
+2026-12-11 16:52:40 b65af0a51d86: Waiting
+2026-12-11 16:52:40 0e7a4ccf381b: Waiting
+2026-12-11 16:52:40 866b26ac4e47: Waiting
+2026-12-11 16:52:40 2a877f2c84bd: Waiting
+2026-12-11 16:52:40 0e7a4ccf381b: Waiting
+2026-12-11 16:52:40 866b26ac4e47: Layer already exists
+2026-12-11 16:52:40 2a877f2c84bd: Waiting
+2026-12-11 16:52:40 7ae49979207b: Waiting
+2026-12-11 16:52:40 b65af0a51d86: Layer already exists
+2026-12-11 16:52:40 f248fc546cbe: Waiting
+2026-12-11 16:52:40 f248fc546cbe: Waiting
+2026-12-11 16:52:40 4b091e0cb252: Waiting
+2026-12-11 16:52:40 2a877f2c84bd: Layer already exists
+2026-12-11 16:52:40 7ae49979207b: Waiting
+2026-12-11 16:52:40 4b091e0cb252: Waiting
+2026-12-11 16:52:40 7ae49979207b: Waiting
+2026-12-11 16:52:40 f248fc546cbe: Waiting
+2026-12-11 16:52:40 37fbe149d85d: Waiting
+2026-12-11 16:52:40 f248fc546cbe: Layer already exists
+2026-12-11 16:52:40 4b091e0cb252: Waiting
+2026-12-11 16:52:40 813b67704fac: Waiting
+2026-12-11 16:52:40 7ae49979207b: Layer already exists
+2026-12-11 16:52:40 4b091e0cb252: Waiting
+2026-12-11 16:52:40 813b67704fac: Waiting
+2026-12-11 16:52:40 37fbe149d85d: Waiting
+2026-12-11 16:52:40 4b091e0cb252: Waiting
+2026-12-11 16:52:40 813b67704fac: Waiting
+2026-12-11 16:52:40 37fbe149d85d: Waiting
+2026-12-11 16:52:40 813b67704fac: Waiting
+2026-12-11 16:52:40 37fbe149d85d: Waiting
+2026-12-11 16:52:40 813b67704fac: Waiting
+2026-12-11 16:52:40 37fbe149d85d: Waiting
+2026-12-11 16:52:40 813b67704fac: Waiting
+2026-12-11 16:52:40 37fbe149d85d: Waiting
+2026-12-11 16:52:40 0e7a4ccf381b: Pushed
+2026-12-11 16:52:40 7a4435c5c41e: Waiting
+2026-12-11 16:52:40 7a4435c5c41e: Waiting
+2026-12-11 16:52:40 7a4435c5c41e: Waiting
+2026-12-11 16:52:40 7a4435c5c41e: Waiting
+2026-12-11 16:52:40 203e4bb30410: Waiting
+2026-12-11 16:52:40 7a4435c5c41e: Waiting
+2026-12-11 16:52:40 7a4435c5c41e: Waiting
+2026-12-11 16:52:40 203e4bb30410: Waiting
+2026-12-11 16:52:40 4b091e0cb252: Pushed
+2026-12-11 16:52:40 4f4fb700ef54: Waiting
+2026-12-11 16:52:40 203e4bb30410: Waiting
+2026-12-11 16:52:40 203e4bb30410: Waiting
+2026-12-11 16:52:40 4f4fb700ef54: Waiting
+2026-12-11 16:52:40 203e4bb30410: Waiting
+2026-12-11 16:52:40 cc490adfa0c9: Waiting
+2026-12-11 16:52:40 37fbe149d85d: Pushed
+2026-12-11 16:52:40 4f4fb700ef54: Layer already exists
+2026-12-11 16:52:40 bf84c6357d3a: Waiting
+2026-12-11 16:52:40 bf84c6357d3a: Waiting
+2026-12-11 16:52:40 203e4bb30410: Waiting
+2026-12-11 16:52:40 cc490adfa0c9: Waiting
+2026-12-11 16:52:40 cc490adfa0c9: Waiting
+2026-12-11 16:52:40 bf84c6357d3a: Waiting
+2026-12-11 16:52:40 bf84c6357d3a: Waiting
+2026-12-11 16:52:40 cc490adfa0c9: Waiting
+2026-12-11 16:52:40 bf84c6357d3a: Waiting
+2026-12-11 16:52:40 cc490adfa0c9: Waiting
+2026-12-11 16:52:40 bf84c6357d3a: Waiting
+2026-12-11 16:52:40 cc490adfa0c9: Waiting
+2026-12-11 16:52:40 bf84c6357d3a: Waiting
+2026-12-11 16:52:40 20562bc3799e: Waiting
+2026-12-11 16:52:40 203e4bb30410: Pushed
+2026-12-11 16:52:40 511dcafc9bbf: Waiting
+2026-12-11 16:52:40 7a4435c5c41e: Pushed
+2026-12-11 16:52:40 20562bc3799e: Waiting
+2026-12-11 16:52:40 511dcafc9bbf: Waiting
+2026-12-11 16:52:40 20562bc3799e: Waiting
+2026-12-11 16:52:40 20562bc3799e: Waiting
+2026-12-11 16:52:40 511dcafc9bbf: Waiting
+2026-12-11 16:52:40 511dcafc9bbf: Waiting
+2026-12-11 16:52:40 20562bc3799e: Waiting
+2026-12-11 16:52:40 20562bc3799e: Waiting
+2026-12-11 16:52:40 511dcafc9bbf: Waiting
+2026-12-11 16:52:40 511dcafc9bbf: Waiting
+2026-12-11 16:52:40 bf84c6357d3a: Pushed
+2026-12-11 16:52:40 4f4fb700ef54: Layer already exists
+2026-12-11 16:52:40 511dcafc9bbf: Pushed
+2026-12-11 16:52:40 20562bc3799e: Pushed
+2026-12-11 16:52:40 cc490adfa0c9: Pushed
+2026-12-11 16:52:40 813b67704fac: Pushed
+2026-12-11 16:52:40 1796982608: digest: sha256:a5158449934123557407fc2b071a0e015eb9f727a00888af53897fa6cae0e306 size: 856
+2026-12-11 16:52:40 
+2026-12-11 16:52:40    [4] Cập nhật phiên bản Deployment 'sample-notes-fe' trên K3s...
+2026-12-11 16:52:40 > Chạy lệnh: kubectl set image deployment/sample-notes-fe sample-notes-fe=tobi1008/sample-notes-fe:1796982608 -n default
+2026-12-11 16:52:40 deployment.apps/sample-notes-fe image updated
+2026-12-11 16:52:40 
+2026-12-11 16:52:40 ✅ [CI/CD - FRONTEND] Triển khai thành công bản dựng: 1796982608 từ kho https://github.com/tobi1008/vibe-sample-fe!
+2026-12-11 16:52:40 === [HOÀN TẤT BUILD CI/CD FULLSTACK] sample-notes ===
+2026-12-11 16:52:40 
+2026-12-11 16:52:40 🩺 [HERMES VERIFIER] Đang kiểm tra tổng thể trạng thái ứng dụng trên K3s...
+2026-12-11 16:54:21 🩺 [HERMES VERIFIER] Kết quả kiểm tra tổng thể
+2026-12-11 16:54:21    Trạng thái : ✅ Hoạt động ổn định
+2026-12-11 16:54:21    Workload   : deployment/sample-notes-be (1/1 Ready)
+2026-12-11 16:54:21    Workload   : deployment/sample-notes-fe (1/1 Ready)
+2026-12-11 16:54:21    Đánh giá   : Ứng dụng sample-notes đã triển khai thành công. Cả backend và frontend đều có Pod đang Running và Ready, không có sự cố lỗi.
+2026-12-11 16:54:21    Bằng chứng : - deployment/sample-notes-be: replicas 1, ready_replicas 1, Pod phase Running, container ready=true, restarts 0
+2026-12-11 16:54:21    Bằng chứng : - deployment/sample-notes-fe: replicas 1, ready_replicas 1, Pod phase Running, container ready=true, restarts 0
+2026-12-11 16:54:21    Bằng chứng : - Log backend: 'vibe-sample-be v1 listening on 3000'
+2026-12-11 16:54:21    Bằng chứng : - Log frontend: Caddy 'server running' và 'serving initial configuration'
+2026-12-11 16:54:21    Bằng chứng : - Rollout sẵn sàng: True; phân loại sơ bộ: healthy; không có lỗi pipeline
+2026-12-11 16:54:21    (Phân tích bởi: hermes, 101.7s)
+2026-12-11 16:54:21 === [HOÀN TẤT CI/CD] sample-notes ===
+2026-12-11 16:54:21 DONE

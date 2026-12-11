@@ -1,0 +1,263 @@
+🚀 [INIT] Bắt đầu quy trình Deploy CMS/Open-Source (CUSTOM): wp-demo (wp-demo.vibe.quyenlt.com) - Clean DB (MYSQL) - AI: HYDROGEN...
+
+=== [BẮT ĐẦU TRIỂN KHAI CMS / MÃ NGUỒN MỞ] wp-demo (MYSQL) (AI: HYDROGEN) ===
+[0] Đang kéo mã nguồn từ GitHub: https://github.com/WordPress/WordPress.git...
+> Chạy lệnh: git clone --depth 1 https://github.com/WordPress/WordPress.git /opt/vibe-hosting/workspaces/wp-demo
+
+[1] Đang chuẩn bị Database nội bộ (MYSQL)...
+[2] Đang triển khai Pod Database (MYSQL) lên K3s...
+📦 [GÓI HOSTING] Áp giới hạn tài nguyên của gói vào db.yaml
+> Chạy lệnh: kubectl apply -f k8s/db.yaml
+persistentvolumeclaim/wp-demo-db-pvc created
+statefulset.apps/wp-demo-db created
+service/wp-demo-db-svc created
+
+[3] Đang chờ Pod Database khởi động...
+✅ Database đã sẵn sàng: wp-demo-db-0
+ℹ️ [DB Status] Chế độ Database Trắng (Clean DB) - Đã khởi tạo MYSQL sạch. Người dùng có thể thiết lập ứng dụng trực tiếp.
+
+[4] Đang phân tích mã nguồn và cấu hình kết nối Database...
+   -> [WordPress Setup] Phát hiện mã nguồn WordPress! Đang tự động cấu hình Database...
+   -> [WordPress Setup] Đã cấu hình wp-config.php (Database, Secret Salts, SSL Traefik, FS_METHOD direct) và Nixpacks PHP 8.2 thành công!
+   -> [WordPress Setup] Đã khởi tạo cấu hình wp-config.php, Salt, SSL Traefik và Nixpacks PHP 8.2.
+[AI (HYDROGEN)] Đang phân tích mã nguồn Backend và cấu hình kết nối DB...
+   -> [Auto-Patch WordPress] Đã tự động cấu hình Database vào wp-config.php thành công!
+🤖 [Antigravity AI] Đang gửi yêu cầu tới Model [gemini-4-hydrogen-medium]...
+✅ [Antigravity AI] Model [gemini-4-hydrogen-medium] phản hồi thành công!
+ℹ️ [Fallback Cấu Hình] Chuyển sang cơ chế tự động tiêm cấu hình kết nối Database mặc định...
+   -> [WordPress Setup] Phát hiện mã nguồn WordPress! Đang tự động cấu hình Database...
+   -> [WordPress Setup] Đã cấu hình wp-config.php (Database, Secret Salts, SSL Traefik, FS_METHOD direct) và Nixpacks PHP 8.2 thành công!
+   -> [Auto-Config] Đã trỏ cấu hình Database trong wp-config-sample.php về wp-demo-db-svc
+   -> [Auto-Config] Đã trỏ cấu hình Database trong wp-includes/SimplePie/src/Cache/MySQL.php về wp-demo-db-svc
+   -> Cổng hoạt động của Backend: 80
+
+[5] Đang Build Docker Image (tobi1008/wp-demo:1796981108)...
+> Chạy lệnh: nixpacks build . --name tobi1008/wp-demo:1796981108
+
+╔══════════════════════════════ Nixpacks v1.41.0 ══════════════════════════════╗
+║ setup      │ php82, php82Extensions.mysqli, php82Extensions.curl,            ║
+║            │ php82Extensions.gd, php82Extensions.mbstring,                   ║
+║            │ php82Extensions.xml, php82Extensions.zip,                       ║
+║            │ php82Extensions.openssl                                         ║
+║──────────────────────────────────────────────────────────────────────────────║
+║ install    │ mkdir -p /var/log/nginx && mkdir -p /var/cache/nginx            ║
+║──────────────────────────────────────────────────────────────────────────────║
+║ start      │ php -S 0.0.0.0:80                                               ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+=== Successfully Built! ===
+
+Run:
+  docker run -it tobi1008/wp-demo:1796981108
+
+[6] Đang đẩy Image lên Docker Hub...
+> Chạy lệnh: docker push tobi1008/wp-demo:1796981108
+The push refers to repository [docker.io/tobi1008/wp-demo]
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+ac7484091e97: Waiting
+44136fa355b3: Waiting
+ac7484091e97: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+ac7484091e97: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+ac7484091e97: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+ac7484091e97: Waiting
+ac7484091e97: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+ac7484091e97: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+ac7484091e97: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+ac7484091e97: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+ac7484091e97: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+ac7484091e97: Waiting
+ac7484091e97: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+2726e237d1a3: Waiting
+ac7484091e97: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+ac7484091e97: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+ac7484091e97: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+ac7484091e97: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+ac7484091e97: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+2726e237d1a3: Waiting
+ac7484091e97: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+ac7484091e97: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+ac7484091e97: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+ac7484091e97: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+2726e237d1a3: Waiting
+ac7484091e97: Waiting
+7962e2b983fd: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+ac7484091e97: Waiting
+7962e2b983fd: Mounted from tobi1008/vietvoicestudio
+2726e237d1a3: Mounted from tobi1008/vietvoicestudio
+b65af0a51d86: Waiting
+866b26ac4e47: Waiting
+ac7484091e97: Waiting
+b65af0a51d86: Waiting
+866b26ac4e47: Waiting
+b65af0a51d86: Waiting
+866b26ac4e47: Waiting
+b65af0a51d86: Waiting
+866b26ac4e47: Waiting
+866b26ac4e47: Waiting
+b65af0a51d86: Waiting
+e06c082a0e22: Waiting
+b65af0a51d86: Mounted from tobi1008/vietvoicestudio
+866b26ac4e47: Waiting
+44136fa355b3: Pushed
+2a877f2c84bd: Waiting
+66ce0e1d87b5: Waiting
+866b26ac4e47: Mounted from tobi1008/vietvoicestudio
+198405128ba3: Waiting
+2a877f2c84bd: Waiting
+e06c082a0e22: Waiting
+198405128ba3: Waiting
+2a877f2c84bd: Waiting
+e06c082a0e22: Waiting
+66ce0e1d87b5: Waiting
+198405128ba3: Waiting
+2a877f2c84bd: Waiting
+e06c082a0e22: Waiting
+66ce0e1d87b5: Waiting
+ac7484091e97: Pushed
+198405128ba3: Waiting
+2a877f2c84bd: Waiting
+e06c082a0e22: Waiting
+66ce0e1d87b5: Waiting
+098997082844: Waiting
+66ce0e1d87b5: Waiting
+098997082844: Waiting
+198405128ba3: Waiting
+2a877f2c84bd: Waiting
+e06c082a0e22: Waiting
+46278e1aac37: Waiting
+198405128ba3: Waiting
+2a877f2c84bd: Mounted from tobi1008/vietvoicestudio
+e06c082a0e22: Waiting
+66ce0e1d87b5: Waiting
+098997082844: Waiting
+198405128ba3: Waiting
+e06c082a0e22: Waiting
+66ce0e1d87b5: Waiting
+098997082844: Waiting
+46278e1aac37: Waiting
+e06c082a0e22: Waiting
+66ce0e1d87b5: Waiting
+098997082844: Waiting
+46278e1aac37: Waiting
+198405128ba3: Waiting
+098997082844: Waiting
+46278e1aac37: Waiting
+198405128ba3: Waiting
+e06c082a0e22: Waiting
+66ce0e1d87b5: Waiting
+46278e1aac37: Waiting
+198405128ba3: Waiting
+e06c082a0e22: Waiting
+66ce0e1d87b5: Waiting
+e06c082a0e22: Waiting
+66ce0e1d87b5: Waiting
+46278e1aac37: Waiting
+46278e1aac37: Waiting
+e06c082a0e22: Waiting
+e06c082a0e22: Waiting
+46278e1aac37: Waiting
+46278e1aac37: Waiting
+4f4fb700ef54: Waiting
+e06c082a0e22: Pushed
+66ce0e1d87b5: Pushed
+4f4fb700ef54: Waiting
+4f4fb700ef54: Waiting
+46278e1aac37: Pushed
+4f4fb700ef54: Waiting
+4f4fb700ef54: Waiting
+4f4fb700ef54: Waiting
+4f4fb700ef54: Mounted from tobi1008/vietvoicestudio
+198405128ba3: Pushed
+098997082844: Pushed
+1796981108: digest: sha256:d54c0068fd6b18e9bf2effb5a68215e85e77f38664b8cb33973751de51077fc4 size: 856
+
+[7] Đang khởi chạy Ứng dụng Web trên K3s...
+📦 [GÓI HOSTING] Áp giới hạn tài nguyên của gói vào deployment.yaml
+> Chạy lệnh: kubectl apply -f k8s/deployment.yaml
+deployment.apps/wp-demo created
+
+> Chạy lệnh: kubectl apply -f k8s/service.yaml
+service/wp-demo-svc created
+
+> Chạy lệnh: kubectl apply -f k8s/ingress.yaml
+ingress.networking.k8s.io/wp-demo-ingress created
+
+
+🩺 [HERMES VERIFIER] Đang kiểm tra tổng thể trạng thái ứng dụng trên K3s...
+🩺 [HERMES VERIFIER] Kết quả kiểm tra tổng thể
+   Trạng thái : ✅ Hoạt động ổn định
+   Workload   : statefulset/wp-demo-db (1/1 Ready)
+   Workload   : deployment/wp-demo (1/1 Ready)
+   Đánh giá   : Ứng dụng wp-demo đã triển khai thành công. Pod wp-demo-7cd968744f-x2hhj đang ở trạng thái Running, container ready với 0 restart, và deployment/wp-demo có 1/1 replica sẵn sàng.
+   Bằng chứng : - deployment/wp-demo: replicas 1, ready_replicas 1
+   Bằng chứng : - pod wp-demo-7cd968744f-x2hhj: phase Running, container wp-demo ready true, restarts 0, state running
+   Bằng chứng : - pod_logs cho thấy PHP Development Server đã khởi động trên 0.0.0.0:80 và ghi nhận yêu cầu HTTP GET / trả 302
+   Bằng chứng : - Rollout sẵn sàng: True; Lỗi pipeline: Không có
+   Bằng chứng : - Pod wp-demo-db-0 cũng Running và ready với 0 restart
+   (Phân tích bởi: hermes, 105.0s)
+
+=== HOÀN TẤT TRIỂN KHAI CMS / OPEN-SOURCE ===
+🌐 Truy cập ứng dụng: https://wp-demo.vibe.quyenlt.com
+🗄️ Database (MYSQL): wp-demo-db-svc (DB: wp_demo_db, User: wp_demo)
+DONE

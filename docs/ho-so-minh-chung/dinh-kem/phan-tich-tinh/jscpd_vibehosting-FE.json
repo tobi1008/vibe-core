@@ -1,0 +1,3053 @@
+{
+  "statistics": {
+    "detectionDate": "2026-12-11T09:15:41.265Z",
+    "formats": {
+      "typescript": {
+        "sources": {
+          "vibehosting/src/app/api/project/[name]/github/push/route.ts": {
+            "lines": 607,
+            "tokens": 5429,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 20,
+            "duplicatedTokens": 211,
+            "percentage": 3.29,
+            "percentageTokens": 3.89,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/user/github/repos/route.ts": {
+            "lines": 143,
+            "tokens": 1271,
+            "sources": 1,
+            "clones": 3,
+            "duplicatedLines": 28,
+            "duplicatedTokens": 302,
+            "percentage": 19.58,
+            "percentageTokens": 23.76,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/user/github/connect/route.ts": {
+            "lines": 50,
+            "tokens": 616,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/user/github/callback/route.ts": {
+            "lines": 102,
+            "tokens": 1044,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/projects/[name]/cicd/route.ts": {
+            "lines": 293,
+            "tokens": 2914,
+            "sources": 1,
+            "clones": 7,
+            "duplicatedLines": 74,
+            "duplicatedTokens": 832,
+            "percentage": 25.26,
+            "percentageTokens": 28.55,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/project/[name]/files/route.ts": {
+            "lines": 174,
+            "tokens": 1741,
+            "sources": 1,
+            "clones": 3,
+            "duplicatedLines": 32,
+            "duplicatedTokens": 335,
+            "percentage": 18.39,
+            "percentageTokens": 19.24,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/project/[name]/file/route.ts": {
+            "lines": 216,
+            "tokens": 2076,
+            "sources": 1,
+            "clones": 3,
+            "duplicatedLines": 32,
+            "duplicatedTokens": 354,
+            "percentage": 14.81,
+            "percentageTokens": 17.05,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/apps/[name]/verify/route.ts": {
+            "lines": 30,
+            "tokens": 359,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 21,
+            "duplicatedTokens": 255,
+            "percentage": 70,
+            "percentageTokens": 71.03,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/apps/[name]/rollback/route.ts": {
+            "lines": 62,
+            "tokens": 584,
+            "sources": 1,
+            "clones": 7,
+            "duplicatedLines": 103,
+            "duplicatedTokens": 971,
+            "percentage": 166.13,
+            "percentageTokens": 166.27,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/apps/[name]/redeploy/route.ts": {
+            "lines": 32,
+            "tokens": 373,
+            "sources": 1,
+            "clones": 5,
+            "duplicatedLines": 42,
+            "duplicatedTokens": 543,
+            "percentage": 131.25,
+            "percentageTokens": 145.58,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/apps/[name]/history/route.ts": {
+            "lines": 75,
+            "tokens": 655,
+            "sources": 1,
+            "clones": 5,
+            "duplicatedLines": 81,
+            "duplicatedTokens": 836,
+            "percentage": 108,
+            "percentageTokens": 127.63,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/apps/[name]/health-report/route.ts": {
+            "lines": 29,
+            "tokens": 352,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 21,
+            "duplicatedTokens": 255,
+            "percentage": 72.41,
+            "percentageTokens": 72.44,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/apps/[name]/config/route.ts": {
+            "lines": 65,
+            "tokens": 747,
+            "sources": 1,
+            "clones": 6,
+            "duplicatedLines": 60,
+            "duplicatedTokens": 759,
+            "percentage": 92.31,
+            "percentageTokens": 101.61,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/ai-debug/[appName]/execute/route.ts": {
+            "lines": 207,
+            "tokens": 2053,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 12,
+            "duplicatedTokens": 89,
+            "percentage": 5.8,
+            "percentageTokens": 4.34,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/user/profile/route.ts": {
+            "lines": 100,
+            "tokens": 984,
+            "sources": 1,
+            "clones": 4,
+            "duplicatedLines": 38,
+            "duplicatedTokens": 384,
+            "percentage": 38,
+            "percentageTokens": 39.02,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/user/github/route.ts": {
+            "lines": 121,
+            "tokens": 1135,
+            "sources": 1,
+            "clones": 3,
+            "duplicatedLines": 30,
+            "duplicatedTokens": 312,
+            "percentage": 24.79,
+            "percentageTokens": 27.49,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/pod-logs/[name]/route.ts": {
+            "lines": 48,
+            "tokens": 524,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 34,
+            "duplicatedTokens": 373,
+            "percentage": 70.83,
+            "percentageTokens": 71.18,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/logs/[name]/route.ts": {
+            "lines": 41,
+            "tokens": 426,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 33,
+            "duplicatedTokens": 352,
+            "percentage": 80.49,
+            "percentageTokens": 82.63,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/auth/register/route.ts": {
+            "lines": 92,
+            "tokens": 784,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/auth/[...nextauth]/route.ts": {
+            "lines": 5,
+            "tokens": 54,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/apps/[name]/route.ts": {
+            "lines": 31,
+            "tokens": 359,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 21,
+            "duplicatedTokens": 254,
+            "percentage": 67.74,
+            "percentageTokens": 70.75,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/ai-debug/chat/route.ts": {
+            "lines": 69,
+            "tokens": 537,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 15,
+            "duplicatedTokens": 104,
+            "percentage": 21.74,
+            "percentageTokens": 19.37,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/ai-debug/analyze/route.ts": {
+            "lines": 49,
+            "tokens": 449,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/admin/users/route.ts": {
+            "lines": 185,
+            "tokens": 1931,
+            "sources": 1,
+            "clones": 6,
+            "duplicatedLines": 56,
+            "duplicatedTokens": 671,
+            "percentage": 30.27,
+            "percentageTokens": 34.75,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/admin/impersonate/route.ts": {
+            "lines": 68,
+            "tokens": 786,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 18,
+            "duplicatedTokens": 225,
+            "percentage": 26.47,
+            "percentageTokens": 28.63,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/projects/route.ts": {
+            "lines": 258,
+            "tokens": 2488,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 18,
+            "duplicatedTokens": 184,
+            "percentage": 6.98,
+            "percentageTokens": 7.4,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/deploy-with-db/route.ts": {
+            "lines": 50,
+            "tokens": 568,
+            "sources": 1,
+            "clones": 9,
+            "duplicatedLines": 136,
+            "duplicatedTokens": 1628,
+            "percentage": 272,
+            "percentageTokens": 286.62,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/deploy-open-source/route.ts": {
+            "lines": 70,
+            "tokens": 745,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 27,
+            "duplicatedTokens": 328,
+            "percentage": 38.57,
+            "percentageTokens": 44.03,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/deploy-monorepo/route.ts": {
+            "lines": 52,
+            "tokens": 573,
+            "sources": 1,
+            "clones": 3,
+            "duplicatedLines": 44,
+            "duplicatedTokens": 528,
+            "percentage": 84.62,
+            "percentageTokens": 92.15,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/deploy-fullstack/route.ts": {
+            "lines": 52,
+            "tokens": 606,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 34,
+            "duplicatedTokens": 406,
+            "percentage": 65.38,
+            "percentageTokens": 67,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/deploy-archive-with-db/route.ts": {
+            "lines": 24,
+            "tokens": 291,
+            "sources": 1,
+            "clones": 3,
+            "duplicatedLines": 25,
+            "duplicatedTokens": 319,
+            "percentage": 104.17,
+            "percentageTokens": 109.62,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/deploy-archive/route.ts": {
+            "lines": 24,
+            "tokens": 291,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 18,
+            "duplicatedTokens": 232,
+            "percentage": 75,
+            "percentageTokens": 79.73,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/deploy/route.ts": {
+            "lines": 52,
+            "tokens": 573,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 37,
+            "duplicatedTokens": 426,
+            "percentage": 71.15,
+            "percentageTokens": 74.35,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/api/ai-providers/route.ts": {
+            "lines": 70,
+            "tokens": 622,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 25,
+            "duplicatedTokens": 122,
+            "percentage": 35.71,
+            "percentageTokens": 19.61,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/types/next-auth.d.ts": {
+            "lines": 47,
+            "tokens": 435,
+            "sources": 1,
+            "clones": 4,
+            "duplicatedLines": 38,
+            "duplicatedTokens": 384,
+            "percentage": 80.85,
+            "percentageTokens": 88.28,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/lib/useAiProvider.ts": {
+            "lines": 132,
+            "tokens": 1142,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 25,
+            "duplicatedTokens": 122,
+            "percentage": 18.94,
+            "percentageTokens": 10.68,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/lib/projectFiles.ts": {
+            "lines": 111,
+            "tokens": 961,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 12,
+            "duplicatedTokens": 134,
+            "percentage": 10.81,
+            "percentageTokens": 13.94,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/lib/prisma.ts": {
+            "lines": 10,
+            "tokens": 91,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/lib/githubToken.ts": {
+            "lines": 320,
+            "tokens": 2433,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/lib/deployment.ts": {
+            "lines": 123,
+            "tokens": 1092,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/lib/backend.ts": {
+            "lines": 77,
+            "tokens": 860,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/lib/auth.ts": {
+            "lines": 366,
+            "tokens": 3776,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/next.config.ts": {
+            "lines": 6,
+            "tokens": 39,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 4738,
+          "tokens": 45769,
+          "sources": 43,
+          "clones": 50,
+          "duplicatedLines": 605,
+          "duplicatedTokens": 6615,
+          "percentage": 12.77,
+          "percentageTokens": 14.45,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "javascript": {
+        "sources": {
+          "vibehosting/src/app/admin/users/page.tsx": {
+            "lines": 413,
+            "tokens": 3184,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 68,
+            "duplicatedTokens": 604,
+            "percentage": 16.46,
+            "percentageTokens": 18.97,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/HealthReport/HealthReportTab.tsx": {
+            "lines": 127,
+            "tokens": 1396,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/FileManager/PushToGithubModal.tsx": {
+            "lines": 240,
+            "tokens": 2012,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/FileManager/FileTree.tsx": {
+            "lines": 204,
+            "tokens": 1774,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/FileManager/CodeEditorTab.tsx": {
+            "lines": 352,
+            "tokens": 2861,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/DeployHistory/DeployHistoryTab.tsx": {
+            "lines": 313,
+            "tokens": 2850,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/DeployArchive/ArchiveDeployTab.tsx": {
+            "lines": 498,
+            "tokens": 4255,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/AiEngine/AiProviderSelector.tsx": {
+            "lines": 182,
+            "tokens": 1317,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/register/page.tsx": {
+            "lines": 1,
+            "tokens": 31,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/profile/page.tsx": {
+            "lines": 602,
+            "tokens": 5122,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/login/page.tsx": {
+            "lines": 45,
+            "tokens": 363,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/lib/ThemeContext.tsx": {
+            "lines": 0,
+            "tokens": 11,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/lib/ProjectContext.tsx": {
+            "lines": 7,
+            "tokens": 17,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/ThemeToggle.tsx": {
+            "lines": 49,
+            "tokens": 410,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/ProjectCicdSettings.tsx": {
+            "lines": 184,
+            "tokens": 1563,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/Navbar.tsx": {
+            "lines": 99,
+            "tokens": 777,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/page.tsx": {
+            "lines": 325,
+            "tokens": 2681,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/layout.tsx": {
+            "lines": 3,
+            "tokens": 36,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/postcss.config.mjs": {
+            "lines": 6,
+            "tokens": 35,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/eslint.config.mjs": {
+            "lines": 17,
+            "tokens": 97,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 3667,
+          "tokens": 30792,
+          "sources": 20,
+          "clones": 1,
+          "duplicatedLines": 34,
+          "duplicatedTokens": 302,
+          "percentage": 0.93,
+          "percentageTokens": 0.98,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "tsx": {
+        "sources": {
+          "vibehosting/src/app/admin/users/page.tsx": {
+            "lines": 727,
+            "tokens": 5840,
+            "sources": 1,
+            "clones": 4,
+            "duplicatedLines": 52,
+            "duplicatedTokens": 414,
+            "percentage": 7.15,
+            "percentageTokens": 7.09,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/HealthReport/HealthReportTab.tsx": {
+            "lines": 335,
+            "tokens": 3498,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/FileManager/PushToGithubModal.tsx": {
+            "lines": 479,
+            "tokens": 3906,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/FileManager/FileTree.tsx": {
+            "lines": 438,
+            "tokens": 3736,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/FileManager/CodeEditorTab.tsx": {
+            "lines": 695,
+            "tokens": 6210,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/DeployHistory/DeployHistoryTab.tsx": {
+            "lines": 617,
+            "tokens": 5837,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/DeployArchive/ArchiveDeployTab.tsx": {
+            "lines": 870,
+            "tokens": 7469,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/AiEngine/AiProviderSelector.tsx": {
+            "lines": 338,
+            "tokens": 2564,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/register/page.tsx": {
+            "lines": 45,
+            "tokens": 408,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/profile/page.tsx": {
+            "lines": 648,
+            "tokens": 5396,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/login/page.tsx": {
+            "lines": 128,
+            "tokens": 1049,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/lib/ThemeContext.tsx": {
+            "lines": 90,
+            "tokens": 859,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/lib/ProjectContext.tsx": {
+            "lines": 325,
+            "tokens": 3008,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/ThemeToggle.tsx": {
+            "lines": 77,
+            "tokens": 630,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/Providers.tsx": {
+            "lines": 11,
+            "tokens": 90,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/ProjectCicdSettings.tsx": {
+            "lines": 362,
+            "tokens": 3037,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/components/Navbar.tsx": {
+            "lines": 174,
+            "tokens": 1575,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/page.tsx": {
+            "lines": 559,
+            "tokens": 4844,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 30,
+            "duplicatedTokens": 178,
+            "percentage": 5.37,
+            "percentageTokens": 3.67,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibehosting/src/app/layout.tsx": {
+            "lines": 59,
+            "tokens": 339,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 6977,
+          "tokens": 60295,
+          "sources": 19,
+          "clones": 3,
+          "duplicatedLines": 41,
+          "duplicatedTokens": 296,
+          "percentage": 0.59,
+          "percentageTokens": 0.49,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "markdown": {
+        "sources": {
+          "vibehosting/text.txt": {
+            "lines": 32,
+            "tokens": 706,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 32,
+          "tokens": 706,
+          "sources": 1,
+          "clones": 0,
+          "duplicatedLines": 0,
+          "duplicatedTokens": 0,
+          "percentage": 0,
+          "percentageTokens": 0,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "yaml": {
+        "sources": {
+          "vibehosting/docker-compose.yml": {
+            "lines": 10,
+            "tokens": 57,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 10,
+          "tokens": 57,
+          "sources": 1,
+          "clones": 0,
+          "duplicatedLines": 0,
+          "duplicatedTokens": 0,
+          "percentage": 0,
+          "percentageTokens": 0,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      }
+    },
+    "total": {
+      "lines": 15424,
+      "tokens": 137619,
+      "sources": 84,
+      "clones": 54,
+      "duplicatedLines": 680,
+      "duplicatedTokens": 7213,
+      "percentage": 4.41,
+      "percentageTokens": 5.24,
+      "newDuplicatedLines": 0,
+      "newClones": 0
+    }
+  },
+  "duplicates": [
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": ") {\n            autoCicd = false;\n            backendFetch(`/api/apps/${appName}/config`, {\n              method: 'POST',\n              headers: { 'Content-Type': 'application/json' },\n              body: JSON.stringify({ auto_cicd: false }),\n            }).catch(() => {});\n            await",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/projects/[name]/cicd/route.ts",
+        "start": 112,
+        "end": 119,
+        "startLoc": {
+          "line": 112,
+          "column": 14,
+          "position": 1231
+        },
+        "endLoc": {
+          "line": 119,
+          "column": 6,
+          "position": 1312
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/projects/[name]/cicd/route.ts",
+        "start": 77,
+        "end": 84,
+        "startLoc": {
+          "line": 77,
+          "column": 9,
+          "position": 809
+        },
+        "endLoc": {
+          "line": 84,
+          "column": 2,
+          "position": 890
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 16,
+      "fragment": "(\n  req: Request,\n  context: { params: Promise<{ name: string }> }\n) {\n  try {\n    const session = await getServerSession(authOptions);\n    const userId = (session?.user as any)?.id;\n    if (!userId) {\n      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });\n    }\n\n    const { name: appName } = await context.params;\n\n    const access = await requireAppAccess(appName);\n    if (access instanceof NextResponse) return access;\n    const",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/projects/[name]/cicd/route.ts",
+        "start": 144,
+        "end": 159,
+        "startLoc": {
+          "line": 144,
+          "column": 5,
+          "position": 1520
+        },
+        "endLoc": {
+          "line": 159,
+          "column": 6,
+          "position": 1694
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/projects/[name]/cicd/route.ts",
+        "start": 30,
+        "end": 46,
+        "startLoc": {
+          "line": 30,
+          "column": 4,
+          "position": 300
+        },
+        "endLoc": {
+          "line": 46,
+          "column": 22,
+          "position": 475
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": "const user = await prisma.user.findUnique({\n      where: { id: userId },\n      select: { githubToken: true, githubUsername: true },\n    });\n\n    const project = await prisma.project.findFirst({\n      where: { app_name: appName },\n    });\n\n    if",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/projects/[name]/cicd/route.ts",
+        "start": 184,
+        "end": 193,
+        "startLoc": {
+          "line": 184,
+          "column": 5,
+          "position": 1954
+        },
+        "endLoc": {
+          "line": 193,
+          "column": 3,
+          "position": 2048
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/projects/[name]/cicd/route.ts",
+        "start": 63,
+        "end": 72,
+        "startLoc": {
+          "line": 63,
+          "column": 5,
+          "position": 655
+        },
+        "endLoc": {
+          "line": 72,
+          "column": 6,
+          "position": 749
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 11,
+      "fragment": "(\n  req: Request,\n  context: { params: Promise<{ name: string }> }\n) {\n  try {\n    const { name: appName } = await context.params;\n\n    const access = await requireAppAccess(appName);\n    if (access instanceof NextResponse) return access;\n\n    // 1. Try to proxy to remote backend endpoint first (https://api.quyenlt.com/api/...)",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/project/[name]/files/route.ts",
+        "start": 64,
+        "end": 74,
+        "startLoc": {
+          "line": 64,
+          "column": 4,
+          "position": 690
+        },
+        "endLoc": {
+          "line": 74,
+          "column": 86,
+          "position": 786
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/project/[name]/github/push/route.ts",
+        "start": 278,
+        "end": 287,
+        "startLoc": {
+          "line": 278,
+          "column": 5,
+          "position": 2383
+        },
+        "endLoc": {
+          "line": 287,
+          "column": 6,
+          "position": 2478
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": "export async function GET(\n  req: Request,\n  context: { params: Promise<{ name: string }> }\n) {\n  try {\n    const { name: appName } = await context.params;\n\n    const access = await requireAppAccess(appName);\n    if (access instanceof NextResponse) return access;\n    const {",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/project/[name]/file/route.ts",
+        "start": 10,
+        "end": 19,
+        "startLoc": {
+          "line": 10,
+          "column": 1,
+          "position": 114
+        },
+        "endLoc": {
+          "line": 19,
+          "column": 2,
+          "position": 218
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/project/[name]/files/route.ts",
+        "start": 64,
+        "end": 287,
+        "startLoc": {
+          "line": 64,
+          "column": 1,
+          "position": 683
+        },
+        "endLoc": {
+          "line": 287,
+          "column": 5,
+          "position": 2480
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 14,
+      "fragment": "const session = await getServerSession(authOptions);\n    const userId = (session?.user as any)?.id;\n\n    let userGithubToken: string | null = null;\n    if (userId) {\n      const tokenInfo = await getOrRefreshUserGithubToken(userId);\n      userGithubToken = tokenInfo?.token || null;\n    }\n\n    const project = await prisma.project.findFirst({\n      where: { app_name: appName },\n    });\n\n    let",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/project/[name]/file/route.ts",
+        "start": 68,
+        "end": 81,
+        "startLoc": {
+          "line": 68,
+          "column": 5,
+          "position": 620
+        },
+        "endLoc": {
+          "line": 81,
+          "column": 4,
+          "position": 755
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/project/[name]/files/route.ts",
+        "start": 89,
+        "end": 102,
+        "startLoc": {
+          "line": 89,
+          "column": 5,
+          "position": 937
+        },
+        "endLoc": {
+          "line": 102,
+          "column": 3,
+          "position": 1072
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 11,
+      "fragment": "(\n  req: Request,\n  context: { params: Promise<{ name: string }> }\n) {\n  try {\n    const { name: appName } = await context.params;\n\n    const access = await requireAppAccess(appName);\n    if (access instanceof NextResponse) return access;\n    const body = await req.json();\n    const { path",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/project/[name]/file/route.ts",
+        "start": 152,
+        "end": 162,
+        "startLoc": {
+          "line": 152,
+          "column": 4,
+          "position": 1445
+        },
+        "endLoc": {
+          "line": 162,
+          "column": 5,
+          "position": 1560
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/project/[name]/github/push/route.ts",
+        "start": 278,
+        "end": 289,
+        "startLoc": {
+          "line": 278,
+          "column": 5,
+          "position": 2383
+        },
+        "endLoc": {
+          "line": 289,
+          "column": 12,
+          "position": 2499
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 19,
+      "fragment": "import { NextResponse } from 'next/server';\nimport { backendFetch, requireAppAccess } from '@/lib/backend';\n\nexport async function POST(\n  req: Request,\n  { params }: { params: Promise<{ name: string }> }\n) {\n  try {\n    const resolvedParams = await params;\n    const appName = decodeURIComponent(resolvedParams.name);\n\n    const access = await requireAppAccess(appName);\n    if (access instanceof NextResponse) return access;\n\n    if (!appName) {\n      return NextResponse.json({ error: 'Thiếu tên ứng dụng' }, { status: 400 });\n    }\n\n    const res",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/redeploy/route.ts",
+        "start": 1,
+        "end": 19,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 19,
+          "column": 4,
+          "position": 187
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/rollback/route.ts",
+        "start": 1,
+        "end": 22,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 22,
+          "column": 5,
+          "position": 192
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 19,
+      "fragment": "(\n  req: Request,\n  { params }: { params: Promise<{ name: string }> }\n) {\n  try {\n    const resolvedParams = await params;\n    const appName = decodeURIComponent(resolvedParams.name);\n\n    const access = await requireAppAccess(appName);\n    if (access instanceof NextResponse) return access;\n\n    if (!appName) {\n      return NextResponse.json(\n        { error: 'Thiếu tên ứng dụng' },\n        { status: 400 }\n      );\n    }\n\n    const {",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/history/route.ts",
+        "start": 4,
+        "end": 22,
+        "startLoc": {
+          "line": 4,
+          "column": 4,
+          "position": 37
+        },
+        "endLoc": {
+          "line": 22,
+          "column": 2,
+          "position": 192
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/rollback/route.ts",
+        "start": 4,
+        "end": 22,
+        "startLoc": {
+          "line": 4,
+          "column": 5,
+          "position": 37
+        },
+        "endLoc": {
+          "line": 22,
+          "column": 5,
+          "position": 192
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 9,
+      "fragment": "error: data?.detail || data?.message || rawText || `Lỗi từ máy chủ (${backendRes.status})`,\n        },\n        { status: backendRes.status }\n      );\n    }\n\n    return NextResponse.json(data);\n  } catch (error: any) {\n    console.error('Error fetching deploy history:'",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/history/route.ts",
+        "start": 62,
+        "end": 70,
+        "startLoc": {
+          "line": 62,
+          "column": 11,
+          "position": 521
+        },
+        "endLoc": {
+          "line": 70,
+          "column": 33,
+          "position": 605
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/rollback/route.ts",
+        "start": 49,
+        "end": 57,
+        "startLoc": {
+          "line": 49,
+          "column": 11,
+          "position": 444
+        },
+        "endLoc": {
+          "line": 57,
+          "column": 35,
+          "position": 528
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": "(\n  _req: Request,\n  { params }: { params: Promise<{ name: string }> }\n) {\n  try {\n    const appName = decodeURIComponent((await params).name);\n    const access = await requireAppAccess(appName);\n    if (access instanceof NextResponse) return access;\n\n    const backendRes = await backendFetch(`/api/apps/${encodeURIComponent(appName)}/health-report`",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/health-report/route.ts",
+        "start": 5,
+        "end": 14,
+        "startLoc": {
+          "line": 5,
+          "column": 4,
+          "position": 39
+        },
+        "endLoc": {
+          "line": 14,
+          "column": 16,
+          "position": 153
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/verify/route.ts",
+        "start": 5,
+        "end": 14,
+        "startLoc": {
+          "line": 5,
+          "column": 5,
+          "position": 39
+        },
+        "endLoc": {
+          "line": 14,
+          "column": 9,
+          "position": 153
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 13,
+      "fragment": "headers: { Accept: 'application/json' },\n      cache: 'no-store',\n    });\n    const data = await backendRes.json().catch(() => null);\n    if (!backendRes.ok) {\n      return NextResponse.json(\n        { error: data?.detail || `Lỗi từ máy chủ (${backendRes.status})` },\n        { status: backendRes.status }\n      );\n    }\n    return NextResponse.json(data);\n  } catch (error) {\n    console.error('Error fetching health report:'",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/health-report/route.ts",
+        "start": 15,
+        "end": 27,
+        "startLoc": {
+          "line": 15,
+          "column": 7,
+          "position": 159
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 32,
+          "position": 300
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/verify/route.ts",
+        "start": 16,
+        "end": 28,
+        "startLoc": {
+          "line": 16,
+          "column": 7,
+          "position": 166
+        },
+        "endLoc": {
+          "line": 28,
+          "column": 33,
+          "position": 307
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 19,
+      "fragment": "import { NextResponse } from 'next/server';\nimport { backendFetch, requireAppAccess } from '@/lib/backend';\n\nexport async function GET(\n  req: Request,\n  { params }: { params: Promise<{ name: string }> }\n) {\n  try {\n    const resolvedParams = await params;\n    const appName = decodeURIComponent(resolvedParams.name);\n\n    const access = await requireAppAccess(appName);\n    if (access instanceof NextResponse) return access;\n\n    if (!appName) {\n      return NextResponse.json({ error: 'Thiếu tên ứng dụng' }, { status: 400 });\n    }\n\n    const res = await backendFetch(`/api/apps/${encodeURIComponent(appName)}/config`",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/config/route.ts",
+        "start": 1,
+        "end": 19,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 19,
+          "column": 9,
+          "position": 202
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/history/route.ts",
+        "start": 1,
+        "end": 19,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 19,
+          "column": 11,
+          "position": 202
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": ",\n    });\n\n    const data = await res.json().catch(() => null);\n    return NextResponse.json(data || { status: res.statusText }, { status: res.status });\n  } catch (err: any) {\n    console.error('Error proxying GET app config:'",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/config/route.ts",
+        "start": 20,
+        "end": 26,
+        "startLoc": {
+          "line": 20,
+          "column": 11,
+          "position": 212
+        },
+        "endLoc": {
+          "line": 26,
+          "column": 33,
+          "position": 301
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/redeploy/route.ts",
+        "start": 21,
+        "end": 27,
+        "startLoc": {
+          "line": 21,
+          "column": 2,
+          "position": 226
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 36,
+          "position": 315
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 18,
+      "fragment": "export async function POST(\n  req: Request,\n  { params }: { params: Promise<{ name: string }> }\n) {\n  try {\n    const resolvedParams = await params;\n    const appName = decodeURIComponent(resolvedParams.name);\n\n    const access = await requireAppAccess(appName);\n    if (access instanceof NextResponse) return access;\n\n    if (!appName) {\n      return NextResponse.json({ error: 'Thiếu tên ứng dụng' }, { status: 400 });\n    }\n\n    const body = await req.json().catch(() => ({}));\n\n    const res",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/config/route.ts",
+        "start": 34,
+        "end": 51,
+        "startLoc": {
+          "line": 34,
+          "column": 1,
+          "position": 362
+        },
+        "endLoc": {
+          "line": 51,
+          "column": 4,
+          "position": 549
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/rollback/route.ts",
+        "start": 4,
+        "end": 23,
+        "startLoc": {
+          "line": 4,
+          "column": 1,
+          "position": 30
+        },
+        "endLoc": {
+          "line": 23,
+          "column": 2,
+          "position": 221
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": ",\n    });\n\n    const data = await res.json().catch(() => null);\n    return NextResponse.json(data || { status: res.statusText }, { status: res.status });\n  } catch (err: any) {\n    console.error('Error proxying POST app config:'",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/config/route.ts",
+        "start": 54,
+        "end": 60,
+        "startLoc": {
+          "line": 54,
+          "column": 2,
+          "position": 600
+        },
+        "endLoc": {
+          "line": 60,
+          "column": 34,
+          "position": 689
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/redeploy/route.ts",
+        "start": 21,
+        "end": 27,
+        "startLoc": {
+          "line": 21,
+          "column": 2,
+          "position": 226
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 36,
+          "position": 315
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 13,
+      "fragment": "}),\n    });\n\n    const rawText = await backendRes.text();\n    let data: any = null;\n    try {\n      data = JSON.parse(rawText);\n    } catch {\n      data = null;\n    }\n\n    if (!backendRes.ok) {\n      const",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/ai-debug/[appName]/execute/route.ts",
+        "start": 171,
+        "end": 183,
+        "startLoc": {
+          "line": 171,
+          "column": 2,
+          "position": 1733
+        },
+        "endLoc": {
+          "line": 183,
+          "column": 6,
+          "position": 1822
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/rollback/route.ts",
+        "start": 34,
+        "end": 46,
+        "startLoc": {
+          "line": 34,
+          "column": 7,
+          "position": 337
+        },
+        "endLoc": {
+          "line": 46,
+          "column": 7,
+          "position": 426
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": ") {\n  try {\n    const session = await getServerSession(authOptions);\n    const userId = (session?.user as any)?.id;\n\n    if (!userId) {\n      return NextResponse.json({ error: \"Unauthorized\" }, { status: 401 });\n    }\n\n    const",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/user/profile/route.ts",
+        "start": 7,
+        "end": 16,
+        "startLoc": {
+          "line": 7,
+          "column": 2,
+          "position": 74
+        },
+        "endLoc": {
+          "line": 16,
+          "column": 6,
+          "position": 164
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/user/github/repos/route.ts",
+        "start": 12,
+        "end": 21,
+        "startLoc": {
+          "line": 12,
+          "column": 8,
+          "position": 101
+        },
+        "endLoc": {
+          "line": 21,
+          "column": 86,
+          "position": 191
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": "(req: Request) {\n  try {\n    const session = await getServerSession(authOptions);\n    const userId = (session?.user as any)?.id;\n\n    if (!userId) {\n      return NextResponse.json({ error: \"Unauthorized\" }, { status: 401 });\n    }\n\n    const body",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/user/profile/route.ts",
+        "start": 55,
+        "end": 64,
+        "startLoc": {
+          "line": 55,
+          "column": 6,
+          "position": 508
+        },
+        "endLoc": {
+          "line": 64,
+          "column": 5,
+          "position": 605
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/user/github/repos/route.ts",
+        "start": 12,
+        "end": 16,
+        "startLoc": {
+          "line": 12,
+          "column": 4,
+          "position": 96
+        },
+        "endLoc": {
+          "line": 16,
+          "column": 2,
+          "position": 166
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 12,
+      "fragment": "} from \"@/lib/githubToken\";\n\nexport async function GET() {\n  try {\n    const session = await getServerSession(authOptions);\n    const userId = (session?.user as any)?.id;\n\n    if (!userId) {\n      return NextResponse.json({ error: \"Unauthorized\" }, { status: 401 });\n    }\n\n    // Tự động kiểm tra và làm mới token nếu sắp hết hạn",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/user/github/route.ts",
+        "start": 10,
+        "end": 21,
+        "startLoc": {
+          "line": 10,
+          "column": 1,
+          "position": 81
+        },
+        "endLoc": {
+          "line": 21,
+          "column": 53,
+          "position": 187
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/user/profile/route.ts",
+        "start": 5,
+        "end": 21,
+        "startLoc": {
+          "line": 5,
+          "column": 2,
+          "position": 58
+        },
+        "endLoc": {
+          "line": 21,
+          "column": 86,
+          "position": 191
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 11,
+      "fragment": "(req: Request) {\n  try {\n    const session = await getServerSession(authOptions);\n    const userId = (session?.user as any)?.id;\n\n    if (!userId) {\n      return NextResponse.json({ error: \"Unauthorized\" }, { status: 401 });\n    }\n\n    const body = await req.json();\n    const { token",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/user/github/route.ts",
+        "start": 43,
+        "end": 53,
+        "startLoc": {
+          "line": 43,
+          "column": 5,
+          "position": 422
+        },
+        "endLoc": {
+          "line": 53,
+          "column": 6,
+          "position": 537
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/user/github/repos/route.ts",
+        "start": 12,
+        "end": 65,
+        "startLoc": {
+          "line": 12,
+          "column": 4,
+          "position": 96
+        },
+        "endLoc": {
+          "line": 65,
+          "column": 5,
+          "position": 623
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": "() {\n  try {\n    const session = await getServerSession(authOptions);\n    const userId = (session?.user as any)?.id;\n\n    if (!userId) {\n      return NextResponse.json({ error: \"Unauthorized\" }, { status: 401 });\n    }\n\n    await",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/user/github/route.ts",
+        "start": 103,
+        "end": 112,
+        "startLoc": {
+          "line": 103,
+          "column": 7,
+          "position": 953
+        },
+        "endLoc": {
+          "line": 112,
+          "column": 6,
+          "position": 1044
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/user/profile/route.ts",
+        "start": 7,
+        "end": 21,
+        "startLoc": {
+          "line": 7,
+          "column": 4,
+          "position": 73
+        },
+        "endLoc": {
+          "line": 21,
+          "column": 86,
+          "position": 191
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 20,
+      "fragment": "import { NextResponse } from 'next/server';\nimport { backendFetch, requireAppAccess } from '@/lib/backend';\n\nexport async function GET(\n  req: Request,\n  { params }: { params: Promise<{ name: string }> }\n) {\n  try {\n    const resolvedParams = await params;\n    const appName = decodeURIComponent(resolvedParams.name);\n\n    const access = await requireAppAccess(appName);\n    if (access instanceof NextResponse) return access;\n\n    if (!appName) {\n      return NextResponse.json({ error: 'Thiếu tên ứng dụng' }, { status: 400 });\n    }\n\n    const { searchParams } = new URL(req.url);\n    const lines",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/pod-logs/[name]/route.ts",
+        "start": 1,
+        "end": 20,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 20,
+          "column": 6,
+          "position": 208
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/history/route.ts",
+        "start": 1,
+        "end": 23,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 23,
+          "column": 10,
+          "position": 213
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 19,
+      "fragment": "import { NextResponse } from 'next/server';\nimport { backendFetch, requireAppAccess } from '@/lib/backend';\n\nexport async function GET(\n  req: Request,\n  { params }: { params: Promise<{ name: string }> }\n) {\n  try {\n    const resolvedParams = await params;\n    const appName = decodeURIComponent(resolvedParams.name);\n\n    const access = await requireAppAccess(appName);\n    if (access instanceof NextResponse) return access;\n\n    if (!appName) {\n      return NextResponse.json({ error: 'Thiếu tên ứng dụng' }, { status: 400 });\n    }\n\n    const targetUrl",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/logs/[name]/route.ts",
+        "start": 1,
+        "end": 19,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 19,
+          "column": 10,
+          "position": 187
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/history/route.ts",
+        "start": 1,
+        "end": 22,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 22,
+          "column": 5,
+          "position": 192
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 16,
+      "fragment": "const res = await backendFetch(targetUrl, {\n      headers: { Accept: 'application/json' },\n      cache: 'no-store',\n    });\n\n    const data = await res.json().catch(() => null);\n    if (!res.ok) {\n      return NextResponse.json(\n        data || { status: 'error', logs: `Lỗi từ máy chủ backend (${res.status})` },\n        { status: res.status }\n      );\n    }\n\n    return NextResponse.json(data);\n  } catch (err: any) {\n    console.error('Error proxying build logs:'",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/logs/[name]/route.ts",
+        "start": 21,
+        "end": 36,
+        "startLoc": {
+          "line": 21,
+          "column": 5,
+          "position": 203
+        },
+        "endLoc": {
+          "line": 36,
+          "column": 29,
+          "position": 368
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/pod-logs/[name]/route.ts",
+        "start": 28,
+        "end": 43,
+        "startLoc": {
+          "line": 28,
+          "column": 5,
+          "position": 301
+        },
+        "endLoc": {
+          "line": 43,
+          "column": 27,
+          "position": 466
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 16,
+      "fragment": "(\n  req: Request,\n  { params }: { params: Promise<{ name: string }> }\n) {\n  try {\n    const resolvedParams = await params;\n    const appName = decodeURIComponent(resolvedParams.name);\n\n    const access = await requireAppAccess(appName);\n    if (access instanceof NextResponse) return access;\n\n    if (!appName) {\n      return NextResponse.json({ error: 'Thiếu tên ứng dụng' }, { status: 400 });\n    }\n\n    const res = await backendFetch(`/api/apps/${encodeURIComponent(appName)}`",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/route.ts",
+        "start": 4,
+        "end": 19,
+        "startLoc": {
+          "line": 4,
+          "column": 7,
+          "position": 37
+        },
+        "endLoc": {
+          "line": 19,
+          "column": 2,
+          "position": 202
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/rollback/route.ts",
+        "start": 4,
+        "end": 19,
+        "startLoc": {
+          "line": 4,
+          "column": 5,
+          "position": 37
+        },
+        "endLoc": {
+          "line": 19,
+          "column": 11,
+          "position": 202
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": ",\n    });\n\n    const data = await res.json().catch(() => null);\n    return NextResponse.json(data || { status: res.statusText }, { status: res.status });\n  } catch (err: any) {\n    console.error('Error proxying DELETE app:'",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/route.ts",
+        "start": 20,
+        "end": 26,
+        "startLoc": {
+          "line": 20,
+          "column": 9,
+          "position": 212
+        },
+        "endLoc": {
+          "line": 26,
+          "column": 29,
+          "position": 301
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/redeploy/route.ts",
+        "start": 21,
+        "end": 27,
+        "startLoc": {
+          "line": 21,
+          "column": 2,
+          "position": 226
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 36,
+          "position": 315
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 16,
+      "fragment": "),\n      }),\n    });\n\n    const rawText = await backendRes.text();\n    let data: any = null;\n    try {\n      data = JSON.parse(rawText);\n    } catch {\n      data = null;\n    }\n\n    if (!backendRes.ok) {\n      return NextResponse.json(\n        {\n          error",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/ai-debug/chat/route.ts",
+        "start": 37,
+        "end": 52,
+        "startLoc": {
+          "line": 37,
+          "column": 2,
+          "position": 292
+        },
+        "endLoc": {
+          "line": 52,
+          "column": 6,
+          "position": 396
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/rollback/route.ts",
+        "start": 33,
+        "end": 48,
+        "startLoc": {
+          "line": 33,
+          "column": 9,
+          "position": 333
+        },
+        "endLoc": {
+          "line": 48,
+          "column": 7,
+          "position": 437
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": ") {\n  try {\n    const session = await getServerSession(authOptions);\n    const role = (session?.user as any)?.role;\n\n    if (!session || role !== \"admin\") {\n      return NextResponse.json({ error: \"Forbidden: Admin access required\" }, { status: 403 });\n    }\n\n    const body",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/admin/users/route.ts",
+        "start": 40,
+        "end": 49,
+        "startLoc": {
+          "line": 40,
+          "column": 8,
+          "position": 374
+        },
+        "endLoc": {
+          "line": 49,
+          "column": 5,
+          "position": 474
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/admin/users/route.ts",
+        "start": 7,
+        "end": 16,
+        "startLoc": {
+          "line": 7,
+          "column": 2,
+          "position": 70
+        },
+        "endLoc": {
+          "line": 16,
+          "column": 6,
+          "position": 170
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 11,
+      "fragment": "(req: Request) {\n  try {\n    const session = await getServerSession(authOptions);\n    const role = (session?.user as any)?.role;\n\n    if (!session || role !== \"admin\") {\n      return NextResponse.json({ error: \"Forbidden: Admin access required\" }, { status: 403 });\n    }\n\n    const body = await req.json();\n    const { userId",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/admin/users/route.ts",
+        "start": 143,
+        "end": 153,
+        "startLoc": {
+          "line": 143,
+          "column": 6,
+          "position": 1447
+        },
+        "endLoc": {
+          "line": 153,
+          "column": 7,
+          "position": 1570
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/admin/users/route.ts",
+        "start": 40,
+        "end": 50,
+        "startLoc": {
+          "line": 40,
+          "column": 5,
+          "position": 369
+        },
+        "endLoc": {
+          "line": 50,
+          "column": 9,
+          "position": 492
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 11,
+      "fragment": "(req: Request) {\n  try {\n    const session = await getServerSession(authOptions);\n    const currentUserId = (session?.user as any)?.id;\n    const role = (session?.user as any)?.role;\n\n    if (!session || role !== \"admin\") {\n      return NextResponse.json({ error: \"Forbidden: Admin access required\" }, { status: 403 });\n    }\n\n    const body",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/admin/impersonate/route.ts",
+        "start": 6,
+        "end": 16,
+        "startLoc": {
+          "line": 6,
+          "column": 5,
+          "position": 63
+        },
+        "endLoc": {
+          "line": 16,
+          "column": 5,
+          "position": 190
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/admin/users/route.ts",
+        "start": 105,
+        "end": 115,
+        "startLoc": {
+          "line": 105,
+          "column": 7,
+          "position": 1009
+        },
+        "endLoc": {
+          "line": 115,
+          "column": 2,
+          "position": 1136
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 9,
+      "fragment": ";\n    const role = (session?.user as any)?.role;\n\n    if (!session || role !== \"admin\") {\n      return NextResponse.json({ error: \"Forbidden: Admin access required\" }, { status: 403 });\n    }\n\n    const body = await req.json();\n    const { userId }",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/admin/impersonate/route.ts",
+        "start": 9,
+        "end": 17,
+        "startLoc": {
+          "line": 9,
+          "column": 3,
+          "position": 112
+        },
+        "endLoc": {
+          "line": 17,
+          "column": 2,
+          "position": 210
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/admin/users/route.ts",
+        "start": 42,
+        "end": 153,
+        "startLoc": {
+          "line": 42,
+          "column": 2,
+          "position": 396
+        },
+        "endLoc": {
+          "line": 153,
+          "column": 2,
+          "position": 1571
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": "(req: Request) {\n  try {\n    const userId = await getAuthenticatedUserId();\n\n    if (!userId) {\n      return NextResponse.json({ error: \"Unauthorized\" }, { status: 401 });\n    }\n\n    const body = await req.json();\n    const { id",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/projects/route.ts",
+        "start": 219,
+        "end": 228,
+        "startLoc": {
+          "line": 219,
+          "column": 6,
+          "position": 2051
+        },
+        "endLoc": {
+          "line": 228,
+          "column": 3,
+          "position": 2143
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/projects/route.ts",
+        "start": 68,
+        "end": 78,
+        "startLoc": {
+          "line": 68,
+          "column": 5,
+          "position": 672
+        },
+        "endLoc": {
+          "line": 78,
+          "column": 9,
+          "position": 765
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": ",\n    });\n\n    const data = await res.json().catch(() => null);\n    return NextResponse.json(data || { status: res.statusText }, { status: res.status });\n  } catch (err: any) {\n    console.error('Error proxying deploy-with-db:'",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/deploy-with-db/route.ts",
+        "start": 39,
+        "end": 45,
+        "startLoc": {
+          "line": 39,
+          "column": 9,
+          "position": 421
+        },
+        "endLoc": {
+          "line": 45,
+          "column": 33,
+          "position": 510
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/redeploy/route.ts",
+        "start": 21,
+        "end": 27,
+        "startLoc": {
+          "line": 21,
+          "column": 2,
+          "position": 226
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 36,
+          "position": 315
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 22,
+      "fragment": "import { NextResponse } from 'next/server';\nimport { backendFetch, requireAppNameAvailable } from '@/lib/backend';\n\nasync function isRepoPublic(repoUrl?: string | null): Promise<boolean> {\n  if (!repoUrl) return false;\n  try {\n    const cleanUrl = repoUrl.trim().replace(/\\.git$/, '');\n    const match = cleanUrl.match(/github\\.com\\/([^\\/]+)\\/([^\\/]+)/);\n    if (!match) return false;\n    const [, owner, repo] = match;\n    const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {\n      headers: { 'User-Agent': 'VibeHosting' },\n    });\n    return res.status === 200;\n  } catch {\n    return false;\n  }\n}\n\nexport async function POST(req: Request) {\n  try {\n    const body",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/deploy-open-source/route.ts",
+        "start": 1,
+        "end": 22,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 22,
+          "column": 5,
+          "position": 238
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/deploy-with-db/route.ts",
+        "start": 1,
+        "end": 22,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 22,
+          "column": 9,
+          "position": 238
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 7,
+      "fragment": "),\n    });\n\n    const data = await res.json().catch(() => null);\n    return NextResponse.json(data || { status: res.statusText }, { status: res.status });\n  } catch (err: any) {\n    console.error('Error proxying deploy-open-source:'",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/deploy-open-source/route.ts",
+        "start": 59,
+        "end": 65,
+        "startLoc": {
+          "line": 59,
+          "column": 8,
+          "position": 597
+        },
+        "endLoc": {
+          "line": 65,
+          "column": 37,
+          "position": 687
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/config/route.ts",
+        "start": 54,
+        "end": 27,
+        "startLoc": {
+          "line": 54,
+          "column": 5,
+          "position": 599
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 36,
+          "position": 315
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 27,
+      "fragment": "import { NextResponse } from 'next/server';\nimport { backendFetch, requireAppNameAvailable } from '@/lib/backend';\n\nasync function isRepoPublic(repoUrl?: string | null): Promise<boolean> {\n  if (!repoUrl) return false;\n  try {\n    const cleanUrl = repoUrl.trim().replace(/\\.git$/, '');\n    const match = cleanUrl.match(/github\\.com\\/([^\\/]+)\\/([^\\/]+)/);\n    if (!match) return false;\n    const [, owner, repo] = match;\n    const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {\n      headers: { 'User-Agent': 'VibeHosting' },\n    });\n    return res.status === 200;\n  } catch {\n    return false;\n  }\n}\n\nexport async function POST(req: Request) {\n  try {\n    const body = await req.json();\n\n    const guard = await requireAppNameAvailable(String(body?.app_name || '').trim());\n    if (guard instanceof NextResponse) return guard;\n\n    // Bảo mật: Nếu repo là Public, loại bỏ token để bảo vệ an toàn",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/deploy-monorepo/route.ts",
+        "start": 1,
+        "end": 27,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 64,
+          "position": 299
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/deploy-with-db/route.ts",
+        "start": 1,
+        "end": 27,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 33,
+          "position": 299
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": "},\n      body: JSON.stringify(body),\n    });\n\n    const data = await res.json().catch(() => null);\n    return NextResponse.json(data || { status: res.statusText }, { status: res.status });\n  } catch (err: any) {\n    console.error('Error proxying deploy-monorepo:'",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/deploy-monorepo/route.ts",
+        "start": 40,
+        "end": 47,
+        "startLoc": {
+          "line": 40,
+          "column": 7,
+          "position": 413
+        },
+        "endLoc": {
+          "line": 47,
+          "column": 34,
+          "position": 515
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/apps/[name]/config/route.ts",
+        "start": 53,
+        "end": 27,
+        "startLoc": {
+          "line": 53,
+          "column": 2,
+          "position": 587
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 36,
+          "position": 315
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 27,
+      "fragment": "import { NextResponse } from 'next/server';\nimport { backendFetch, requireAppNameAvailable } from '@/lib/backend';\n\nasync function isRepoPublic(repoUrl?: string | null): Promise<boolean> {\n  if (!repoUrl) return false;\n  try {\n    const cleanUrl = repoUrl.trim().replace(/\\.git$/, '');\n    const match = cleanUrl.match(/github\\.com\\/([^\\/]+)\\/([^\\/]+)/);\n    if (!match) return false;\n    const [, owner, repo] = match;\n    const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {\n      headers: { 'User-Agent': 'VibeHosting' },\n    });\n    return res.status === 200;\n  } catch {\n    return false;\n  }\n}\n\nexport async function POST(req: Request) {\n  try {\n    const formData = await req.formData();\n\n    const guard = await requireAppNameAvailable(String(formData.get('app_name') || '').trim());\n    if (guard instanceof NextResponse) return guard;\n\n    // Bảo mật: Kiểm tra nếu cả BE repo và FE repo đều là Public",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/deploy-fullstack/route.ts",
+        "start": 1,
+        "end": 27,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 61,
+          "position": 301
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/deploy-with-db/route.ts",
+        "start": 1,
+        "end": 27,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 56,
+          "position": 301
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 9,
+      "fragment": ", {\n      method: 'POST',\n      body: formData,\n    });\n\n    const data = await res.json().catch(() => null);\n    return NextResponse.json(data || { status: res.statusText }, { status: res.status });\n  } catch (err: any) {\n    console.error('Error proxying deploy-fullstack:'",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/deploy-fullstack/route.ts",
+        "start": 39,
+        "end": 47,
+        "startLoc": {
+          "line": 39,
+          "column": 24,
+          "position": 443
+        },
+        "endLoc": {
+          "line": 47,
+          "column": 35,
+          "position": 548
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/deploy-with-db/route.ts",
+        "start": 37,
+        "end": 27,
+        "startLoc": {
+          "line": 37,
+          "column": 22,
+          "position": 405
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 36,
+          "position": 315
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": "export async function POST(req: Request) {\n  try {\n    const formData = await req.formData();\n\n    const guard = await requireAppNameAvailable(String(formData.get('app_name') || '').trim());\n    if (guard instanceof NextResponse) return guard;\n\n    const",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/deploy-archive-with-db/route.ts",
+        "start": 4,
+        "end": 11,
+        "startLoc": {
+          "line": 4,
+          "column": 1,
+          "position": 30
+        },
+        "endLoc": {
+          "line": 11,
+          "column": 6,
+          "position": 117
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/deploy-with-db/route.ts",
+        "start": 20,
+        "end": 27,
+        "startLoc": {
+          "line": 20,
+          "column": 1,
+          "position": 214
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 56,
+          "position": 301
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 9,
+      "fragment": ", {\n      method: 'POST',\n      body: formData,\n    });\n\n    const data = await res.json().catch(() => null);\n    return NextResponse.json(data || { status: res.statusText }, { status: res.status });\n  } catch (err: any) {\n    console.error('Error proxying deploy-archive-with-db:'",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/deploy-archive-with-db/route.ts",
+        "start": 11,
+        "end": 19,
+        "startLoc": {
+          "line": 11,
+          "column": 30,
+          "position": 128
+        },
+        "endLoc": {
+          "line": 19,
+          "column": 41,
+          "position": 233
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/deploy-with-db/route.ts",
+        "start": 37,
+        "end": 27,
+        "startLoc": {
+          "line": 37,
+          "column": 22,
+          "position": 405
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 36,
+          "position": 315
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 11,
+      "fragment": "import { NextResponse } from 'next/server';\nimport { backendFetch, requireAppNameAvailable } from '@/lib/backend';\n\nexport async function POST(req: Request) {\n  try {\n    const formData = await req.formData();\n\n    const guard = await requireAppNameAvailable(String(formData.get('app_name') || '').trim());\n    if (guard instanceof NextResponse) return guard;\n\n    const res = await backendFetch(`/api/deploy-archive`",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/deploy-archive/route.ts",
+        "start": 1,
+        "end": 11,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 11,
+          "column": 22,
+          "position": 127
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/deploy-archive-with-db/route.ts",
+        "start": 1,
+        "end": 11,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 11,
+          "column": 30,
+          "position": 127
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 9,
+      "fragment": ", {\n      method: 'POST',\n      body: formData,\n    });\n\n    const data = await res.json().catch(() => null);\n    return NextResponse.json(data || { status: res.statusText }, { status: res.status });\n  } catch (err: any) {\n    console.error('Error proxying deploy-archive:'",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/deploy-archive/route.ts",
+        "start": 11,
+        "end": 19,
+        "startLoc": {
+          "line": 11,
+          "column": 22,
+          "position": 128
+        },
+        "endLoc": {
+          "line": 19,
+          "column": 33,
+          "position": 233
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/deploy-with-db/route.ts",
+        "start": 37,
+        "end": 27,
+        "startLoc": {
+          "line": 37,
+          "column": 22,
+          "position": 405
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 36,
+          "position": 315
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 27,
+      "fragment": "import { NextResponse } from 'next/server';\nimport { backendFetch, requireAppNameAvailable } from '@/lib/backend';\n\nasync function isRepoPublic(repoUrl?: string | null): Promise<boolean> {\n  if (!repoUrl) return false;\n  try {\n    const cleanUrl = repoUrl.trim().replace(/\\.git$/, '');\n    const match = cleanUrl.match(/github\\.com\\/([^\\/]+)\\/([^\\/]+)/);\n    if (!match) return false;\n    const [, owner, repo] = match;\n    const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {\n      headers: { 'User-Agent': 'VibeHosting' },\n    });\n    return res.status === 200;\n  } catch {\n    return false;\n  }\n}\n\nexport async function POST(req: Request) {\n  try {\n    const body = await req.json();\n\n    const guard = await requireAppNameAvailable(String(body?.app_name || '').trim());\n    if (guard instanceof NextResponse) return guard;\n\n    // Bảo mật: Nếu repo là Public, loại bỏ token để bảo vệ an toàn, tránh lộ token",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/deploy/route.ts",
+        "start": 1,
+        "end": 27,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 80,
+          "position": 299
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/deploy-with-db/route.ts",
+        "start": 1,
+        "end": 27,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 33,
+          "position": 299
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 12,
+      "fragment": ", {\n      method: 'POST',\n      headers: {\n        'Content-Type': 'application/json',\n      },\n      body: JSON.stringify(body),\n    });\n\n    const data = await res.json().catch(() => null);\n    return NextResponse.json(data || { status: res.statusText }, { status: res.status });\n  } catch (err: any) {\n    console.error('Error proxying deploy:'",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/api/deploy/route.ts",
+        "start": 36,
+        "end": 47,
+        "startLoc": {
+          "line": 36,
+          "column": 14,
+          "position": 388
+        },
+        "endLoc": {
+          "line": 47,
+          "column": 25,
+          "position": 515
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/deploy-monorepo/route.ts",
+        "start": 36,
+        "end": 27,
+        "startLoc": {
+          "line": 36,
+          "column": 23,
+          "position": 388
+        },
+        "endLoc": {
+          "line": 27,
+          "column": 36,
+          "position": 315
+        }
+      }
+    },
+    {
+      "format": "javascript",
+      "lines": 35,
+      "fragment": "}\n                    className=\"flex items-center gap-1.5 bg-foreground text-background hover:bg-foreground/90 py-2 px-4 rounded-lg text-xs font-medium transition-all shadow-sm active:scale-95 disabled:opacity-50\"\n                  >\n                    {isCreating ? <Loader2 className=\"w-3.5 h-3.5 animate-spin\" /> : <UserPlus className=\"w-3.5 h-3.5\" />}\n                    Create Account\n                  </button>\n                </div>\n              </form>\n            </motion.div>\n          </div>\n        )}\n      </AnimatePresence>\n\n      {/* Change Password Modal */}\n      <AnimatePresence>\n        {passwordModalUser && (\n          <div className=\"fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs\">\n            <motion.div\n              initial={{ opacity: 0, scale: 0.95, y: 10 }}\n              animate={{ opacity: 1, scale: 1, y: 0 }}\n              exit={{ opacity: 0, scale: 0.95, y: 10 }}\n              className=\"w-full max-w-md bg-card border border-border rounded-xl shadow-2xl overflow-hidden\"\n            >\n              <div className=\"p-6 border-b border-border flex items-center justify-between bg-muted/20\">\n                <div className=\"flex items-center gap-2.5\">\n                  <div className=\"w-8 h-8 rounded-lg bg-amber-500/10 text-amber-500 border border-amber-500/20 flex items-center justify-center\">\n                    <KeyRound className=\"w-4 h-4\" />\n                  </div>\n                  <div>\n                    <h2 className=\"font-semibold text-base text-foreground\">Change Password</h2>\n                    <p className=\"text-xs text-muted-foreground font-mono\">@{passwordModalUser.username}</p>\n                  </div>\n                </div>\n                <button\n                  onClick={() => setPasswordModalUser",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/admin/users/page.tsx",
+        "start": 629,
+        "end": 663,
+        "startLoc": {
+          "line": 629,
+          "column": 11,
+          "position": 5041
+        },
+        "endLoc": {
+          "line": 663,
+          "column": 21,
+          "position": 5343
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/admin/users/page.tsx",
+        "start": 484,
+        "end": 520,
+        "startLoc": {
+          "line": 484,
+          "column": 2,
+          "position": 4068
+        },
+        "endLoc": {
+          "line": 520,
+          "column": 15,
+          "position": 4346
+        }
+      }
+    },
+    {
+      "format": "tsx",
+      "lines": 11,
+      "fragment": "&& (\n          <div className=\"fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs\">\n            <motion.div\n              initial={{ opacity: 0, scale: 0.95, y: 10 }}\n              animate={{ opacity: 1, scale: 1, y: 0 }}\n              exit={{ opacity: 0, scale: 0.95, y: 10 }}\n              className=\"w-full max-w-md bg-card border border-border rounded-xl shadow-2xl overflow-hidden\"\n            >\n              <div className=\"p-6 border-b border-border flex items-center justify-between bg-muted/20\">\n                <div className=\"flex items-center gap-2.5\">\n                  <div className=\"w-8 h-8 rounded-lg bg-amber-500/10 text-amber-500 border border-amber-500/20 flex items-center justify-center",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/admin/users/page.tsx",
+        "start": 644,
+        "end": 654,
+        "startLoc": {
+          "line": 644,
+          "column": 2,
+          "position": 5136
+        },
+        "endLoc": {
+          "line": 654,
+          "column": 110,
+          "position": 5258
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/admin/users/page.tsx",
+        "start": 504,
+        "end": 514,
+        "startLoc": {
+          "line": 504,
+          "column": 2,
+          "position": 4167
+        },
+        "endLoc": {
+          "line": 514,
+          "column": 82,
+          "position": 4289
+        }
+      }
+    },
+    {
+      "format": "tsx",
+      "lines": 17,
+      "fragment": ">\n                </div>\n\n                <div className=\"flex items-center justify-end gap-3 pt-4 border-t border-border mt-2\">\n                  <button\n                    type=\"button\"\n                    onClick={() => setPasswordModalUser(null)}\n                    className=\"px-4 py-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors\"\n                  >\n                    Cancel\n                  </button>\n                  <button\n                    type=\"submit\"\n                    disabled={isUpdatingPassword}\n                    className=\"flex items-center gap-1.5 bg-foreground text-background hover:bg-foreground/90 py-2 px-4 rounded-lg text-xs font-medium transition-all shadow-sm active:scale-95 disabled:opacity-50\"\n                  >\n                    {isUpdatingPassword",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/admin/users/page.tsx",
+        "start": 701,
+        "end": 717,
+        "startLoc": {
+          "line": 701,
+          "column": 2,
+          "position": 5678
+        },
+        "endLoc": {
+          "line": 717,
+          "column": 19,
+          "position": 5763
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/admin/users/page.tsx",
+        "start": 616,
+        "end": 632,
+        "startLoc": {
+          "line": 616,
+          "column": 4,
+          "position": 4968
+        },
+        "endLoc": {
+          "line": 632,
+          "column": 11,
+          "position": 5053
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 11,
+      "fragment": "{\n    id: string;\n    role?: string;\n    isImpersonating?: boolean;\n    originalAdminId?: string | null;\n    githubAccessToken?: string | null;\n    githubRefreshToken?: string | null;\n    githubTokenExpiresAt?: number | null;\n    githubUsername?: string | null;\n    githubAvatar?: string | null;\n  }",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/types/next-auth.d.ts",
+        "start": 21,
+        "end": 31,
+        "startLoc": {
+          "line": 21,
+          "column": 2,
+          "position": 194
+        },
+        "endLoc": {
+          "line": 31,
+          "column": 2,
+          "position": 292
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/types/next-auth.d.ts",
+        "start": 6,
+        "end": 16,
+        "startLoc": {
+          "line": 6,
+          "column": 2,
+          "position": 53
+        },
+        "endLoc": {
+          "line": 16,
+          "column": 18,
+          "position": 151
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": ": string;\n    role?: string;\n    isImpersonating?: boolean;\n    originalAdminId?: string | null;\n    githubAccessToken?: string | null;\n    githubRefreshToken?: string | null;\n    githubTokenExpiresAt?: number | null;\n    githubUsername?: string | null;\n    githubAvatar?: string | null;\n    githubError",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/types/next-auth.d.ts",
+        "start": 36,
+        "end": 45,
+        "startLoc": {
+          "line": 36,
+          "column": 2,
+          "position": 319
+        },
+        "endLoc": {
+          "line": 45,
+          "column": 12,
+          "position": 413
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/types/next-auth.d.ts",
+        "start": 7,
+        "end": 16,
+        "startLoc": {
+          "line": 7,
+          "column": 3,
+          "position": 57
+        },
+        "endLoc": {
+          "line": 16,
+          "column": 18,
+          "position": 151
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 26,
+      "fragment": "= [\n  {\n    id: 'agy',\n    name: 'Google Antigravity (Gemini Flash)',\n    badge: 'Khuyên dùng - Nhanh (5-15s)',\n    description: 'Viết cấu hình Nixpacks & K3s bằng CLI trên VPS, tự động dự phòng 3 tầng Gemini 3.8 Flash',\n    models: [\n      'gemini-3.8-flash-low',\n      'gemini-3.8-flash-medium',\n      'gemini-3.8-flash-high',\n    ],\n  },\n  {\n    id: 'claude',\n    name: 'Claude Code (Anthropic Opus/Sonnet)',\n    badge: 'Trí tuệ cao cấp (Opus 5.5)',\n    description: 'Viết cấu hình Nixpacks & K3s bằng Claude Code CLI trên VPS với Opus 5.5, Sonnet 5.5, Haiku 5.5',\n    models: [\n      'claude-opus-5-5',\n      'claude-sonnet-5-5',\n      'claude-haiku-5-5',\n    ],\n  },\n];\n\nconst",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/lib/useAiProvider.ts",
+        "start": 13,
+        "end": 38,
+        "startLoc": {
+          "line": 13,
+          "column": 2,
+          "position": 84
+        },
+        "endLoc": {
+          "line": 38,
+          "column": 6,
+          "position": 206
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/ai-providers/route.ts",
+        "start": 4,
+        "end": 29,
+        "startLoc": {
+          "line": 4,
+          "column": 2,
+          "position": 36
+        },
+        "endLoc": {
+          "line": 29,
+          "column": 7,
+          "position": 158
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 13,
+      "fragment": "function parseGitHubRepoUrl(repoUrl: string): { owner: string; repo: string } | null {\n  try {\n    const match = repoUrl.match(/github\\.com[:/]([^/]+)\\/([^/.]+)/);\n    if (match) {\n      return { owner: match[1], repo: match[2].replace(/\\.git$/, '') };\n    }\n  } catch (e) {\n    console.error('Error parsing repo URL:', e);\n  }\n  return null;\n}\n\nexport function",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/lib/projectFiles.ts",
+        "start": 21,
+        "end": 33,
+        "startLoc": {
+          "line": 21,
+          "column": 2,
+          "position": 133
+        },
+        "endLoc": {
+          "line": 33,
+          "column": 9,
+          "position": 267
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/api/projects/[name]/cicd/route.ts",
+        "start": 18,
+        "end": 30,
+        "startLoc": {
+          "line": 18,
+          "column": 1,
+          "position": 161
+        },
+        "endLoc": {
+          "line": 30,
+          "column": 6,
+          "position": 295
+        }
+      }
+    },
+    {
+      "format": "tsx",
+      "lines": 16,
+      "fragment": ",\n          `> 💾 Đang xóa dự án khỏi cơ sở dữ liệu hệ thống...`\n        ]);\n\n        await removeProject(project.id);\n\n        setLogs(prev => [\n          ...prev,\n          `> ✅ Dự án '${project.app_name}' đã được xóa hoàn tất!`\n        ]);\n\n        setTimeout(() => {\n          setLogViewerProject(null);\n          setIsDeleting(false);\n        }, 1500);\n      } else {",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibehosting/src/app/page.tsx",
+        "start": 133,
+        "end": 148,
+        "startLoc": {
+          "line": 133,
+          "column": 57,
+          "position": 1408
+        },
+        "endLoc": {
+          "line": 148,
+          "column": 2,
+          "position": 1497
+        }
+      },
+      "secondFile": {
+        "name": "vibehosting/src/app/page.tsx",
+        "start": 114,
+        "end": 129,
+        "startLoc": {
+          "line": 114,
+          "column": 2,
+          "position": 1286
+        },
+        "endLoc": {
+          "line": 129,
+          "column": 3,
+          "position": 1375
+        }
+      }
+    }
+  ]
+}

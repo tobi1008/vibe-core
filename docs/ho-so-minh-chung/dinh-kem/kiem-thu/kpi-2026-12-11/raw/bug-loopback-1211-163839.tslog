@@ -1,0 +1,175 @@
+2026-12-11 16:38:39 🚀 [INIT] Bắt đầu quy trình Deploy từ file nén: bug-loopback (bug-loopback.zip) - AI: HYDROGEN...
+2026-12-11 16:38:39 
+2026-12-11 16:38:39 === [BẮT ĐẦU DEPLOY TỪ FILE NÉN] bug-loopback (AI Engine: HYDROGEN) ===
+2026-12-11 16:38:39 [1] Đang tiến hành giải nén file: bug-loopback_bug-loopback.zip...
+2026-12-11 16:38:39 ✅ Giải nén và chuẩn hóa cấu trúc thư mục thành công!
+2026-12-11 16:38:39 [1.5] [AUTO-HEAL] Đang tự động quét và sửa lỗi IP nội bộ (localhost -> 0.0.0.0)...
+2026-12-11 16:38:39  🛠️ [PYTHON] Đã vá IP 0.0.0.0 thành công trong file: server.js
+2026-12-11 16:38:39 [2] Đang quét cấu trúc mã nguồn dự án...
+2026-12-11 16:38:39 > Chạy lệnh: tree -L 3 -I node_modules|.git|venv|vendor|dist|build|target|wp-includes|wp-admin|.cache /opt/vibe-hosting/workspaces/bug-loopback
+2026-12-11 16:38:39 /opt/vibe-hosting/workspaces/bug-loopback
+2026-12-11 16:38:39 ├── package.json
+2026-12-11 16:38:39 └── server.js
+2026-12-11 16:38:39 
+2026-12-11 16:38:39 0 directories, 2 files
+2026-12-11 16:38:39 
+2026-12-11 16:38:39 
+2026-12-11 16:38:39 [3] (Lần thử 1/3) Bắt đầu gọi Antigravity AI phân tích mã nguồn...
+2026-12-11 16:38:39 🤖 [AI Engine: HYDROGEN] Đang phân tích mã nguồn giải nén và sinh cấu hình...
+2026-12-11 16:38:39 🤖 [Antigravity AI] Đang gửi yêu cầu tới Model [gemini-4-hydrogen-medium]...
+2026-12-11 16:38:48 ✅ [Antigravity AI] Model [gemini-4-hydrogen-medium] phản hồi thành công!
+2026-12-11 16:38:48 [4] Đang lưu cấu hình K3s & Nixpacks...
+2026-12-11 16:38:48 [5] Bắt đầu build Docker image (tobi1008/bug-loopback:1796981915)...
+2026-12-11 16:38:48 > Chạy lệnh: nixpacks build . --name tobi1008/bug-loopback:1796981915
+2026-12-11 16:39:58 
+2026-12-11 16:39:58 ╔════════ Nixpacks v1.41.0 ═══════╗
+2026-12-11 16:39:58 ║ setup      │ nodejs_20, npm-9_x ║
+2026-12-11 16:39:58 ║─────────────────────────────────║
+2026-12-11 16:39:58 ║ install    │ npm i              ║
+2026-12-11 16:39:58 ║─────────────────────────────────║
+2026-12-11 16:39:58 ║ start      │ npm start          ║
+2026-12-11 16:39:58 ╚═════════════════════════════════╝
+2026-12-11 16:39:58 
+2026-12-11 16:39:58 === Successfully Built! ===
+2026-12-11 16:39:58 
+2026-12-11 16:39:58 Run:
+2026-12-11 16:39:58   docker run -it tobi1008/bug-loopback:1796981915
+2026-12-11 16:39:58 
+2026-12-11 16:39:58 [6] Đang đẩy Image lên Docker Hub (tobi1008)...
+2026-12-11 16:39:58 > Chạy lệnh: docker push tobi1008/bug-loopback:1796981915
+2026-12-11 16:41:05 The push refers to repository [docker.io/tobi1008/bug-loopback]
+2026-12-11 16:41:05 44136fa355b3: Waiting
+2026-12-11 16:41:05 2726e237d1a3: Waiting
+2026-12-11 16:41:05 44136fa355b3: Waiting
+2026-12-11 16:41:05 2726e237d1a3: Waiting
+2026-12-11 16:41:05 44136fa355b3: Waiting
+2026-12-11 16:41:05 2726e237d1a3: Waiting
+2026-12-11 16:41:05 44136fa355b3: Waiting
+2026-12-11 16:41:05 2726e237d1a3: Waiting
+2026-12-11 16:41:05 44136fa355b3: Waiting
+2026-12-11 16:41:05 2726e237d1a3: Waiting
+2026-12-11 16:41:05 44136fa355b3: Waiting
+2026-12-11 16:41:05 2726e237d1a3: Waiting
+2026-12-11 16:41:05 44136fa355b3: Waiting
+2026-12-11 16:41:05 2726e237d1a3: Waiting
+2026-12-11 16:41:05 44136fa355b3: Waiting
+2026-12-11 16:41:05 2726e237d1a3: Waiting
+2026-12-11 16:41:05 44136fa355b3: Waiting
+2026-12-11 16:41:05 2726e237d1a3: Waiting
+2026-12-11 16:41:05 44136fa355b3: Waiting
+2026-12-11 16:41:05 2726e237d1a3: Waiting
+2026-12-11 16:41:05 44136fa355b3: Waiting
+2026-12-11 16:41:05 2726e237d1a3: Waiting
+2026-12-11 16:41:05 44136fa355b3: Waiting
+2026-12-11 16:41:05 2726e237d1a3: Waiting
+2026-12-11 16:41:05 44136fa355b3: Waiting
+2026-12-11 16:41:05 2726e237d1a3: Waiting
+2026-12-11 16:41:05 2726e237d1a3: Waiting
+2026-12-11 16:41:05 44136fa355b3: Waiting
+2026-12-11 16:41:05 2726e237d1a3: Mounted from tobi1008/wp-demo
+2026-12-11 16:41:05 44136fa355b3: Mounted from tobi1008/wp-demo
+2026-12-11 16:41:05 b768c95d1b45: Waiting
+2026-12-11 16:41:05 7962e2b983fd: Waiting
+2026-12-11 16:41:05 b768c95d1b45: Waiting
+2026-12-11 16:41:05 7962e2b983fd: Waiting
+2026-12-11 16:41:05 b768c95d1b45: Waiting
+2026-12-11 16:41:05 7962e2b983fd: Waiting
+2026-12-11 16:41:05 b768c95d1b45: Waiting
+2026-12-11 16:41:05 7962e2b983fd: Waiting
+2026-12-11 16:41:05 b768c95d1b45: Waiting
+2026-12-11 16:41:05 7962e2b983fd: Waiting
+2026-12-11 16:41:05 b768c95d1b45: Waiting
+2026-12-11 16:41:05 7962e2b983fd: Waiting
+2026-12-11 16:41:05 7962e2b983fd: Mounted from tobi1008/wp-demo
+2026-12-11 16:41:05 b65af0a51d86: Waiting
+2026-12-11 16:41:05 b65af0a51d86: Waiting
+2026-12-11 16:41:05 b65af0a51d86: Waiting
+2026-12-11 16:41:05 b768c95d1b45: Pushed
+2026-12-11 16:41:05 b65af0a51d86: Waiting
+2026-12-11 16:41:05 b65af0a51d86: Waiting
+2026-12-11 16:41:05 b65af0a51d86: Mounted from tobi1008/wp-demo
+2026-12-11 16:41:05 866b26ac4e47: Waiting
+2026-12-11 16:41:05 866b26ac4e47: Waiting
+2026-12-11 16:41:05 866b26ac4e47: Waiting
+2026-12-11 16:41:05 866b26ac4e47: Waiting
+2026-12-11 16:41:05 866b26ac4e47: Waiting
+2026-12-11 16:41:05 866b26ac4e47: Waiting
+2026-12-11 16:41:05 866b26ac4e47: Mounted from tobi1008/wp-demo
+2026-12-11 16:41:05 2a877f2c84bd: Waiting
+2026-12-11 16:41:05 2a877f2c84bd: Waiting
+2026-12-11 16:41:05 2a877f2c84bd: Waiting
+2026-12-11 16:41:05 2a877f2c84bd: Waiting
+2026-12-11 16:41:05 2a877f2c84bd: Waiting
+2026-12-11 16:41:05 2a877f2c84bd: Waiting
+2026-12-11 16:41:05 2a877f2c84bd: Mounted from tobi1008/wp-demo
+2026-12-11 16:41:05 65a72215f912: Waiting
+2026-12-11 16:41:05 65a72215f912: Waiting
+2026-12-11 16:41:05 65a72215f912: Waiting
+2026-12-11 16:41:05 65a72215f912: Waiting
+2026-12-11 16:41:05 65a72215f912: Waiting
+2026-12-11 16:41:05 65a72215f912: Waiting
+2026-12-11 16:41:05 0bdba7206960: Waiting
+2026-12-11 16:41:05 65a72215f912: Pushed
+2026-12-11 16:41:05 0bdba7206960: Waiting
+2026-12-11 16:41:05 0bdba7206960: Waiting
+2026-12-11 16:41:05 0bdba7206960: Waiting
+2026-12-11 16:41:05 0bdba7206960: Waiting
+2026-12-11 16:41:05 0bdba7206960: Waiting
+2026-12-11 16:41:05 9345bb2a6440: Waiting
+2026-12-11 16:41:05 9345bb2a6440: Waiting
+2026-12-11 16:41:05 9345bb2a6440: Waiting
+2026-12-11 16:41:05 9345bb2a6440: Waiting
+2026-12-11 16:41:05 9345bb2a6440: Waiting
+2026-12-11 16:41:05 9345bb2a6440: Waiting
+2026-12-11 16:41:05 9345bb2a6440: Pushed
+2026-12-11 16:41:05 aaf2a6466243: Waiting
+2026-12-11 16:41:05 aaf2a6466243: Waiting
+2026-12-11 16:41:05 aaf2a6466243: Waiting
+2026-12-11 16:41:05 aaf2a6466243: Waiting
+2026-12-11 16:41:05 aaf2a6466243: Waiting
+2026-12-11 16:41:05 aaf2a6466243: Waiting
+2026-12-11 16:41:05 aaf2a6466243: Pushed
+2026-12-11 16:41:05 ebefd754c144: Waiting
+2026-12-11 16:41:05 ebefd754c144: Waiting
+2026-12-11 16:41:05 ebefd754c144: Waiting
+2026-12-11 16:41:05 ebefd754c144: Waiting
+2026-12-11 16:41:05 ebefd754c144: Waiting
+2026-12-11 16:41:05 ebefd754c144: Waiting
+2026-12-11 16:41:05 ebefd754c144: Waiting
+2026-12-11 16:41:05 ebefd754c144: Pushed
+2026-12-11 16:41:05 4f4fb700ef54: Waiting
+2026-12-11 16:41:05 0bdba7206960: Pushed
+2026-12-11 16:41:05 4f4fb700ef54: Waiting
+2026-12-11 16:41:05 4f4fb700ef54: Waiting
+2026-12-11 16:41:05 4f4fb700ef54: Waiting
+2026-12-11 16:41:05 4f4fb700ef54: Waiting
+2026-12-11 16:41:05 4f4fb700ef54: Waiting
+2026-12-11 16:41:05 4f4fb700ef54: Mounted from tobi1008/wp-demo
+2026-12-11 16:41:05 1796981915: digest: sha256:123daf9727b6821479b2b3052616a17b67bc48f4c1fc91ef4c44dec3121a2e0c size: 856
+2026-12-11 16:41:05 
+2026-12-11 16:41:05 [7] Yêu cầu K3s triển khai ứng dụng (Kèm tên miền & SSL)...
+2026-12-11 16:41:05 📦 [GÓI HOSTING] Áp giới hạn tài nguyên của gói vào deployment.yaml
+2026-12-11 16:41:05 > Chạy lệnh: kubectl apply -f k8s/deployment.yaml
+2026-12-11 16:41:06 deployment.apps/bug-loopback created
+2026-12-11 16:41:06 
+2026-12-11 16:41:06 > Chạy lệnh: kubectl apply -f k8s/service.yaml
+2026-12-11 16:41:06 service/bug-loopback created
+2026-12-11 16:41:06 
+2026-12-11 16:41:06 > Chạy lệnh: kubectl apply -f k8s/ingress.yaml
+2026-12-11 16:41:06 ingress.networking.k8s.io/bug-loopback created
+2026-12-11 16:41:06 
+2026-12-11 16:41:06 
+2026-12-11 16:41:06 🩺 [HERMES VERIFIER] Đang kiểm tra tổng thể trạng thái ứng dụng trên K3s...
+2026-12-11 16:42:23 🩺 [HERMES VERIFIER] Kết quả kiểm tra tổng thể
+2026-12-11 16:42:23    Trạng thái : ✅ Hoạt động ổn định
+2026-12-11 16:42:23    Workload   : deployment/bug-loopback (1/1 Ready)
+2026-12-11 16:42:23    Đánh giá   : Đảm bảo ứng dụng bug-loopback đã triển khai thành công: Pod đang Running, container Ready, 0 lần restart và log cho thấy server đang lắng nghe trên 0.0.0.0.
+2026-12-11 16:42:23    Bằng chứng : - deployment/bug-loopback: ready_replicas 1/1, replicas 1
+2026-12-11 16:42:23    Bằng chứng : - Pod bug-loopback-789f45b8bc-bzp5p: phase Running, container bug-loopback ready=true, restarts=0, state=running
+2026-12-11 16:42:23    Bằng chứng : - Event: Successfully pulled image and Container started
+2026-12-11 16:42:23    Bằng chứng : - Pod logs: 'listening on 0.0.0.0'
+2026-12-11 16:42:23    (Phân tích bởi: hermes, 76.6s)
+2026-12-11 16:42:23 
+2026-12-11 16:42:23 === HOÀN TẤT TRIỂN KHAI ===
+2026-12-11 16:42:23 === [HOÀN TẤT] Ứng dụng từ file nén đã online tại https://bug-loopback.vibe.quyenlt.com ===
+2026-12-11 16:42:23 DONE

@@ -1,0 +1,167 @@
+🚀 [INIT] Bắt đầu quy trình Deploy từ file nén: bug-redis (bug-redis.zip) - AI: HYDROGEN...
+
+=== [BẮT ĐẦU DEPLOY TỪ FILE NÉN] bug-redis (AI Engine: HYDROGEN) ===
+[1] Đang tiến hành giải nén file: bug-redis_bug-redis.zip...
+✅ Giải nén và chuẩn hóa cấu trúc thư mục thành công!
+[1.5] [AUTO-HEAL] Đang tự động quét và sửa lỗi IP nội bộ (localhost -> 0.0.0.0)...
+[2] Đang quét cấu trúc mã nguồn dự án...
+> Chạy lệnh: tree -L 3 -I node_modules|.git|venv|vendor|dist|build|target|wp-includes|wp-admin|.cache /opt/vibe-hosting/workspaces/bug-redis
+/opt/vibe-hosting/workspaces/bug-redis
+├── package.json
+└── server.js
+
+0 directories, 2 files
+
+
+[3] (Lần thử 1/3) Bắt đầu gọi Antigravity AI phân tích mã nguồn...
+🤖 [AI Engine: HYDROGEN] Đang phân tích mã nguồn giải nén và sinh cấu hình...
+🤖 [Antigravity AI] Đang gửi yêu cầu tới Model [gemini-4-hydrogen-medium]...
+✅ [Antigravity AI] Model [gemini-4-hydrogen-medium] phản hồi thành công!
+[4] Đang lưu cấu hình K3s & Nixpacks...
+[5] Bắt đầu build Docker image (tobi1008/bug-redis:1796982985)...
+> Chạy lệnh: nixpacks build . --name tobi1008/bug-redis:1796982985
+
+╔════════ Nixpacks v1.41.0 ═══════╗
+║ setup      │ nodejs_20, npm-9_x ║
+║─────────────────────────────────║
+║ install    │ npm i              ║
+║─────────────────────────────────║
+║ start      │ npm start          ║
+╚═════════════════════════════════╝
+
+=== Successfully Built! ===
+
+Run:
+  docker run -it tobi1008/bug-redis:1796982985
+
+[6] Đang đẩy Image lên Docker Hub (tobi1008)...
+> Chạy lệnh: docker push tobi1008/bug-redis:1796982985
+The push refers to repository [docker.io/tobi1008/bug-redis]
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+44136fa355b3: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Mounted from tobi1008/wp-demo
+2726e237d1a3: Mounted from tobi1008/wp-demo
+15d46926611e: Waiting
+15d46926611e: Waiting
+7962e2b983fd: Waiting
+15d46926611e: Waiting
+7962e2b983fd: Waiting
+15d46926611e: Waiting
+7962e2b983fd: Waiting
+15d46926611e: Waiting
+7962e2b983fd: Waiting
+15d46926611e: Waiting
+7962e2b983fd: Waiting
+7962e2b983fd: Waiting
+7962e2b983fd: Mounted from tobi1008/wp-demo
+15d46926611e: Pushed
+b65af0a51d86: Waiting
+b65af0a51d86: Waiting
+b65af0a51d86: Waiting
+b65af0a51d86: Waiting
+b65af0a51d86: Waiting
+b65af0a51d86: Waiting
+866b26ac4e47: Waiting
+b65af0a51d86: Mounted from tobi1008/wp-demo
+866b26ac4e47: Waiting
+866b26ac4e47: Waiting
+866b26ac4e47: Waiting
+866b26ac4e47: Waiting
+866b26ac4e47: Mounted from tobi1008/wp-demo
+2a877f2c84bd: Waiting
+2a877f2c84bd: Waiting
+2a877f2c84bd: Waiting
+2a877f2c84bd: Waiting
+2a877f2c84bd: Waiting
+2a877f2c84bd: Mounted from tobi1008/wp-demo
+81192c5bd9b0: Waiting
+81192c5bd9b0: Waiting
+81192c5bd9b0: Waiting
+81192c5bd9b0: Waiting
+81192c5bd9b0: Waiting
+81192c5bd9b0: Waiting
+cacdb69fd166: Waiting
+cacdb69fd166: Waiting
+cacdb69fd166: Waiting
+81192c5bd9b0: Pushed
+cacdb69fd166: Waiting
+cacdb69fd166: Waiting
+cacdb69fd166: Waiting
+23df3273d541: Waiting
+23df3273d541: Waiting
+23df3273d541: Waiting
+23df3273d541: Waiting
+23df3273d541: Waiting
+23df3273d541: Waiting
+23df3273d541: Pushed
+3048ae48c7ce: Waiting
+3048ae48c7ce: Waiting
+3048ae48c7ce: Waiting
+3048ae48c7ce: Waiting
+3048ae48c7ce: Waiting
+3048ae48c7ce: Waiting
+3048ae48c7ce: Pushed
+f684a01ab493: Waiting
+f684a01ab493: Waiting
+f684a01ab493: Waiting
+f684a01ab493: Waiting
+f684a01ab493: Waiting
+f684a01ab493: Waiting
+f684a01ab493: Pushed
+4f4fb700ef54: Waiting
+4f4fb700ef54: Waiting
+4f4fb700ef54: Waiting
+4f4fb700ef54: Waiting
+4f4fb700ef54: Waiting
+4f4fb700ef54: Mounted from tobi1008/wp-demo
+cacdb69fd166: Pushed
+1796982985: digest: sha256:03d24ba029630de47e98b058defbeee2c98c4328ed9d8cb077626d2e39da53aa size: 856
+
+[7] Yêu cầu K3s triển khai ứng dụng (Kèm tên miền & SSL)...
+📦 [GÓI HOSTING] Áp giới hạn tài nguyên của gói vào deployment.yaml
+> Chạy lệnh: kubectl apply -f k8s/deployment.yaml
+deployment.apps/bug-redis created
+
+> Chạy lệnh: kubectl apply -f k8s/service.yaml
+service/bug-redis created
+
+> Chạy lệnh: kubectl apply -f k8s/ingress.yaml
+ingress.networking.k8s.io/bug-redis created
+
+
+🩺 [HERMES VERIFIER] Đang kiểm tra tổng thể trạng thái ứng dụng trên K3s...
+🩺 [HERMES VERIFIER] Kết quả kiểm tra tổng thể
+   Trạng thái : ✅ Hoạt động ổn định
+   Workload   : deployment/bug-redis (1/1 Ready)
+   Đánh giá   : Deployment bug-redis đã triển khai thành công: Pod đang Running, Ready 1/1, số lần khởi động lại là 0 và không có sự kiện lỗi nào. Log container cho thấy ứng dụng đã khởi động thành công bằng lệnh node server.js.
+   Bằng chứng : - deployment/bug-redis: ready_replicas 1/1
+   Bằng chứng : - Pod bug-redis-69777bd879-x7vr9: phase Running, container ready true, state running, restarts 0
+   Bằng chứng : - Sự kiện: Successfully pulled image, Container created, Container started
+   Bằng chứng : - Pod logs: > bug-redis@1.0.0 start > node server.js
+   (Phân tích bởi: hermes, 116.6s)
+
+=== HOÀN TẤT TRIỂN KHAI ===
+=== [HOÀN TẤT] Ứng dụng từ file nén đã online tại https://bug-redis.vibe.quyenlt.com ===
+DONE
+🤖 [Antigravity AI] Đang gửi yêu cầu tới Model [gemini-4-hydrogen-medium]...
+✅ [Antigravity AI] Model [gemini-4-hydrogen-medium] phản hồi thành công!

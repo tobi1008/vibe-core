@@ -1,0 +1,297 @@
+=== [BẮT ĐẦU DEPLOY] sample-web (AI Engine: HYDROGEN) ===
+[1] Đang clone repo: https://github.com/tobi1008/vibe-sample-fe...
+> Chạy lệnh: git clone https://github.com/tobi1008/vibe-sample-fe /opt/vibe-hosting/workspaces/sample-web
+[1.5] [AUTO-HEAL] Đang tự động quét và sửa lỗi IP nội bộ (localhost -> 0.0.0.0)...
+[2] Đang quét cấu trúc mã nguồn...
+> Chạy lệnh: tree -L 3 -I node_modules|.git|venv|vendor|dist|build|target|wp-includes|wp-admin|.cache /opt/vibe-hosting/workspaces/sample-web
+/opt/vibe-hosting/workspaces/sample-web
+├── index.html
+├── package.json
+├── package-lock.json
+├── README.md
+├── src
+│   ├── App.jsx
+│   └── main.jsx
+└── vite.config.js
+
+1 directory, 7 files
+
+
+[3] (Lần thử 1/3) Bắt đầu gọi AI phân tích mã nguồn...
+🤖 [AI Engine: HYDROGEN] Đang phân tích mã nguồn và sinh cấu hình...
+🤖 [Antigravity AI] Đang gửi yêu cầu tới Model [gemini-4-hydrogen-medium]...
+✅ [Antigravity AI] Model [gemini-4-hydrogen-medium] phản hồi thành công!
+ 🛠️ [AUTO-HEAL] AI đang tự động vá lỗi file cấu hình: vite.config.js...
+[4] Đang lưu cấu hình K3s & Nixpacks...
+[5] Bắt đầu build Docker image (tobi1008/sample-web:1796983941)...
+> Chạy lệnh: nixpacks build . --name tobi1008/sample-web:1796983941
+
+╔═════════════════════ Nixpacks v1.41.0 ═════════════════════╗
+║ setup      │ nodejs_20, npm-9_x                            ║
+║────────────────────────────────────────────────────────────║
+║ caddy      │ pkgs: caddy                                   ║
+║            │ cmds: caddy fmt --overwrite /assets/Caddyfile ║
+║────────────────────────────────────────────────────────────║
+║ install    │ npm ci                                        ║
+║────────────────────────────────────────────────────────────║
+║ build      │ npm run build                                 ║
+║────────────────────────────────────────────────────────────║
+║ start      │ npm start                                     ║
+╚════════════════════════════════════════════════════════════╝
+
+=== Successfully Built! ===
+
+Run:
+  docker run -it tobi1008/sample-web:1796983941
+
+[6] Đang đẩy Image lên Docker Hub (tobi1008)...
+> Chạy lệnh: docker push tobi1008/sample-web:1796983941
+The push refers to repository [docker.io/tobi1008/sample-web]
+65e490176c58: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+2726e237d1a3: Waiting
+65e490176c58: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+65e490176c58: Waiting
+2726e237d1a3: Waiting
+65e490176c58: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+65e490176c58: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+65e490176c58: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+65e490176c58: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+65e490176c58: Waiting
+65e490176c58: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+65e490176c58: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+65e490176c58: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+2726e237d1a3: Waiting
+65e490176c58: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+65e490176c58: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+65e490176c58: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+2726e237d1a3: Waiting
+65e490176c58: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+65e490176c58: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+65e490176c58: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+65e490176c58: Waiting
+65e490176c58: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+65e490176c58: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+65e490176c58: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+2726e237d1a3: Waiting
+65e490176c58: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Waiting
+7962e2b983fd: Waiting
+2726e237d1a3: Waiting
+44136fa355b3: Mounted from tobi1008/wp-demo
+7962e2b983fd: Mounted from tobi1008/wp-demo
+2726e237d1a3: Mounted from tobi1008/wp-demo
+b65af0a51d86: Waiting
+866b26ac4e47: Waiting
+2a877f2c84bd: Waiting
+b65af0a51d86: Waiting
+866b26ac4e47: Waiting
+2a877f2c84bd: Waiting
+b65af0a51d86: Waiting
+866b26ac4e47: Waiting
+2a877f2c84bd: Waiting
+866b26ac4e47: Waiting
+2a877f2c84bd: Waiting
+b65af0a51d86: Waiting
+2a877f2c84bd: Waiting
+b65af0a51d86: Waiting
+866b26ac4e47: Waiting
+b65af0a51d86: Mounted from tobi1008/wp-demo
+866b26ac4e47: Mounted from tobi1008/wp-demo
+2a877f2c84bd: Waiting
+7ae49979207b: Waiting
+f248fc546cbe: Waiting
+7ae49979207b: Waiting
+f248fc546cbe: Waiting
+4b091e0cb252: Waiting
+2a877f2c84bd: Mounted from tobi1008/wp-demo
+f248fc546cbe: Waiting
+4b091e0cb252: Waiting
+7ae49979207b: Waiting
+65e490176c58: Pushed
+7ae49979207b: Waiting
+f248fc546cbe: Waiting
+4b091e0cb252: Waiting
+813b67704fac: Waiting
+7ae49979207b: Waiting
+f248fc546cbe: Waiting
+4b091e0cb252: Waiting
+813b67704fac: Waiting
+37fbe149d85d: Waiting
+7ae49979207b: Waiting
+f248fc546cbe: Waiting
+4b091e0cb252: Waiting
+813b67704fac: Waiting
+7ae49979207b: Waiting
+f248fc546cbe: Waiting
+4b091e0cb252: Waiting
+813b67704fac: Waiting
+37fbe149d85d: Waiting
+37fbe149d85d: Waiting
+7ae49979207b: Waiting
+f248fc546cbe: Waiting
+4b091e0cb252: Waiting
+813b67704fac: Waiting
+37fbe149d85d: Waiting
+7ae49979207b: Waiting
+f248fc546cbe: Waiting
+4b091e0cb252: Waiting
+813b67704fac: Waiting
+37fbe149d85d: Waiting
+7ae49979207b: Waiting
+f248fc546cbe: Waiting
+4b091e0cb252: Waiting
+813b67704fac: Waiting
+37fbe149d85d: Waiting
+7ae49979207b: Waiting
+f248fc546cbe: Waiting
+4b091e0cb252: Waiting
+813b67704fac: Waiting
+f248fc546cbe: Mounted from tobi1008/sample-notes-fe
+4b091e0cb252: Mounted from tobi1008/sample-notes-fe
+813b67704fac: Waiting
+e1e2d9c1522f: Waiting
+8b8161561d33: Waiting
+4f4fb700ef54: Waiting
+37fbe149d85d: Waiting
+7ae49979207b: Mounted from tobi1008/sample-notes-fe
+4f4fb700ef54: Waiting
+37fbe149d85d: Waiting
+813b67704fac: Waiting
+e1e2d9c1522f: Waiting
+8b8161561d33: Waiting
+813b67704fac: Waiting
+e1e2d9c1522f: Waiting
+8b8161561d33: Waiting
+4f4fb700ef54: Waiting
+37fbe149d85d: Waiting
+813b67704fac: Mounted from tobi1008/sample-notes-fe
+e1e2d9c1522f: Waiting
+8b8161561d33: Waiting
+4f4fb700ef54: Waiting
+37fbe149d85d: Mounted from tobi1008/sample-notes-fe
+9e86a50f1a12: Waiting
+9e86a50f1a12: Waiting
+e1e2d9c1522f: Waiting
+8b8161561d33: Waiting
+4f4fb700ef54: Waiting
+e1e2d9c1522f: Waiting
+8b8161561d33: Waiting
+4f4fb700ef54: Waiting
+9e86a50f1a12: Waiting
+9e86a50f1a12: Waiting
+8b8161561d33: Waiting
+4f4fb700ef54: Waiting
+4f4fb700ef54: Waiting
+9e86a50f1a12: Waiting
+8b8161561d33: Waiting
+9e86a50f1a12: Waiting
+6a64e80393fc: Waiting
+4f4fb700ef54: Mounted from tobi1008/wp-demo
+4b0a542708de: Waiting
+4b0a542708de: Waiting
+6a64e80393fc: Waiting
+4b0a542708de: Waiting
+6a64e80393fc: Waiting
+6a64e80393fc: Waiting
+4b0a542708de: Waiting
+4b0a542708de: Waiting
+6a64e80393fc: Waiting
+4b0a542708de: Waiting
+6a64e80393fc: Waiting
+8b8161561d33: Pushed
+4f4fb700ef54: Mounted from tobi1008/wp-demo
+e1e2d9c1522f: Pushed
+6a64e80393fc: Pushed
+4b0a542708de: Pushed
+9e86a50f1a12: Pushed
+1796983941: digest: sha256:bde35e74361cd82abf5a16505826e3fbae9698ec6ee95ddaea0495a21672247b size: 856
+
+[7] Yêu cầu K3s triển khai ứng dụng (Kèm tên miền & SSL)...
+📦 [GÓI HOSTING] Áp giới hạn tài nguyên của gói vào deployment.yaml
+> Chạy lệnh: kubectl apply -f k8s/deployment.yaml
+deployment.apps/sample-web created
+
+> Chạy lệnh: kubectl apply -f k8s/service.yaml
+service/sample-web created
+
+> Chạy lệnh: kubectl apply -f k8s/ingress.yaml
+ingress.networking.k8s.io/sample-web created
+
+
+🩺 [HERMES VERIFIER] Đang kiểm tra tổng thể trạng thái ứng dụng trên K3s...
+🩺 [HERMES VERIFIER] Kết quả kiểm tra tổng thể
+   Trạng thái : ✅ Hoạt động ổn định
+   Workload   : deployment/sample-web (1/1 Ready)
+   Đánh giá   : Ứng dụng sample-web đã triển khai thành công: Pod đang Running, container đang chạy và Ready, không có restart hoặc lỗi. Deployment có 1/1 replica sẵn sàng.
+   Bằng chứng : - deployment/sample-web: ready_replicas 1/1, replicas 1
+   Bằng chứng : - Pod sample-web-59dc7cd4b5-prpz8: phase Running, container sample-web ready=true, restarts 0, state running
+   Bằng chứng : - Log: vite preview đang chạy trên port 3000 và trả địa chỉ truy cập localhost:3000
+   Bằng chứng : - K3s events: Successfully pulled image, Container started, Container created
+   Bằng chứng : - Rollout sẵn sàng: True; phân loại sơ bộ: healthy
+   (Phân tích bởi: hermes, 36.3s)
+=== [HOÀN TẤT] Ứng dụng đã online tại https://sample-web.vibe.quyenlt.com ===
+DONE

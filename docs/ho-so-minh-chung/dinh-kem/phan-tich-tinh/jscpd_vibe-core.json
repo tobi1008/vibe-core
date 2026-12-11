@@ -1,0 +1,721 @@
+{
+  "statistics": {
+    "detectionDate": "2026-12-11T09:15:37.740Z",
+    "formats": {
+      "yaml": {
+        "sources": {
+          "vibe-core/.github/workflows/deploy.yml": {
+            "lines": 41,
+            "tokens": 323,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/cluster-issuer.yaml": {
+            "lines": 13,
+            "tokens": 82,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 54,
+          "tokens": 405,
+          "sources": 2,
+          "clones": 0,
+          "duplicatedLines": 0,
+          "duplicatedTokens": 0,
+          "percentage": 0,
+          "percentageTokens": 0,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "python": {
+        "sources": {
+          "vibe-core/user_directory.py": {
+            "lines": 121,
+            "tokens": 1060,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/usage.py": {
+            "lines": 176,
+            "tokens": 2644,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/telegram_links.py": {
+            "lines": 137,
+            "tokens": 1383,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/telegram_client.py": {
+            "lines": 206,
+            "tokens": 2107,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/telegram_api.py": {
+            "lines": 171,
+            "tokens": 1484,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/security.py": {
+            "lines": 164,
+            "tokens": 1466,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/package_limits.py": {
+            "lines": 304,
+            "tokens": 3336,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/node_image_cleanup.py": {
+            "lines": 132,
+            "tokens": 1062,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/network_policy.py": {
+            "lines": 146,
+            "tokens": 1471,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/monorepo_builder_core.py": {
+            "lines": 507,
+            "tokens": 4528,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 18,
+            "duplicatedTokens": 184,
+            "percentage": 3.55,
+            "percentageTokens": 4.06,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/hermes_verifier.py": {
+            "lines": 562,
+            "tokens": 5969,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/hermes_tools.py": {
+            "lines": 615,
+            "tokens": 6781,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/hermes_providers.py": {
+            "lines": 144,
+            "tokens": 1451,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/hermes_prefs.py": {
+            "lines": 114,
+            "tokens": 1004,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/hermes_monitor.py": {
+            "lines": 404,
+            "tokens": 4812,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/hermes_butler.py": {
+            "lines": 889,
+            "tokens": 9898,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/hermes_agent_router.py": {
+            "lines": 996,
+            "tokens": 8652,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/file_manager_api.py": {
+            "lines": 349,
+            "tokens": 3103,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/dockerhub_cleanup.py": {
+            "lines": 206,
+            "tokens": 2087,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/docker_janitor.py": {
+            "lines": 123,
+            "tokens": 1153,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/cms_builder_core.py": {
+            "lines": 336,
+            "tokens": 2733,
+            "sources": 1,
+            "clones": 6,
+            "duplicatedLines": 51,
+            "duplicatedTokens": 586,
+            "percentage": 15.18,
+            "percentageTokens": 21.44,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/cicd_core.py": {
+            "lines": 465,
+            "tokens": 4029,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/byo_ai.py": {
+            "lines": 96,
+            "tokens": 1106,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/builder.py": {
+            "lines": 138,
+            "tokens": 933,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/archive_builder_core.py": {
+            "lines": 733,
+            "tokens": 5714,
+            "sources": 1,
+            "clones": 4,
+            "duplicatedLines": 33,
+            "duplicatedTokens": 402,
+            "percentage": 4.5,
+            "percentageTokens": 7.04,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/app_scope.py": {
+            "lines": 200,
+            "tokens": 2316,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/ai_sandbox.py": {
+            "lines": 111,
+            "tokens": 933,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/ai_credentials_api.py": {
+            "lines": 105,
+            "tokens": 1100,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/ai_credentials.py": {
+            "lines": 258,
+            "tokens": 2772,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/ai_agent_session.py": {
+            "lines": 376,
+            "tokens": 4263,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 9284,
+          "tokens": 91350,
+          "sources": 30,
+          "clones": 6,
+          "duplicatedLines": 51,
+          "duplicatedTokens": 586,
+          "percentage": 0.55,
+          "percentageTokens": 0.64,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "bash": {
+        "sources": {
+          "vibe-core/update.sh": {
+            "lines": 14,
+            "tokens": 51,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 14,
+          "tokens": 51,
+          "sources": 1,
+          "clones": 0,
+          "duplicatedLines": 0,
+          "duplicatedTokens": 0,
+          "percentage": 0,
+          "percentageTokens": 0,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "markdown": {
+        "sources": {
+          "vibe-core/requirements.txt": {
+            "lines": 24,
+            "tokens": 36,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "vibe-core/requirements-dev.txt": {
+            "lines": 3,
+            "tokens": 6,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 27,
+          "tokens": 42,
+          "sources": 2,
+          "clones": 0,
+          "duplicatedLines": 0,
+          "duplicatedTokens": 0,
+          "percentage": 0,
+          "percentageTokens": 0,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      }
+    },
+    "total": {
+      "lines": 9379,
+      "tokens": 91848,
+      "sources": 35,
+      "clones": 6,
+      "duplicatedLines": 51,
+      "duplicatedTokens": 586,
+      "percentage": 0.54,
+      "percentageTokens": 0.64,
+      "newDuplicatedLines": 0,
+      "newClones": 0
+    }
+  },
+  "duplicates": [
+    {
+      "format": "python",
+      "lines": 14,
+      "fragment": "db_info.get(\"host\", \"localhost\")\n    port = db_info.get(\"port\", 3306)\n    db_name = db_info.get(\"db_name\", \"\")\n\n    if db_type in [\"mysql\", \"mariadb\"]:\n        return f\"mysql://{user}:{password}@{host}:{port}/{db_name}\"\n    elif db_type in [\"postgresql\", \"postgres\"]:\n        return f\"postgresql://{user}:{password}@{host}:{port}/{db_name}\"\n    elif db_type == \"mongodb\":\n        return f\"mongodb://{user}:{password}@{host}:{port}/{db_name}?authSource=admin\"\n    return \"\"\n\n\ndef",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibe-core/cms_builder_core.py",
+        "start": 44,
+        "end": 57,
+        "startLoc": {
+          "line": 44,
+          "column": 2,
+          "position": 270
+        },
+        "endLoc": {
+          "line": 57,
+          "column": 4,
+          "position": 376
+        }
+      },
+      "secondFile": {
+        "name": "vibe-core/monorepo_builder_core.py",
+        "start": 30,
+        "end": 43,
+        "startLoc": {
+          "line": 30,
+          "column": 2,
+          "position": 197
+        },
+        "endLoc": {
+          "line": 43,
+          "column": 89,
+          "position": 303
+        }
+      }
+    },
+    {
+      "format": "python",
+      "lines": 6,
+      "fragment": "while True:\n            try:\n                db_pod_name = subprocess.check_output(f\"kubectl get pods -n {K8S_NAMESPACE} -l app={app_name}-db -o jsonpath='{{.items[0].metadata.name}}'\", shell=True, text=True).strip()\n                status = subprocess.check_output(f\"kubectl get pod {db_pod_name} -n {K8S_NAMESPACE} -o jsonpath='{{.status.phase}}'\", shell=True, text=True).strip()\n                if status == \"Running\":\n                    time.sleep(12",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibe-core/cms_builder_core.py",
+        "start": 260,
+        "end": 265,
+        "startLoc": {
+          "line": 260,
+          "column": 9,
+          "position": 1953
+        },
+        "endLoc": {
+          "line": 265,
+          "column": 3,
+          "position": 2031
+        }
+      },
+      "secondFile": {
+        "name": "vibe-core/monorepo_builder_core.py",
+        "start": 337,
+        "end": 348,
+        "startLoc": {
+          "line": 337,
+          "column": 9,
+          "position": 3050
+        },
+        "endLoc": {
+          "line": 348,
+          "column": 3,
+          "position": 3138
+        }
+      }
+    },
+    {
+      "format": "python",
+      "lines": 6,
+      "fragment": ")\n        run_cmd([\"kubectl\", \"apply\", \"-f\", \"k8s/deployment.yaml\"], app_name, cwd=WORKSPACE_DIR)\n        run_cmd([\"kubectl\", \"apply\", \"-f\", \"k8s/service.yaml\"], app_name, cwd=WORKSPACE_DIR)\n        run_cmd([\"kubectl\", \"apply\", \"-f\", \"k8s/ingress.yaml\"], app_name, cwd=WORKSPACE_DIR)\n\n        # Hermes kiểm tra tổng thể rồi mới báo hiệu trạng thái hoàn tất cho Frontend",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibe-core/archive_builder_core.py",
+        "start": 429,
+        "end": 434,
+        "startLoc": {
+          "line": 429,
+          "column": 62,
+          "position": 3267
+        },
+        "endLoc": {
+          "line": 434,
+          "column": 77,
+          "position": 3346
+        }
+      },
+      "secondFile": {
+        "name": "vibe-core/cms_builder_core.py",
+        "start": 324,
+        "end": 329,
+        "startLoc": {
+          "line": 324,
+          "column": 46,
+          "position": 2588
+        },
+        "endLoc": {
+          "line": 329,
+          "column": 18,
+          "position": 2667
+        }
+      }
+    },
+    {
+      "format": "python",
+      "lines": 13,
+      "fragment": "existing_pass = subprocess.check_output(check_pass_cmd, shell=True, text=True).strip()\n            if existing_pass:\n                db_password = existing_pass\n        except Exception:\n            pass\n\n        if not db_password:\n            db_password = generate_db_password()\n\n        strategy = get_db_strategy(db_type, app_name, db_password, WORKSPACE_DIR)\n        generate_db_manifest(app_name, db_password, WORKSPACE_DIR, strategy)\n\n        # Bước 3: Triển khai Pod Database lên K3s",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibe-core/archive_builder_core.py",
+        "start": 630,
+        "end": 642,
+        "startLoc": {
+          "line": 630,
+          "column": 13,
+          "position": 4815
+        },
+        "endLoc": {
+          "line": 642,
+          "column": 42,
+          "position": 4917
+        }
+      },
+      "secondFile": {
+        "name": "vibe-core/cms_builder_core.py",
+        "start": 242,
+        "end": 253,
+        "startLoc": {
+          "line": 242,
+          "column": 13,
+          "position": 1794
+        },
+        "endLoc": {
+          "line": 253,
+          "column": 46,
+          "position": 1895
+        }
+      }
+    },
+    {
+      "format": "python",
+      "lines": 8,
+      "fragment": "with open(f\"{k8s_dir}/deployment.yaml\", \"w\", encoding=\"utf-8\") as f:\n            f.write(generate_standard_deployment(app_name, IMAGE_TAG, detected_port, db_info))\n        with open(f\"{k8s_dir}/service.yaml\", \"w\", encoding=\"utf-8\") as f:\n            f.write(generate_standard_service(app_name, detected_port))\n        with open(f\"{k8s_dir}/ingress.yaml\", \"w\", encoding=\"utf-8\") as f:\n            f.write(generate_standard_ingress(app_name, app_domain))\n\n        run_cmd",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibe-core/archive_builder_core.py",
+        "start": 713,
+        "end": 720,
+        "startLoc": {
+          "line": 713,
+          "column": 9,
+          "position": 5428
+        },
+        "endLoc": {
+          "line": 720,
+          "column": 8,
+          "position": 5543
+        }
+      },
+      "secondFile": {
+        "name": "vibe-core/cms_builder_core.py",
+        "start": 310,
+        "end": 317,
+        "startLoc": {
+          "line": 310,
+          "column": 9,
+          "position": 2398
+        },
+        "endLoc": {
+          "line": 317,
+          "column": 10,
+          "position": 2513
+        }
+      }
+    },
+    {
+      "format": "python",
+      "lines": 10,
+      "fragment": ")\n\n        run_cmd([\"kubectl\", \"apply\", \"-f\", \"k8s/deployment.yaml\"], app_name, cwd=WORKSPACE_DIR)\n        run_cmd([\"kubectl\", \"apply\", \"-f\", \"k8s/service.yaml\"], app_name, cwd=WORKSPACE_DIR)\n        run_cmd([\"kubectl\", \"apply\", \"-f\", \"k8s/ingress.yaml\"], app_name, cwd=WORKSPACE_DIR)\n\n        # Hermes kiểm tra tổng thể rồi mới báo hiệu trạng thái hoàn tất cho Frontend\n        finalize_pipeline(app_name, workloads, log=write_log, success_lines=[\n            \"\\n=== HOÀN TẤT TRIỂN KHAI ===\",\n            f\"=== [HOÀN TẤT] Ứng dụng kèm DB đã online tại https://{app_domain} ===\"",
+      "tokens": 0,
+      "firstFile": {
+        "name": "vibe-core/archive_builder_core.py",
+        "start": 718,
+        "end": 727,
+        "startLoc": {
+          "line": 718,
+          "column": 2,
+          "position": 5539
+        },
+        "endLoc": {
+          "line": 727,
+          "column": 72,
+          "position": 5645
+        }
+      },
+      "secondFile": {
+        "name": "vibe-core/cms_builder_core.py",
+        "start": 324,
+        "end": 437,
+        "startLoc": {
+          "line": 324,
+          "column": 46,
+          "position": 2588
+        },
+        "endLoc": {
+          "line": 437,
+          "column": 77,
+          "position": 3372
+        }
+      }
+    }
+  ]
+}
