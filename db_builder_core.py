@@ -279,7 +279,10 @@ def db_memory_args(db_type: str, app_name: str) -> List[str]:
         "--skip-log-bin",
     ]
     if db_type == "mysql":
-        args += ["--skip-mysqlx", "--innodb-redo-log-capacity=33554432"]
+        # User của app dùng mysql_native_password: caching_sha2_password (mặc định MySQL 8) bắt client không TLS
+        # phải xin khóa RSA, mysql2 bản mới từ chối nên backend Node không kết nối được sau mỗi lần DB khởi động lại
+        args += ["--skip-mysqlx", "--innodb-redo-log-capacity=33554432",
+                 "--authentication-policy=mysql_native_password"]
     return args
 
 # --- BỘ ĐỊNH TUYẾN DATABASE ---

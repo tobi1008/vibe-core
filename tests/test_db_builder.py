@@ -23,6 +23,7 @@ def test_mysql_small_package_gets_low_memory_args(tmp_path, monkeypatch):
     assert "--innodb-buffer-pool-size=16M" in args
     assert "--max-connections=40" in args
     assert "--skip-mysqlx" in args
+    assert "--authentication-policy=mysql_native_password" in args
 
 
 def test_buffer_pool_scales_with_package(tmp_path, monkeypatch):
@@ -31,6 +32,7 @@ def test_buffer_pool_scales_with_package(tmp_path, monkeypatch):
     args = _db_container(tmp_path, "mariadb")["args"]
     assert "--innodb-buffer-pool-size=128M" in args
     assert "--skip-mysqlx" not in args
+    assert not any(a.startswith("--authentication-policy") for a in args)
 
 
 def test_redis_keeps_custom_command(tmp_path, monkeypatch):
