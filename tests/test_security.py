@@ -110,3 +110,20 @@ def test_safe_join(tmp_path):
     assert security.safe_join(str(base), "new/dir/file.txt") is not None
     for bad in ["../escape.txt", "/root/.ssh/authorized_keys", ".git/config", "etc-link/passwd", "", ".", None]:
         assert security.safe_join(str(base), bad) is None, bad
+
+
+def test_redact_database_passwords_on_command_line():
+    """TC11: lỗi nạp file .sql từng ghi nguyên lệnh mysql -p'<mật khẩu>' vào log"""
+    fake = "FakePw0123456"
+    cases = [
+        f"Command 'kubectl exec db-0 -- /bin/sh -c \"mysql -u app -p'{fake}' --force db < /tmp/r.sql\"' returned non-zero",
+        f'mysql -u app -p"{fake}" db',
+        f"mongorestore --username root --password '{fake}' --archive=x",
+        f"mongorestore --password={fake}",
+        f"env MYSQL_PWD={fake} mysql",
+        f"PGPASSWORD='{fake}' psql",
+    ]
+    for text in cases:
+        out = security.redact_secrets(text)
+        assert fake not in out, out
+        assert "***" in out

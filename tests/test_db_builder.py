@@ -75,3 +75,107 @@ def test_deployment_exposes_common_db_env_names():
     env = {e["name"]: e["value"] for e in manifest["spec"]["template"]["spec"]["containers"][0]["env"]}
     assert env["MYSQL_HOST"] == "shop-db-svc" and env["DB_USERNAME"] == "shop"
     assert env["DATABASE_URL"] == "mysql://shop:Pw123@shop-db-svc:3306/shop_db"
+
+
+# ---------- TC11: nạp file .sql ----------
+
+import subprocess  # noqa: E402
+
+import pytest  # noqa: E402
+
+FAKE_PW = "FakePw0123456"
+
+
+class FakeKube:
+    """Giả lập kubectl: database nhận kết nối từ lần gọi thứ `ready_after`, lệnh nạp trả về import_rc/import_err"""
+
+    def __init__(self, ready_after=1, import_rc=0, import_err="", tables="2"):
+        self.ready_after, self.import_rc, self.import_err, self.tables = ready_after, import_rc, import_err, tables
+        self.ready_calls = 0
+        self.calls = []
+
+    def __call__(self, cmd, **kwargs):
+        self.calls.append(cmd)
+        text = " ".join(cmd)
+        if cmd[:2] == ["kubectl", "cp"]:
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+        if "SELECT 1" in text:
+            self.ready_calls += 1
+            rc = 0 if self.ready_calls >= self.ready_after else 1
+            return subprocess.CompletedProcess(cmd, rc, "", "" if rc == 0 else "ERROR 2003 (HY000): Can't connect")
+        if "--force" in text:
+            return subprocess.CompletedProcess(cmd, self.import_rc, "", self.import_err)
+        if "information_schema.tables" in text:
+            return subprocess.CompletedProcess(cmd, 0, self.tables + "\n", "")
+        return subprocess.CompletedProcess(cmd, 0, "", "")
+
+
+@pytest.fixture
+def sql_file(tmp_path):
+    f = tmp_path / "dump.sql"
+    f.write_text("CREATE DATABASE x;\nUSE x;\nCREATE TABLE t (id int);\nINSERT INTO t VALUES (1);\n")
+    return str(f)
+
+
+@pytest.fixture
+def logged(monkeypatch):
+    lines = []
+    monkeypatch.setattr(dbc, "write_log", lambda app, msg: lines.append(msg))
+    monkeypatch.setattr(dbc.time, "sleep", lambda s: None)
+    return lines
+
+
+def test_import_waits_until_mysql_accepts_tcp(monkeypatch, sql_file, logged):
+    kube = FakeKube(ready_after=40)   # khoảng 2 phút với chu kỳ 3 giây, như MySQL 8 ở gói Nhỏ
+    monkeypatch.setattr(dbc.subprocess, "run", kube)
+    res = dbc.import_backup_to_db("mysql", "shop-db-0", FAKE_PW, "shop_db", "shop", sql_file, "shop")
+    assert res == {"status": "success", "tables": 2}
+    assert kube.ready_calls == 40
+    assert any("--force" in " ".join(c) for c in kube.calls)
+    assert any("Nạp dữ liệu backup thành công. Database hiện có 2 bảng." in m for m in logged)
+
+
+def test_import_gives_up_with_clear_error_when_db_never_ready(monkeypatch, sql_file, logged):
+    kube = FakeKube(ready_after=10**9)
+    monkeypatch.setattr(dbc.subprocess, "run", kube)
+    clock = iter(range(0, 10**6, 3))
+    monkeypatch.setattr(dbc.time, "time", lambda: next(clock))
+    res = dbc.import_backup_to_db("mysql", "shop-db-0", FAKE_PW, "shop_db", "shop", sql_file, "shop")
+    assert res["status"] == "error"
+    assert not any("--force" in " ".join(c) for c in kube.calls)   # không nạp vào database chưa sẵn sàng
+    assert any("❌ [DB Backup]" in m and "chưa nhận kết nối" in m for m in logged)
+
+
+def test_broken_sql_reports_errors_without_password(monkeypatch, sql_file, logged):
+    err = ("mysql: [Warning] Using a password on the command line interface can be insecure.\n"
+           "ERROR 1064 (42000) at line 5: You have an error in your SQL syntax\n"
+           "ERROR 1146 (42S02) at line 7: Table 'shop_db.bang_khong_ton_tai' doesn't exist\n")
+    kube = FakeKube(import_rc=1, import_err=err, tables="1")
+    monkeypatch.setattr(dbc.subprocess, "run", kube)
+    res = dbc.import_backup_to_db("mysql", "shop-db-0", FAKE_PW, "shop_db", "shop", sql_file, "shop")
+    assert res == {"status": "partial", "errors": 2, "tables": 1}
+    text = "\n".join(logged)
+    assert "có 2 câu lệnh lỗi (mã thoát 1)" in text and "ERROR 1064 (42000) at line 5" in text
+    assert FAKE_PW not in text
+    # Mật khẩu chỉ nằm trong biến môi trường MYSQL_PWD, không nằm trong lệnh shell chạy trong Pod
+    for c in kube.calls:
+        if "sh" in c:
+            assert FAKE_PW not in " ".join(c[c.index("sh"):])
+
+
+def test_import_strips_use_and_create_database(monkeypatch, sql_file, logged):
+    copied = {}
+    kube = FakeKube()
+
+    def run(cmd, **kw):
+        if cmd[:2] == ["kubectl", "cp"]:
+            copied["text"] = open(cmd[2]).read()
+        return kube(cmd, **kw)
+    monkeypatch.setattr(dbc.subprocess, "run", run)
+    dbc.import_backup_to_db("mysql", "shop-db-0", FAKE_PW, "shop_db", "shop", sql_file, "shop")
+    assert "CREATE DATABASE" not in copied["text"] and "USE x" not in copied["text"]
+    assert "CREATE TABLE t" in copied["text"]
+
+
+def test_missing_backup_file_is_skipped(logged):
+    assert dbc.import_backup_to_db("mysql", "p", "pw", "d", "u", "/khong/ton/tai.sql", "shop") == {"status": "skipped"}

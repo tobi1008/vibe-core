@@ -580,54 +580,79 @@ spec:
 """
 
 # --- HÀM NẠP BACKUP DATABASE ---
-def import_backup_to_db(db_type: str, db_pod_name: str, db_password: str, db_name: str, user: str, backup_file_path: str, app_name: str):
+DB_IMPORT_WAIT_SECONDS = int(os.getenv("DB_IMPORT_WAIT_SECONDS", "360"))
+DB_IMPORT_POLL_SECONDS = 3
+# Image MariaDB 11 chỉ còn lệnh "mariadb", image MySQL chỉ có "mysql"
+_MYSQL_CLIENT = '"$(command -v mariadb || command -v mysql)"'
+
+
+def _kubectl_exec(pod: str, argv: List[str], timeout: int, env: Optional[Dict[str, str]] = None) -> subprocess.CompletedProcess:
+    """kubectl exec không qua shell của máy chủ. Mật khẩu đi qua biến môi trường trong Pod (env ...),
+    không nằm trong chuỗi lệnh nên không lọt vào thông báo lỗi"""
+    prefix = ["env"] + [f"{k}={v}" for k, v in (env or {}).items()] if env else []
+    return subprocess.run(["kubectl", "exec", pod, "-n", K8S_NAMESPACE, "--"] + prefix + argv,
+                          capture_output=True, text=True, timeout=timeout)
+
+
+def _db_ready_argv(db_type: str, user: str, db_name: str) -> Optional[List[str]]:
+    if db_type in ("mysql", "mariadb"):
+        # Kết nối TCP: lúc khởi tạo, image MySQL/MariaDB chạy một server tạm chỉ nghe qua socket,
+        # nên chỉ khi server thật đã chạy thì lệnh này mới thành công
+        return ["sh", "-c", _MYSQL_CLIENT + ' -h 127.0.0.1 -u "$0" -e "SELECT 1" "$1"', user, db_name]
+    if db_type == "postgresql":
+        return ["psql", "-h", "127.0.0.1", "-U", user, "-d", db_name, "-c", "SELECT 1;"]
+    if db_type == "mongodb":
+        return ["mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+    return None
+
+
+def _error_lines(stderr: str, limit: int = 6) -> List[str]:
+    lines = [ln.strip() for ln in (stderr or "").splitlines()
+             if ln.strip() and "Using a password on the command line" not in ln and not ln.startswith("mysql: [Warning]")]
+    return lines[:limit]
+
+
+def import_backup_to_db(db_type: str, db_pod_name: str, db_password: str, db_name: str, user: str, backup_file_path: str, app_name: str) -> Dict[str, Any]:
+    """
+    Nạp file backup vào database của app:
+    1. Chờ database thật sự nhận kết nối TCP (MySQL 8 ở gói nhỏ có thể mất 2–3 phút khởi tạo lần đầu).
+    2. Sao chép file vào Pod bằng kubectl cp rồi nạp tại chỗ (tránh lỗi stdin của kubectl exec).
+    3. Câu lệnh SQL lỗi không làm dừng các câu sau (--force); số lỗi và nội dung lỗi được ghi vào log,
+       mật khẩu không bao giờ xuất hiện trong log.
+    Trả về {"status": "skipped" | "success" | "partial" | "error", ...} để luồng deploy ghi nhận.
+    """
     if not backup_file_path or not os.path.exists(backup_file_path):
-        return
+        return {"status": "skipped"}
 
     db_type_lower = db_type.lower()
     file_name = os.path.basename(backup_file_path)
     file_size_mb = os.path.getsize(backup_file_path) / (1024 * 1024)
     write_log(app_name, f"\n[DB Backup] Đang nạp dữ liệu từ file ({file_name} - {file_size_mb:.2f} MB) vào {db_type.upper()}...")
+    pw_env = {"MYSQL_PWD": db_password} if db_type_lower in ("mysql", "mariadb") else {"PGPASSWORD": db_password} if db_type_lower == "postgresql" else None
 
-    # Bước A: Kiểm tra dịch vụ Database trong Pod đã thực sự sẵn sàng nhận kết nối
-    write_log(app_name, f"[DB Backup] Đang kiểm tra cổng dịch vụ nội bộ của {db_type.upper()}...")
-    ready = False
-    for attempt in range(25):
+    # Bước A: chờ database nhận kết nối
+    write_log(app_name, f"[DB Backup] Đang chờ {db_type.upper()} nhận kết nối (tối đa {DB_IMPORT_WAIT_SECONDS} giây)...")
+    ready_argv = _db_ready_argv(db_type_lower, user, db_name)
+    ready = ready_argv is None
+    started = time.time()
+    while not ready and time.time() - started < DB_IMPORT_WAIT_SECONDS:
         try:
-            if db_type_lower in ["mysql", "mariadb"]:
-                chk = subprocess.run(
-                    f"kubectl exec {db_pod_name} -n {K8S_NAMESPACE} -- mysql -u {user} -p'{db_password}' -e 'SELECT 1;'",
-                    shell=True, capture_output=True, text=True, timeout=10
-                )
-            elif db_type_lower == "postgresql":
-                chk = subprocess.run(
-                    f"kubectl exec {db_pod_name} -n {K8S_NAMESPACE} -- psql -U {user} -d {db_name} -c 'SELECT 1;'",
-                    shell=True, capture_output=True, text=True, timeout=10
-                )
-            elif db_type_lower == "mongodb":
-                chk = subprocess.run(
-                    f"kubectl exec {db_pod_name} -n {K8S_NAMESPACE} -- mongosh --eval \"db.adminCommand('ping')\"",
-                    shell=True, capture_output=True, text=True, timeout=10
-                )
-            else:
+            if _kubectl_exec(db_pod_name, ready_argv, timeout=15, env=pw_env).returncode == 0:
                 ready = True
-                break
-
-            if chk.returncode == 0:
-                ready = True
-                write_log(app_name, f"✅ [DB Backup] Dịch vụ {db_type.upper()} đã sẵn sàng nhận kết nối!")
                 break
         except Exception:
             pass
-        time.sleep(3)
-
+        time.sleep(DB_IMPORT_POLL_SECONDS)
+    waited = int(time.time() - started)
     if not ready:
-        write_log(app_name, f"⚠️ [DB Backup] Pod chưa phản hồi truy vấn sau 75s, tiếp tục tiến hành sao chép file...")
+        msg = f"{db_type.upper()} chưa nhận kết nối sau {waited} giây, không nạp file backup"
+        write_log(app_name, f"❌ [DB Backup] {msg}. Database đang trống; hãy nạp lại file sau khi database chạy ổn định.")
+        return {"status": "error", "message": msg}
+    write_log(app_name, f"✅ [DB Backup] {db_type.upper()} đã nhận kết nối sau {waited} giây.")
 
-    # Bước B: Sử dụng 'kubectl cp' để đưa file vào Pod rồi nạp tại chỗ (tránh hoàn toàn deadlock của stdin SPDY pipe)
+    # Bước B: sao chép file vào Pod rồi nạp tại chỗ
     temp_target_in_pod = f"/tmp/restore_{int(time.time())}.sql"
     clean_local_path = None
-
     try:
         if db_type_lower in ["mysql", "mariadb"]:
             write_log(app_name, "[DB Backup] Chuẩn hóa mã lệnh SQL (lọc bỏ USE/CREATE DATABASE)...")
@@ -639,48 +664,63 @@ def import_backup_to_db(db_type: str, db_pod_name: str, db_password: str, db_nam
                     if stripped.startswith("CREATE DATABASE") or stripped.startswith("USE "):
                         continue
                     fout.write(line)
-
             source_file = clean_local_path
-            write_log(app_name, f"[DB Backup] Đang sao chép file backup ({os.path.getsize(source_file) / (1024*1024):.2f} MB) vào {db_pod_name}...")
-            cp_cmd = f"kubectl cp '{source_file}' {K8S_NAMESPACE}/{db_pod_name}:{temp_target_in_pod}"
-            subprocess.run(cp_cmd, shell=True, check=True, timeout=180)
-
-            write_log(app_name, f"[DB Backup] Đang thực thi nạp dữ liệu vào Database '{db_name}'...")
-            exec_import = f"kubectl exec {db_pod_name} -n {K8S_NAMESPACE} -- /bin/sh -c \"mysql -u {user} -p'{db_password}' --force {db_name} < {temp_target_in_pod}\""
-            subprocess.run(exec_import, shell=True, check=True, timeout=600)
-            write_log(app_name, "   -> Nạp dữ liệu backup thành công 100%!")
-
+            import_argv = ["sh", "-c", _MYSQL_CLIENT + ' -h 127.0.0.1 -u "$0" --force "$1" < "$2"',
+                           user, db_name, temp_target_in_pod]
+            count_argv = ["sh", "-c", _MYSQL_CLIENT + ' -h 127.0.0.1 -u "$0" -N -e '
+                          '"SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE()" "$1"', user, db_name]
         elif db_type_lower == "postgresql":
-            write_log(app_name, f"[DB Backup] Đang sao chép file backup vào {db_pod_name}...")
-            cp_cmd = f"kubectl cp '{backup_file_path}' {K8S_NAMESPACE}/{db_pod_name}:{temp_target_in_pod}"
-            subprocess.run(cp_cmd, shell=True, check=True, timeout=180)
-
-            write_log(app_name, f"[DB Backup] Đang thực thi nạp dữ liệu vào PostgreSQL '{db_name}'...")
-            exec_import = f"kubectl exec {db_pod_name} -n {K8S_NAMESPACE} -- /bin/sh -c \"psql -U {user} -d {db_name} -f {temp_target_in_pod}\""
-            subprocess.run(exec_import, shell=True, check=True, timeout=600)
-            write_log(app_name, "   -> Nạp dữ liệu backup PostgreSQL thành công 100%!")
-
+            source_file = backup_file_path
+            import_argv = ["psql", "-h", "127.0.0.1", "-U", user, "-d", db_name, "-v", "ON_ERROR_STOP=0", "-f", temp_target_in_pod]
+            count_argv = ["psql", "-h", "127.0.0.1", "-U", user, "-d", db_name, "-tAc",
+                          "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='public'"]
         elif db_type_lower == "mongodb":
-            temp_dump = f"/tmp/dump_{int(time.time())}"
-            write_log(app_name, f"[DB Backup] Đang sao chép file dump vào {db_pod_name}...")
-            cp_cmd = f"kubectl cp '{backup_file_path}' {K8S_NAMESPACE}/{db_pod_name}:{temp_dump}"
-            subprocess.run(cp_cmd, shell=True, check=True, timeout=180)
-
-            write_log(app_name, f"[DB Backup] Đang thực thi mongorestore...")
-            exec_import = f"kubectl exec {db_pod_name} -n {K8S_NAMESPACE} -- mongorestore --username root --password '{db_password}' --authenticationDatabase admin --archive={temp_dump} --gzip"
-            subprocess.run(exec_import, shell=True, check=True, timeout=600)
-            write_log(app_name, "   -> Nạp dữ liệu MongoDB thành công 100%!")
-
+            source_file = backup_file_path
+            import_argv = ["sh", "-c", 'mongorestore --username root --password "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --archive="$0" --gzip',
+                           temp_target_in_pod]
+            count_argv = None
         else:
             write_log(app_name, f"   -> Chưa hỗ trợ nạp tự động cho loại DB '{db_type}'.")
+            return {"status": "skipped"}
+
+        write_log(app_name, f"[DB Backup] Đang sao chép file backup ({os.path.getsize(source_file) / (1024*1024):.2f} MB) vào {db_pod_name}...")
+        subprocess.run(["kubectl", "cp", source_file, f"{K8S_NAMESPACE}/{db_pod_name}:{temp_target_in_pod}"],
+                       check=True, capture_output=True, text=True, timeout=180)
+
+        write_log(app_name, f"[DB Backup] Đang thực thi nạp dữ liệu vào Database '{db_name}'...")
+        res = _kubectl_exec(db_pod_name, import_argv, timeout=600, env=pw_env)
+        errors = _error_lines(res.stderr, limit=1000)
+        if db_type_lower == "postgresql":
+            errors = [e for e in errors if "ERROR" in e]
+        tables = None
+        if count_argv:
+            cnt = _kubectl_exec(db_pod_name, count_argv, timeout=30, env=pw_env)
+            if cnt.returncode == 0 and cnt.stdout.strip().isdigit():
+                tables = int(cnt.stdout.strip())
+        table_note = f" Database hiện có {tables} bảng." if tables is not None else ""
+
+        if res.returncode == 0 and not errors:
+            write_log(app_name, f"   -> Nạp dữ liệu backup thành công.{table_note}")
+            return {"status": "success", "tables": tables}
+        write_log(app_name, f"⚠️ [DB Backup] File backup có {len(errors)} câu lệnh lỗi (mã thoát {res.returncode}); "
+                            f"các câu lệnh hợp lệ khác vẫn được nạp.{table_note} Lỗi đầu tiên:")
+        for line in errors[:6]:
+            write_log(app_name, f"   {line[:300]}")
+        return {"status": "partial", "errors": len(errors), "tables": tables}
 
     except subprocess.TimeoutExpired:
-        write_log(app_name, f"   -> [CẢNH BÁO] Quá thời gian chờ (Timeout) khi nạp file backup. Hệ thống tiếp tục các bước deploy...")
+        write_log(app_name, "❌ [DB Backup] Quá thời gian chờ khi nạp file backup. Hệ thống tiếp tục các bước deploy...")
+        return {"status": "error", "message": "timeout"}
+    except subprocess.CalledProcessError as e:
+        detail = "; ".join(_error_lines(e.stderr, limit=3)) or f"mã thoát {e.returncode}"
+        write_log(app_name, f"❌ [DB Backup] Không sao chép được file backup vào Pod: {detail}")
+        return {"status": "error", "message": detail}
     except Exception as e:
-        write_log(app_name, f"   -> [CẢNH BÁO] Lỗi khi nạp file backup: {e}")
+        write_log(app_name, f"❌ [DB Backup] Lỗi khi nạp file backup: {type(e).__name__}: {e}")
+        return {"status": "error", "message": str(e)}
     finally:
         try:
-            subprocess.run(f"kubectl exec {db_pod_name} -n {K8S_NAMESPACE} -- rm -f {temp_target_in_pod}", shell=True, capture_output=True, timeout=15)
+            _kubectl_exec(db_pod_name, ["rm", "-f", temp_target_in_pod], timeout=15)
         except Exception:
             pass
         if clean_local_path and os.path.exists(clean_local_path):

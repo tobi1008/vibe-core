@@ -40,6 +40,13 @@ APP_NAME_PATTERN = re.compile(r"^[a-z0-9]([a-z0-9-]{0,38}[a-z0-9])?$")
 # https://<token>@github.com/... hoặc https://user:pass@host/...
 _URL_CREDENTIAL_PATTERN = re.compile(r"(https?://)[^/\s@]+@")
 _GITHUB_TOKEN_PATTERN = re.compile(r"\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b|\bgithub_pat_[A-Za-z0-9_]{20,}\b")
+# Mật khẩu database lọt vào thông báo lỗi khi lệnh mysql/psql/mongorestore thất bại
+_CLI_PASSWORD_PATTERNS = [
+    (re.compile(r"(-p)'[^']*'"), r"\1'***'"),
+    (re.compile(r'(-p)"[^"]*"'), r'\1"***"'),
+    (re.compile(r"(--password[ =])('[^']*'|\"[^\"]*\"|\S+)"), r"\1***"),
+    (re.compile(r"\b(MYSQL_PWD|PGPASSWORD|MYSQL_PASSWORD|MYSQL_ROOT_PASSWORD|MARIADB_PASSWORD)=('[^']*'|\"[^\"]*\"|\S+)"), r"\1=***"),
+]
 
 
 def require_api_key(request: Request):
@@ -158,6 +165,8 @@ def redact_secrets(text: str) -> str:
     if not text:
         return text
     text = _URL_CREDENTIAL_PATTERN.sub(r"\1***@", text)
+    for pattern, repl in _CLI_PASSWORD_PATTERNS:
+        text = pattern.sub(repl, text)
     return _GITHUB_TOKEN_PATTERN.sub("***", text)
 
 
