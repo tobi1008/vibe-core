@@ -123,6 +123,28 @@ def extract_7z(archive_path: str, extract_dir: str, app_name: str):
         raise Exception("Hệ thống chưa cài đặt '7z'. Vui lòng cài gói: apt install p7zip-full")
 
 
+def reject_links_outside(extract_dir: str):
+    """
+    7z, rar giải nén bằng công cụ ngoài nên có thể tạo liên kết tượng trưng (symlink) trỏ ra ngoài
+    thư mục dự án, ví dụ app.js -> /opt/vibe-hosting/.env. Các bước sau (vá IP, AI đọc mã, build)
+    sẽ đọc hoặc ghi xuyên qua liên kết đó. Gặp liên kết như vậy thì xóa toàn bộ bản giải nén và từ chối file nén.
+    Liên kết trỏ vào bên trong thư mục dự án (ví dụ node_modules/.bin) vẫn được giữ.
+    """
+    root_real = os.path.realpath(extract_dir)
+    bad = []
+    for root, dirs, files in os.walk(extract_dir):
+        for name in dirs + files:
+            path = os.path.join(root, name)
+            if not os.path.islink(path):
+                continue
+            target = os.path.realpath(path)
+            if target != root_real and not target.startswith(root_real + os.sep):
+                bad.append(f"{os.path.relpath(path, extract_dir)} -> {os.readlink(path)}")
+    if bad:
+        shutil.rmtree(extract_dir, ignore_errors=True)
+        raise Exception("Phát hiện liên kết tượng trưng trỏ ra ngoài thư mục dự án trong file nén: " + ", ".join(bad[:5]))
+
+
 def flatten_single_root_dir(extract_dir: str, app_name: str):
     """
     Tự động chuẩn hóa cấu trúc thư mục sau giải nén:
@@ -184,6 +206,9 @@ def extract_archive(archive_path: str, extract_to: str, app_name: str):
         else:
             raise ValueError(f"Định dạng file nén không được hỗ trợ: {os.path.basename(archive_path)}")
 
+    # Chặn symlink trỏ ra ngoài (zip/tar đã được kiểm tra từng mục, 7z/rar thì kiểm tra sau khi giải nén)
+    reject_links_outside(extract_to)
+
     # Làm phẳng thư mục nếu bị lồng
     flatten_single_root_dir(extract_to, app_name)
     write_log(app_name, f"✅ Giải nén và chuẩn hóa cấu trúc thư mục thành công!")
@@ -202,6 +227,8 @@ def auto_heal_network_bindings(workspace_dir: str, app_name: str):
         for file in files:
             if file.endswith((".js", ".ts", ".py", ".json", ".go", ".java", ".php")):
                 filepath = os.path.join(root, file)
+                if os.path.islink(filepath):
+                    continue  # không ghi xuyên qua liên kết tượng trưng
                 try:
                     with open(filepath, "r", encoding="utf-8") as f:
                         content = f.read()
