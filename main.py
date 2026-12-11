@@ -144,16 +144,16 @@ def get_ai_providers():
         "providers": [
             {
                 "id": "agy",
-                "name": "Google Antigravity (Gemini 3.8 Flash)",
+                "name": "Google Antigravity (Gemini 4 Neon)",
                 "badge": "Khuyên dùng - Nhanh (5-15s)",
-                "description": "Viết cấu hình Nixpacks & K3s bằng CLI trực tiếp trên VPS, tự động dự phòng 3 tầng Gemini 3.8 Flash (Low / Medium / High)",
+                "description": "Viết cấu hình Nixpacks & K3s bằng CLI trực tiếp trên VPS, tự động dự phòng 3 tầng Gemini 4 Neon (Low / Medium / High)",
                 "models": AGY_MODELS
             },
             {
                 "id": "hydrogen",
                 "name": "Gemini 4 Hydrogen (Antigravity)",
                 "badge": "Model mới - Mạnh",
-                "description": "Dùng Gemini 4 Hydrogen qua Antigravity CLI trên VPS (Medium, dự phòng High/Low, rồi Gemini 3.8 Flash)",
+                "description": "Dùng Gemini 4 Hydrogen qua Antigravity CLI trên VPS (Medium, dự phòng High/Low, rồi Gemini 4 Neon)",
                 "models": HYDROGEN_MODELS
             },
             {

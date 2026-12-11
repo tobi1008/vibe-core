@@ -32,7 +32,7 @@ Frontend (Next.js, `vibe.quyenlt.com`) là repo riêng: [tobi1008/vibehosting-FE
 - **Tên miền và HTTPS tự động:** Ingress qua Traefik, chứng chỉ Let's Encrypt do cert-manager cấp.
 - **CI/CD:** tự build lại và rolling update khi người dùng push code lên GitHub.
 - **Gói hosting:** admin tạo gói (tổng CPU, RAM, dung lượng database, số project); người dùng chia tài nguyên của gói cho từng project.
-- **Chọn AI:** Antigravity (Gemini 3.8 Flash), Gemini 4 Hydrogen, Claude Code, hoặc API key riêng của người dùng (OpenAI, Anthropic, Gemini, API tương thích OpenAI).
+- **Chọn AI:** Antigravity (Gemini 4 Neon), Gemini 4 Hydrogen, Claude Code, hoặc API key riêng của người dùng (OpenAI, Anthropic, Gemini, API tương thích OpenAI).
 - **AI Debug:** chẩn đoán từ log và sự kiện K3s; chế độ **Agent** đọc và sửa mã nguồn, file K3s của app trong hộp cát, người dùng xem diff rồi bấm duyệt mới áp dụng.
 - **Hermes trên Telegram:** hỏi tình trạng, xem log, chẩn đoán, restart/rollback/build lại, chạy AI Debug; tự cảnh báo khi app lỗi và gửi báo cáo hằng ngày.
 - **Cô lập người dùng:** mỗi người chỉ thấy và thao tác app của mình; mạng giữa các app được cô lập bằng NetworkPolicy; AI không có quyền vào máy chủ.
@@ -80,7 +80,7 @@ Frontend (Next.js, `vibe.quyenlt.com`) là repo riêng: [tobi1008/vibehosting-FE
 | Build image | [Nixpacks](https://nixpacks.com), Docker, Docker Hub |
 | Điều phối container | K3s, Traefik Ingress, [cert-manager](https://cert-manager.io) + Let's Encrypt, NetworkPolicy (kube-router) |
 | Database cho ứng dụng | MySQL 8, MariaDB 10.11, PostgreSQL 15, MongoDB 6, Redis 7 |
-| AI | Google Antigravity CLI (Gemini 3.8 Flash, Gemini 4 Hydrogen), Claude Code CLI, Hermes Agent (LLM miễn phí qua gateway), API key riêng của người dùng |
+| AI | Google Antigravity CLI (Gemini 4 Neon, Gemini 4 Hydrogen), Claude Code CLI, Hermes Agent (LLM miễn phí qua gateway), API key riêng của người dùng |
 | Telegram | Bot API (long polling) |
 | Git | GitPython, GitHub REST API, GitHub Webhook |
 | Mã hóa | `cryptography` (Fernet) cho API key AI của người dùng |
@@ -195,8 +195,8 @@ Mỗi yêu cầu triển khai hay AI Debug chọn engine qua `ai_provider`. Mode
 
 | `ai_provider` | Engine | Model (thứ tự thử) |
 |---|---|---|
-| `agy` (mặc định) | Google Antigravity CLI | `gemini-3.8-flash-low` → `-medium` → `-high` |
-| `hydrogen` | Gemini 4 Hydrogen qua Antigravity CLI | `gemini-4-hydrogen-medium` → `-high` → `-low` → Gemini 3.8 Flash |
+| `agy` (mặc định) | Google Antigravity CLI | `gemini-4-neon-low` → `-medium` → `-high` |
+| `hydrogen` | Gemini 4 Hydrogen qua Antigravity CLI | `gemini-4-hydrogen-medium` → `-high` → `-low` → Gemini 4 Neon |
 | `claude` | Claude Code CLI | Opus → Sonnet → Haiku |
 | `hermes` | Hermes gateway (HTTP, tương thích OpenAI) | Các LLM miễn phí (`HERMES_MODELS`) – dùng cho Hermes Butler, Verifier |
 | `byo:<id>` | API key riêng của người dùng | Model người dùng nhập (OpenAI, Anthropic, Gemini, OpenAI-compatible) |
@@ -248,7 +248,7 @@ Một bot chung cho cả hệ thống: admin tạo bot với @BotFather và dán
 **Lệnh nhanh:** `/apps`, `/goi`, `/status`, `/logs`, `/check`, `/buildlog`, `/events`, `/history`, `/report`, `/debug`, `/aidebug <app> [hydrogen|agy|claude] <yêu cầu>`, `/restart`, `/rollback`, `/redeploy`, `/ai`, `/reset`, `/unlink`, `/help`. Ngoài ra nhắn tự nhiên bằng tiếng Việt.
 
 - **Vòng lặp tác tử:** Vibe Core gửi cho model danh sách công cụ và app của người dùng; model trả JSON chọn công cụ hoặc câu trả lời; tối đa 6 bước mỗi tin nhắn.
-- **Chọn model** (`/ai`, `hermes_prefs.py`): Hermes miễn phí qua gateway (mặc định), Gemini 3.8 Flash, Gemini 4 Hydrogen, Claude Code hoặc key AI riêng. Prompt ghi đúng tên model đang chạy để Hermes không trả lời sai khi được hỏi.
+- **Chọn model** (`/ai`, `hermes_prefs.py`): Hermes miễn phí qua gateway (mặc định), Gemini 4 Neon, Gemini 4 Hydrogen, Claude Code hoặc key AI riêng. Prompt ghi đúng tên model đang chạy để Hermes không trả lời sai khi được hỏi.
 - **AI Debug qua Telegram:** nhắn "dùng AI Debug với Gemini 4 Hydrogen sửa lỗi…" hoặc `/aidebug`; Hermes chạy phiên Agent, xong gửi tóm tắt, danh sách file, nút **Xem diff** và nút **Duyệt** để áp dụng.
 - **Duyệt thao tác:** restart, rollback, build lại, hành động khắc phục và áp dụng AI Debug chỉ chạy khi người dùng bấm **Duyệt**; chỉ đúng chat đã nhận đề xuất mới bấm được, hết hạn sau 30 phút, quyền được kiểm tra lại lúc thực thi.
 - **Trung thực:** Hermes chỉ nói đã làm khi có kết quả công cụ hoặc dòng `[Hệ thống]` ghi kết quả thật; không có công cụ tạo/xóa app hay đổi tên miền.

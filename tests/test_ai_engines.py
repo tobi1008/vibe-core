@@ -289,7 +289,7 @@ def test_hermes_user_model_tried_before_free_models(monkeypatch, logs):
     assert builder_core.run_hermes_prompt("hi", preferred_model="z-ai/glm-5.4") == "ok"
     assert models == ["z-ai/glm-5.4", builder_core.HERMES_MODELS[0]]
     models.clear()
-    builder_core.run_hermes_prompt("hi", preferred_model="gemini-3.8-flash-low")  # tên model của engine khác: bỏ qua
+    builder_core.run_hermes_prompt("hi", preferred_model="gemini-4-neon-low")  # tên model của engine khác: bỏ qua
     assert models == [builder_core.HERMES_MODELS[0]]
 
 

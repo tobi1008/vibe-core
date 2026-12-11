@@ -2,7 +2,7 @@
 Model AI mà Hermes dùng cho từng người dùng trên Telegram (chọn bằng lệnh /ai).
 
 - hermes   : model miễn phí qua Hermes gateway (nhanh, mặc định khi user chưa gắn key riêng)
-- agy      : Google Antigravity – Gemini 3.8 Flash
+- agy      : Google Antigravity – Gemini 4 Neon
 - hydrogen : Gemini 4 Hydrogen (qua Antigravity)
 - claude   : Claude Code
 - key      : API key riêng mặc định của user (OpenAI / Anthropic / Gemini / OpenAI-compatible)
@@ -23,7 +23,7 @@ PREFS_FILE = "/opt/vibe-hosting/hermes_prefs.json"
 
 ENGINES: Dict[str, str] = {
     "hermes": "Hermes (model miễn phí, nhanh)",
-    "agy": "Gemini 3.8 Flash (Antigravity)",
+    "agy": "Gemini 4 Neon (Antigravity)",
     "hydrogen": "Gemini 4 Hydrogen (Antigravity)",
     "claude": "Claude Code",
     "key": "Key AI riêng của bạn",

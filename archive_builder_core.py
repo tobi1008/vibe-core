@@ -292,7 +292,7 @@ def deploy_archive_app(archive_path: str, app_name: str, app_domain: str, ai_pro
         MAX_RETRIES = 3
         build_error = ""
 
-        # Bước 3: Antigravity AI (Gemini Flash) phân tích và sinh cấu hình
+        # Bước 3: Antigravity AI (Gemini 4 Neon) phân tích và sinh cấu hình
         for attempt in range(1, MAX_RETRIES + 1):
             write_log(app_name, f"\n[3] (Lần thử {attempt}/{MAX_RETRIES}) Bắt đầu gọi Antigravity AI phân tích mã nguồn...")
 

@@ -69,7 +69,7 @@ QUY TẮC:
    Claude Code) thì gọi ai_debug với request là yêu cầu của họ (đủ chi tiết) và engine tương ứng
    (hydrogen / agy / claude; không nói model thì để trống). ai_debug chạy nền và tự gửi kết quả; đừng tự bịa kết quả.
 
-Bạn đang chạy bằng model: {model}. Người dùng đổi model của bạn bằng lệnh /ai (Hermes miễn phí, Gemini 3.8 Flash,
+Bạn đang chạy bằng model: {model}. Người dùng đổi model của bạn bằng lệnh /ai (Hermes miễn phí, Gemini 4 Neon,
 Gemini 4 Hydrogen, Claude Code, hoặc key AI riêng). Hỏi bạn dùng model gì thì trả lời đúng tên này, không đoán.
 
 Ứng dụng của người dùng: {apps}
@@ -312,7 +312,7 @@ HELP_TEXT = (
     "/redeploy <app> [nhánh] – kéo code mới từ GitHub và build lại\n"
     "\n"
     "⚙️ KHÁC:\n"
-    "/ai – chọn model AI cho Hermes (Hermes miễn phí, Gemini 3.8 Flash, Gemini 4 Hydrogen, Claude Code, key riêng)\n"
+    "/ai – chọn model AI cho Hermes (Hermes miễn phí, Gemini 4 Neon, Gemini 4 Hydrogen, Claude Code, key riêng)\n"
     "/model [tên model] – chọn nhà cung cấp và model cho Hermes giống /model của Hermes CLI (Nous Portal, Anthropic...)\n"
     "/reset – xóa lịch sử, bắt đầu hội thoại mới\n"
     "/unlink – hủy liên kết Telegram này\n"
@@ -512,7 +512,7 @@ class Butler:
         text = (f"🤖 Hermes đang dùng: {hermes_prefs.label(user_id)}\n\n"
                 "Chọn model cho Hermes (trò chuyện và /debug):\n"
                 "• Hermes: miễn phí, nhanh, nhưng yếu hơn\n"
-                "• Gemini 3.8 Flash / Gemini 4 Hydrogen / Claude Code: thông minh hơn, mỗi câu trả lời chậm hơn (5–30 giây)\n"
+                "• Gemini 4 Neon / Gemini 4 Hydrogen / Claude Code: thông minh hơn, mỗi câu trả lời chậm hơn (5–30 giây)\n"
                 + ("• Key AI riêng: dùng API key bạn đã gắn trên web\n" if has_key else
                    "• Muốn dùng API key của riêng bạn: gắn ở trang Integrations trên web\n")
                 + "\nAI Debug sửa code (/aidebug) chọn model riêng ngay trong lệnh.")

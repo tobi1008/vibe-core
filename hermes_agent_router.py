@@ -465,7 +465,7 @@ Services:
         return {
             "diagnosis": f"AI Engine ({ai_provider.upper()}) phản hồi quá lâu hoặc gặp sự cố: {str(e)}",
             "root_cause": "AI_TIMEOUT_OR_UNAVAILABLE",
-            "suggested_solution": "Hệ thống khuyến nghị thử lại hoặc chuyển đổi giữa AGY (Gemini Flash) và Hermes Agent. Bạn cũng có thể xem tab Pod Logs để đối chiếu trực tiếp.",
+            "suggested_solution": "Hệ thống khuyến nghị thử lại hoặc chuyển đổi giữa AGY (Gemini 4 Neon) và Hermes Agent. Bạn cũng có thể xem tab Pod Logs để đối chiếu trực tiếp.",
             "actions": []
         }
 

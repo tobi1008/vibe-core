@@ -442,7 +442,7 @@ AGENT_ENGINES = {
     "agy": "agy", "antigravity": "agy", "gemini": "agy", "gemini-flash": "agy", "flash": "agy",
     "claude": "claude", "claude-code": "claude", "claude code": "claude", "anthropic": "claude",
 }
-AGENT_ENGINE_NAMES = {"hydrogen": "Gemini 4 Hydrogen", "agy": "Google Antigravity (Gemini Flash)", "claude": "Claude Code"}
+AGENT_ENGINE_NAMES = {"hydrogen": "Gemini 4 Hydrogen", "agy": "Google Antigravity (Gemini 4 Neon)", "claude": "Claude Code"}
 DEFAULT_AGENT_ENGINE = "hydrogen"
 
 
@@ -530,7 +530,7 @@ TOOLS: Dict[str, Tool] = {
                  "args": '{"app": "tên app", "request": "việc cần kiểm tra/sửa", "engine": "hydrogen|agy|claude", "component": "be|fe (tùy chọn)"}',
                  "desc": "Chạy chức năng AI Debug (chế độ Agent) của hosting: model đọc mã nguồn, file K3s của app trên bản sao, "
                          "tìm lỗi và sửa; xong sẽ gửi kết quả kèm nút Áp dụng. engine: hydrogen = Gemini 4 Hydrogen (mặc định), "
-                         "agy = Antigravity Gemini Flash, claude = Claude Code. Mất khoảng 1–10 phút."},
+                         "agy = Antigravity Gemini 4 Neon, claude = Claude Code. Mất khoảng 1–10 phút."},
     "diagnose": {"fn": None, "mutating": False, "args": '{"app": "tên app", "component": "be|fe (tùy chọn)", "note": "mô tả lỗi"}',
                  "desc": "Chẩn đoán sâu và đề xuất hành động khắc phục; người dùng sẽ được hỏi duyệt từng hành động."},
     "restart_app": {"fn": tool_restart_app, "mutating": True,

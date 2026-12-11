@@ -32,13 +32,15 @@ LOGS_DIR = "/opt/vibe-hosting/logs"
 # ==========================================
 # CẤU HÌNH AI ENGINES: ANTIGRAVITY (AGY), CLAUDE CODE & HERMES
 # ==========================================
+# Antigravity CLI đã gỡ Gemini 3.8 Flash (12/2026): gọi --model gemini-3.8-flash-* trả lỗi "invalid model selection".
+# Engine "agy" dùng Gemini 4 Neon, model phản hồi nhanh nhất trong danh sách của CLI.
 AGY_MODELS = [
-    "gemini-3.8-flash-low",
-    "gemini-3.8-flash-medium",
-    "gemini-3.8-flash-high",
+    "gemini-4-neon-low",
+    "gemini-4-neon-medium",
+    "gemini-4-neon-high",
 ]
 FALLBACK_MODELS = AGY_MODELS
-# Gemini 4 Hydrogen (qua Antigravity CLI): engine "hydrogen". Thử medium trước, rồi high, low; lỗi hết thì lùi về Flash
+# Gemini 4 Hydrogen (qua Antigravity CLI): engine "hydrogen". Thử medium trước, rồi high, low; lỗi hết thì lùi về Gemini 4 Neon
 HYDROGEN_MODELS = [
     "gemini-4-hydrogen-medium",
     "gemini-4-hydrogen-high",
@@ -174,7 +176,7 @@ def get_agy_bin() -> str:
 def run_agy_prompt(prompt: str, app_name: str = "system", cwd: Optional[str] = None, timeout: int = 75, preferred_model: Optional[str] = None, models: Optional[List[str]] = None) -> str:
     """
     Thực thi prompt thông qua Antigravity CLI (agy) trực tiếp trên máy chủ.
-    Thử lần lượt `models` (mặc định các bản Gemini Flash), rồi tới Flash nếu là chuỗi khác.
+    Thử lần lượt `models` (mặc định Gemini 4 Neon), rồi tới Neon nếu là chuỗi khác.
     """
     chain = list(models or AGY_MODELS) + [m for m in AGY_MODELS if models and m not in models]
     models_to_try = [preferred_model] if preferred_model and preferred_model in chain else []
@@ -498,7 +500,7 @@ def call_ai_json(
 ) -> dict:
     """
     Bộ điều phối AI Engine hợp nhất:
-    - 'agy': Google Antigravity CLI (Gemini Flash)
+    - 'agy': Google Antigravity CLI (Gemini 4 Neon)
     - 'claude': Anthropic Claude Code CLI (Opus 5.5 / Sonnet 5.5 / Haiku 5.5)
     - 'hermes': Hermes SRE Agent (Open-source LLMs qua API Gateway)
     - 'byo:<id>': API key riêng của user (OpenAI / Anthropic / Gemini / OpenAI-compatible)
