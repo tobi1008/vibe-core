@@ -16,6 +16,7 @@ import hermes_providers
 import network_policy
 import node_image_cleanup
 import package_limits
+import rollout_safety
 from security import redact_secrets, safe_join
 
 load_dotenv()
@@ -607,6 +608,8 @@ def run_cmd(cmd, app_name, cwd=None):
         target = package_limits.apply_target(cmd, cwd)
         if target and package_limits.enforce_file(app_name, target):
             write_log(app_name, f"📦 [GÓI HOSTING] Áp giới hạn tài nguyên của gói vào {os.path.basename(target)}")
+        if target and rollout_safety.ensure_file(target):
+            write_log(app_name, f"🩺 [ROLLOUT] Bổ sung readinessProbe/preStop vào {os.path.basename(target)} để cập nhật không gián đoạn")
         # Cô lập mạng: policy cho phép các thành phần của chính app gọi nhau phải có TRƯỚC khi Pod chạy
         if target and not network_policy.ensure_app(app_name, K8S_NAMESPACE) and network_policy.enabled():
             write_log(app_name, "⚠️ [MẠNG] Không tạo được NetworkPolicy cho app, thành phần của app có thể không gọi được nhau.")

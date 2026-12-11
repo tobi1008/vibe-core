@@ -22,6 +22,7 @@ except ImportError:
     link_frontend_to_backend = None
 
 from hermes_verifier import finalize_pipeline
+import rollout_safety
 
 try:
     from builder_core import K8S_NAMESPACE
@@ -285,6 +286,13 @@ def update_and_rebuild_component(
 
     # 4. Cập nhật Deployment trên K3s (Rolling Update)
     write_log(app_name, f"   [4] Cập nhật phiên bản Deployment '{deploy_name}' trên K3s...")
+    patch = rollout_safety.image_patch(deploy_name, new_image_tag, K8S_NAMESPACE)
+    if patch:
+        # Deployment tạo trước khi có readinessProbe: đổi image và bổ sung probe trong cùng một lần rollout
+        write_log(app_name, "   🩺 [ROLLOUT] Deployment chưa có readinessProbe, bổ sung cùng lúc đổi image để Pod mới chỉ nhận traffic khi đã sẵn sàng.")
+        run_cmd(["kubectl", "patch", "deployment", deploy_name, "-n", K8S_NAMESPACE, "--type=strategic", "-p", json.dumps(patch)], app_name)
+        write_log(app_name, f"✅ [CI/CD - {component_name.upper()}] Triển khai thành công bản dựng: {commit_hash} từ kho {clean_display_url}!")
+        return
     try:
         run_cmd(["kubectl", "set", "image", f"deployment/{deploy_name}", f"{deploy_name}={new_image_tag}", "-n", K8S_NAMESPACE], app_name)
     except Exception:
