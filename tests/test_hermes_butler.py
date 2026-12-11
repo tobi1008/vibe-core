@@ -1252,3 +1252,29 @@ def test_diagnose_follows_chosen_model(env, monkeypatch):
     hermes_tools.diagnose("u-alice", {"app": "shop"})
     assert seen["ai_provider"] == "claude"
     assert "Claude Code (đổi bằng /ai)" in hermes_tools.package_text("u-alice")
+
+
+def test_every_remediation_action_is_audited(monkeypatch):
+    """TC14: lệnh AI Debug chạy trong Pod, kể cả bị từ chối, đều được ghi vào log của app"""
+    logged = []
+    monkeypatch.setattr(hermes_agent_router, "write_log", lambda app, msg: logged.append((app, msg)))
+    monkeypatch.setattr(hermes_agent_router.subprocess, "check_output", lambda cmd, **k: "blog-be shop-be")
+    monkeypatch.setattr(hermes_agent_router.subprocess, "run",
+                        lambda cmd, **k: __import__("subprocess").CompletedProcess(cmd, 0, "uid=0(root)", ""))
+    ok = hermes_agent_router.execute_remediation_action(
+        "blog", RemediationAction(action_type="exec_pod", command="id;  pwd", description="x"))
+    assert ok["status"] == "success"
+    denied = hermes_agent_router.execute_remediation_action(
+        "blog", RemediationAction(action_type="exec_pod", command="kubectl get pods -A", description="x"))
+    assert denied["status"] == "error"
+    other = hermes_agent_router.execute_remediation_action(
+        "blog", RemediationAction(action_type="exec_pod", target="shop-be", command="id", description="x"))
+    assert other["status"] == "error"
+    env = hermes_agent_router.execute_remediation_action(
+        "blog", RemediationAction(action_type="set_env", target="blog-be", env_vars={"JWT_SECRET": "s3cr3t"}, description="x"))
+    audit = [m for app, m in logged if app == "blog" and "🧾 [AI Debug]" in m]
+    assert len(audit) == 4
+    assert "exec_pod lệnh `id; pwd` → thành công" in audit[0]
+    assert "kubectl get pods -A" in audit[1] and "→ lỗi" in audit[1]
+    assert "trên shop-be → từ chối" in audit[2]
+    assert "biến JWT_SECRET" in audit[3] and "s3cr3t" not in audit[3] and env["status"] == "success"

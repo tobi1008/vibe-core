@@ -504,13 +504,35 @@ Services:
     return parsed_data
 
 
+def _audit_detail(action: RemediationAction) -> str:
+    """Nội dung hành động ghi vào nhật ký: lệnh của exec_pod, đường dẫn của edit_file, đối tượng của các hành động khác"""
+    if action.action_type == "exec_pod":
+        detail = f"lệnh `{(action.command or '').strip()}`"
+    elif action.action_type == "edit_file":
+        detail = f"file {action.path or action.file_path}"
+    elif action.action_type == "set_env":
+        detail = f"biến {', '.join(sorted((action.env_vars or {}).keys()))}"  # chỉ ghi tên biến, không ghi giá trị
+    else:
+        detail = f"đối tượng {action.target or '(mặc định)'}"
+    if action.target and action.action_type in ("exec_pod", "set_env"):
+        detail += f" trên {action.target}"
+    detail = " ".join(detail.split())
+    return detail[:300] + ("…" if len(detail) > 300 else "")
+
+
 def execute_remediation_action(app_name: str, action: RemediationAction) -> Dict[str, Any]:
-    """Mọi hành động chỉ được tác động lên tài nguyên của chính app (xem app_scope)"""
+    """Mọi hành động chỉ được tác động lên tài nguyên của chính app (xem app_scope).
+    Mỗi hành động, kể cả bị từ chối, đều được ghi vào log của app để tra soát."""
     try:
-        return _execute_remediation_action(app_name, action)
+        res = _execute_remediation_action(app_name, action)
     except app_scope.ScopeError as e:
         write_log(app_name, f"⛔ [Hermes] Từ chối hành động {action.action_type}: {e}")
-        return {"status": "error", "message": f"Từ chối: {e}"}
+        res = {"status": "error", "message": f"Từ chối: {e}"}
+        write_log(app_name, f"🧾 [AI Debug] {action.action_type} {_audit_detail(action)} → từ chối")
+        return res
+    status = "thành công" if res.get("status") == "success" else "lỗi"
+    write_log(app_name, f"🧾 [AI Debug] {action.action_type} {_audit_detail(action)} → {status}: {str(res.get('message', ''))[:200]}")
+    return res
 
 
 def _execute_remediation_action(app_name: str, action: RemediationAction) -> Dict[str, Any]:
