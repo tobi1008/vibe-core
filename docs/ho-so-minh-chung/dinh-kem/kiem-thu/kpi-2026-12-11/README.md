@@ -33,6 +33,6 @@ Thư mục `raw/` gồm:
 ## Ghi chú
 
 - Ba lỗi cài sẵn bug-module, bug-loopback và bug-entry được AI của pipeline sửa ngay trong lần triển khai, nên không còn lỗi runtime để đưa vào K6.
-- Hermes Verifier đánh giá sai cho bug-oom, bug-redis, bug-config và sample-api. Lúc kiểm tra, Pod vừa Ready nên Hermes kết luận "Hoạt động ổn định", nhưng ít giây sau container mới crash. Với sample-api, app tự hồi phục sau khi MySQL khởi tạo xong.
+- Hermes Verifier đánh giá sai cho bug-oom, bug-redis, bug-config và sample-api. Lúc kiểm tra, Pod vừa Ready nên Hermes kết luận "Hoạt động ổn định", nhưng ít giây sau container mới crash. Với sample-api, app tự hồi phục sau khi MySQL khởi tạo xong. Lỗi này đã sửa ở commit 3b9952c: Hermes chỉ kết luận ổn định khi Pod chạy liên tục 45 giây. Lúc 17:47–17:52 cùng ngày, triển khai lại bug-oom, bug-redis, bug-config được ghi ERROR đúng, bug-module vẫn DONE.
 - Khi đo K4, chỉ repo frontend của sample-notes có webhook. Lỗi này đã sửa ở vibehosting-FE commit 3228dc6, chưa push lúc đo.
 - Các dự án test được giữ lại để demo.
