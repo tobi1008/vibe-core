@@ -100,13 +100,96 @@ def test_deploy_rejects_invalid_input(client, rec, payload):
     assert rec["deploy_app"].calls == []
 
 
-@pytest.mark.xfail(strict=True, reason="BUG: app_domain chưa được kiểm tra, bị ghép thẳng vào YAML Ingress")
-def test_deploy_rejects_malformed_domain(client, rec):
-    res = client.post("/api/deploy", json={
-        "repo_url": "https://github.com/u/r", "app_name": "shop",
-        "app_domain": "a.com\n---\nkind: ClusterRoleBinding",
-    })
+# ---------- D1: app_domain được ghép vào Ingress YAML nên phải là hostname hợp lệ ----------
+
+BAD_DOMAINS = [
+    "a.com\n---\nkind: ClusterRoleBinding",   # chèn thêm tài liệu YAML
+    "a.com\n",                                 # xuống dòng ở cuối
+    "shop example.com",                        # khoảng trắng
+    "shop.example.com/admin",                  # dấu gạch chéo
+    "shop.example.com:8080",                   # dấu hai chấm
+    "{host: evil.com}",                        # đoạn YAML dạng flow
+    "'shop.example.com'",                      # dấu nháy
+    "-shop.example.com",                       # nhãn bắt đầu bằng '-'
+    "shop-.example.com",                       # nhãn kết thúc bằng '-'
+    "shop..example.com",                       # nhãn rỗng
+    "shop_1.example.com",                      # gạch dưới
+    "*.example.com",                           # wildcard
+    "localhost",                               # không có đuôi tên miền
+    "shop.example.123",                        # đuôi toàn số
+    "a" * 64 + ".example.com",                 # nhãn dài hơn 63 ký tự
+    "",                                        # rỗng
+]
+GOOD_DOMAINS = [
+    ("shop.vibe.quyenlt.com", "shop.vibe.quyenlt.com"),
+    ("api-shop.vibe.quyenlt.com", "api-shop.vibe.quyenlt.com"),
+    ("  Shop.Example.COM ", "shop.example.com"),   # bỏ khoảng trắng hai đầu và đưa về chữ thường
+    ("a.io", "a.io"),
+    ("x1.y2.example.vn", "x1.y2.example.vn"),
+]
+
+
+@pytest.mark.parametrize("value", BAD_DOMAINS)
+def test_validate_domain_rejects_malicious_values(value):
+    assert security.is_valid_domain(value) is False
+    with pytest.raises(main.HTTPException) as e:
+        security.validate_domain(value)
+    assert e.value.status_code == 400
+
+
+@pytest.mark.parametrize("value,expected", GOOD_DOMAINS)
+def test_validate_domain_accepts_and_normalizes(value, expected):
+    assert security.validate_domain(value) == expected
+
+
+def test_optional_domain_may_be_empty():
+    assert security.validate_domain("", "fe_domain", required=False) == ""
+    assert security.validate_domain(None, "fe_domain", required=False) == ""
+
+
+@pytest.mark.parametrize("value", BAD_DOMAINS)
+def test_deploy_rejects_malformed_domain(client, rec, value):
+    res = client.post("/api/deploy", json={"repo_url": "https://github.com/u/r", "app_name": "shop", "app_domain": value})
     assert res.status_code == 400
+    assert rec["deploy_app"].calls == []
+
+
+def test_every_deploy_endpoint_rejects_yaml_injection(client, rec):
+    bad = "a.com\n---\nkind: ClusterRoleBinding"
+    zip_file = {"archive_file": ("src.zip", b"PK\x03\x04", "application/zip")}
+    cases = [
+        ("/api/deploy-open-source", {"json": {"repo_url": "", "app_name": "blog", "app_domain": bad}}),
+        ("/api/deploy-with-db", {"data": {"repo_url": "https://github.com/u/r", "app_name": "dbapp",
+                                          "app_domain": bad, "db_type": "mysql"}}),
+        ("/api/deploy-archive", {"data": {"app_name": "zipapp", "app_domain": bad}, "files": zip_file}),
+        ("/api/deploy-archive-with-db", {"data": {"app_name": "zipdb", "app_domain": bad, "db_type": "mysql"},
+                                         "files": zip_file}),
+        ("/api/deploy-fullstack", {"data": {"app_name": "fs", "be_repo_url": "https://github.com/u/b", "be_domain": bad,
+                                            "fe_repo_url": "https://github.com/u/f", "fe_domain": "fs.example.com",
+                                            "db_type": "mysql"}}),
+        ("/api/deploy-fullstack", {"data": {"app_name": "fs", "be_repo_url": "https://github.com/u/b",
+                                            "be_domain": "api-fs.example.com", "fe_repo_url": "https://github.com/u/f",
+                                            "fe_domain": bad, "db_type": "mysql"}}),
+        ("/api/deploy-monorepo", {"json": {"repo_url": "https://github.com/u/m", "app_name": "mono", "be_domain": bad}}),
+        ("/api/deploy-monorepo", {"json": {"repo_url": "https://github.com/u/m", "app_name": "mono",
+                                           "be_domain": "api.mono.com", "fe_domain": bad}}),
+    ]
+    for url, kwargs in cases:
+        res = client.post(url, **kwargs)
+        assert res.status_code == 400, (url, res.status_code, res.text)
+    assert all(r.calls == [] for r in rec.values())
+
+
+def test_deploy_stores_normalized_domain(client, rec, no_github, paths):
+    res = client.post("/api/deploy", json={"repo_url": "https://github.com/u/r", "app_name": "shop",
+                                           "app_domain": " Shop.Example.com "})
+    assert res.status_code == 200, res.text
+    assert rec["deploy_app"].calls[0][0][2] == "shop.example.com"
+    assert json.loads(paths.config.read_text())["shop"]["app_domain"] == "shop.example.com"
+
+
+def test_domain_check_rejects_trailing_newline(client):
+    assert client.post("/api/domains/check", json={"domains": ["a.com\n"]}).status_code == 400
 
 
 def test_deploy_open_source_defaults_to_wordpress(client, rec, no_github, paths):

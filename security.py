@@ -109,6 +109,29 @@ def validate_app_name(app_name: Optional[str]) -> str:
     return app_name
 
 
+# Tên miền đi thẳng vào Ingress YAML và cert-manager, nên chỉ nhận hostname hợp lệ:
+# các nhãn a-z, 0-9, '-' (1–63 ký tự, không bắt đầu/kết thúc bằng '-'), ngăn bởi dấu chấm, đuôi chữ cái.
+# Dùng fullmatch với \Z để ký tự xuống dòng ở cuối cũng bị từ chối.
+DOMAIN_PATTERN = re.compile(r"(?=.{1,253}\Z)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}")
+
+
+def is_valid_domain(value: Optional[str]) -> bool:
+    return isinstance(value, str) and DOMAIN_PATTERN.fullmatch(value) is not None
+
+
+def validate_domain(value: Optional[str], field: str = "app_domain", required: bool = True) -> str:
+    """Chuẩn hóa (bỏ dấu cách hai đầu, chữ thường) rồi kiểm tra tên miền. Trả về chuỗi rỗng nếu không bắt buộc và để trống."""
+    domain = (value or "").strip(" ").lower()  # chỉ bỏ dấu cách; xuống dòng, tab vẫn bị từ chối
+    if not domain and not required:
+        return ""
+    if not is_valid_domain(domain):
+        raise HTTPException(
+            status_code=400,
+            detail=f"{field} không hợp lệ: chỉ gồm chữ thường, số, dấu '-' và dấu chấm, ví dụ app.vibe.quyenlt.com."
+        )
+    return domain
+
+
 def validate_repo_url(repo_url: Optional[str]) -> str:
     """Chỉ chấp nhận URL https:// để chặn clone file cục bộ hoặc chèn tham số vào lệnh git"""
     url = (repo_url or "").strip()

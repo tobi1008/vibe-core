@@ -23,7 +23,7 @@ import ai_credentials
 import app_scope
 import dockerhub_cleanup
 from fastapi.responses import JSONResponse
-from security import require_api_key, require_upload_scope, UPLOAD_TOKEN_PATHS, MAX_UPLOAD_BYTES, validate_app_name, validate_repo_url, verify_github_signature, redact_secrets, safe_upload_filename
+from security import require_api_key, require_upload_scope, UPLOAD_TOKEN_PATHS, MAX_UPLOAD_BYTES, validate_app_name, validate_repo_url, validate_domain, is_valid_domain, verify_github_signature, redact_secrets, safe_upload_filename
 try:
     from cms_builder_core import deploy_cms_app
 except Exception:
@@ -304,6 +304,7 @@ class RollbackRequest(BaseModel):
 @app.post("/api/deploy")
 async def trigger_deploy(req: DeployRequest, background_tasks: BackgroundTasks):
     validate_app_name(req.app_name)
+    req.app_domain = validate_domain(req.app_domain)
     validate_repo_url(req.repo_url)
     final_url = prepare_repo_url(req.repo_url, req.github_token)
     owner = resolve_github_owner_from_token(req.github_token)
@@ -331,6 +332,7 @@ async def trigger_deploy_open_source(req: OpenSourceDeployRequest, background_ta
     Không yêu cầu người dùng nạp file backup SQL.
     """
     validate_app_name(req.app_name)
+    req.app_domain = validate_domain(req.app_domain)
     require_database_allowed(req.app_name, req.db_type or "mysql")
     target_repo = (req.repo_url or "").strip()
     cms_type = (req.cms_type or "").strip().lower()
@@ -393,6 +395,7 @@ async def trigger_deploy_db(
     ai_provider: Optional[str] = Form("agy")
 ):
     validate_app_name(app_name)
+    app_domain = validate_domain(app_domain)
     require_database_allowed(app_name, db_type)
     validate_repo_url(repo_url)
     final_url = prepare_repo_url(repo_url, github_token)
@@ -436,6 +439,7 @@ async def trigger_deploy_archive(
     ai_provider: Optional[str] = Form("agy")
 ):
     validate_app_name(app_name)
+    app_domain = validate_domain(app_domain)
     require_upload_scope(request, app_name)
     safe_filename = safe_upload_filename(archive_file.filename)
     saved_archive_path = f"{UPLOAD_DIR}/{app_name}_{safe_filename}"
@@ -478,6 +482,7 @@ async def trigger_deploy_archive_with_db(
     ai_provider: Optional[str] = Form("agy")
 ):
     validate_app_name(app_name)
+    app_domain = validate_domain(app_domain)
     require_database_allowed(app_name, db_type)
     require_upload_scope(request, app_name)
     safe_filename = safe_upload_filename(archive_file.filename)
@@ -544,6 +549,8 @@ async def trigger_deploy_fullstack(
     ai_provider: Optional[str] = Form("agy")
 ):
     validate_app_name(app_name)
+    be_domain = validate_domain(be_domain, "be_domain")
+    fe_domain = validate_domain(fe_domain, "fe_domain")
     require_database_allowed(app_name, db_type)
     validate_repo_url(be_repo_url)
     validate_repo_url(fe_repo_url)
@@ -595,6 +602,8 @@ async def trigger_deploy_fullstack(
 @app.post("/api/deploy-monorepo")
 async def trigger_deploy_monorepo(req: MonorepoDeployRequest, background_tasks: BackgroundTasks):
     validate_app_name(req.app_name)
+    req.be_domain = validate_domain(req.be_domain, "be_domain")
+    req.fe_domain = validate_domain(req.fe_domain, "fe_domain", required=False) or None
     require_database_allowed(req.app_name, req.db_type)
     validate_repo_url(req.repo_url)
     final_url = prepare_repo_url(req.repo_url, req.github_token)
@@ -812,9 +821,6 @@ class DomainCheckRequest(BaseModel):
     domains: List[str] = []
 
 
-_DOMAIN_RE = re.compile(r"^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$")
-
-
 @app.post("/api/domains/check")
 def check_domains(req: DomainCheckRequest):
     """Gọi HTTPS tới các tên miền của user: mã trả về, thời gian phản hồi, số ngày còn lại của chứng chỉ"""
@@ -822,8 +828,8 @@ def check_domains(req: DomainCheckRequest):
     from hermes_tools import probe_domain
     domains = []
     for d in req.domains[:50]:
-        d = str(d).strip().lower()
-        if not _DOMAIN_RE.match(d):
+        d = str(d).strip(" ").lower()
+        if not is_valid_domain(d):
             raise HTTPException(status_code=400, detail=f"Tên miền không hợp lệ: {d[:80]}")
         if d not in domains:
             domains.append(d)
