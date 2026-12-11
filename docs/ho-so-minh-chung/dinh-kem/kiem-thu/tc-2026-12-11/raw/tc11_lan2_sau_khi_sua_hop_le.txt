@@ -1,0 +1,39 @@
+# TC11 lần 2 (mã e0b22ab): dự án tc11-sql-v2, MySQL, gói Nhỏ, engine Gemini 4 Neon, tệp tc11_notes.sql hợp lệ, deploy qua giao diện
+# Mốc thời gian từng dòng log (watch.sh)
+2026-12-11 19:18:41 🚀 [INIT] Bắt đầu quy trình Deploy có Database: tc11-sql-v2 (MYSQL) - AI: AGY...
+2026-12-11 19:19:05 [DB Backup] Đang nạp dữ liệu từ file (tc11-sql-v2_tc11_notes.sql - 0.00 MB) vào MYSQL...
+2026-12-11 19:19:05 [DB Backup] Đang chờ MYSQL nhận kết nối (tối đa 360 giây)...
+2026-12-11 19:21:03 ✅ [DB Backup] MYSQL đã nhận kết nối sau 117 giây.
+2026-12-11 19:21:03 [DB Backup] Chuẩn hóa mã lệnh SQL (lọc bỏ USE/CREATE DATABASE)...
+2026-12-11 19:21:03 [DB Backup] Đang sao chép file backup (0.00 MB) vào tc11-sql-v2-db-0...
+2026-12-11 19:21:03 [DB Backup] Đang thực thi nạp dữ liệu vào Database 'tc11_sql_v2_db'...
+2026-12-11 19:21:05    -> Nạp dữ liệu backup thành công. Database hiện có 2 bảng.
+2026-12-11 19:22:35 === HOÀN TẤT TRIỂN KHAI ===
+2026-12-11 19:22:35 DONE
+
+# Mốc khởi tạo MySQL (kubectl logs tc11-sql-v2-db-0)
+2026-12-11T19:18:52.409817280+0 [Note] [Entrypoint]: Initializing database files
+2026-12-11T19:19:49.309051374+0 [Note] [Entrypoint]: Database files initialized
+2026-12-11T19:19:57.012892903+03Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready 
+2026-12-11T19:20:53.214057463+0 [Note] [Entrypoint]: MySQL init process done. Ready for st
+2026-12-11T19:21:00.007573049+05Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready 
+
+# Dữ liệu trong database lúc 19:23:18
++----+--------------------+---------------------+
+| id | content            | created_at          |
++----+--------------------+---------------------+
+|  1 | TC11 ghi chu mau 1 | 2026-12-11 12:21:04 |
+|  2 | TC11 ghi chu mau 2 | 2026-12-11 12:21:04 |
+|  3 | TC11 ghi chu mau 3 | 2026-12-11 12:21:04 |
++----+--------------------+---------------------+
++------+-------------+-------+
+| sku  | name        | price |
++------+-------------+-------+
+| SP01 | But bi      |  5000 |
+| SP02 | Vo 96 trang | 12000 |
++------+-------------+-------+
+# Ứng dụng đọc dữ liệu qua HTTPS
+GET /api/health -> {"status":"ok","db":true,"version":"v1"}
+GET /api/notes  -> [{"id":3,"content":"TC11 ghi chu mau 3","created_at":"2026-12-11T12:21:04.000Z"},{"id":2,"content":"TC11 ghi chu mau 2","created_at":"2026-12-11T12:21:04.000Z"},{"id":1,"content":"TC11 ghi chu mau 1","created_at":"2026-12-11T12:21:04.000Z"}]
+
+# Số chuỗi giống mật khẩu trong log pipeline: 0

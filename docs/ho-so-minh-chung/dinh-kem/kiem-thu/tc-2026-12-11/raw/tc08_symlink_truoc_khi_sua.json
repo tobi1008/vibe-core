@@ -1,0 +1,12 @@
+{
+ "time": "2026-12-11T18:57:33+07:00",
+ "victim_outside_extract": "/tmp/tc08v/config.js",
+ "victim_before": "module.exports = { host: \"127.0.0.1\" }\n",
+ "extract": "giải nén xong",
+ "links": {
+  "app.js": "/tmp/tc08v/config.js"
+ },
+ "auto_heal": "đã chạy",
+ "victim_after": "module.exports = { host: \"0.0.0.0\" }\n",
+ "victim_modified": true
+}

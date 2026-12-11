@@ -1,0 +1,43 @@
+# D1 – kết quả TRƯỚC khi sửa: mã commit daaec47, bộ test mới
+# chạy lúc 2026-12-11 18:54:38 +0700
+FAILED tests/test_api.py::test_validate_domain_rejects_malicious_values[a.com\n---\nkind: ClusterRoleBinding]
+FAILED tests/test_api.py::test_validate_domain_rejects_malicious_values[a.com\n]
+FAILED tests/test_api.py::test_validate_domain_rejects_malicious_values[shop example.com]
+FAILED tests/test_api.py::test_validate_domain_rejects_malicious_values[shop.example.com/admin]
+FAILED tests/test_api.py::test_validate_domain_rejects_malicious_values[shop.example.com:8080]
+FAILED tests/test_api.py::test_validate_domain_rejects_malicious_values[{host: evil.com}]
+FAILED tests/test_api.py::test_validate_domain_rejects_malicious_values['shop.example.com']
+FAILED tests/test_api.py::test_validate_domain_rejects_malicious_values[-shop.example.com]
+FAILED tests/test_api.py::test_validate_domain_rejects_malicious_values[shop-.example.com]
+FAILED tests/test_api.py::test_validate_domain_rejects_malicious_values[shop..example.com]
+FAILED tests/test_api.py::test_validate_domain_rejects_malicious_values[shop_1.example.com]
+FAILED tests/test_api.py::test_validate_domain_rejects_malicious_values[*.example.com]
+FAILED tests/test_api.py::test_validate_domain_rejects_malicious_values[localhost]
+FAILED tests/test_api.py::test_validate_domain_rejects_malicious_values[shop.example.123]
+FAILED tests/test_api.py::test_validate_domain_rejects_malicious_values[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example.com]
+FAILED tests/test_api.py::test_validate_domain_rejects_malicious_values
+FAILED tests/test_api.py::test_validate_domain_accepts_and_normalizes[shop.vibe.quyenlt.com-shop.vibe.quyenlt.com]
+FAILED tests/test_api.py::test_validate_domain_accepts_and_normalizes[api-shop.vibe.quyenlt.com-api-shop.vibe.quyenlt.com]
+FAILED tests/test_api.py::test_validate_domain_accepts_and_normalizes[  Shop.Example.COM -shop.example.com]
+FAILED tests/test_api.py::test_validate_domain_accepts_and_normalizes[a.io-a.io]
+FAILED tests/test_api.py::test_validate_domain_accepts_and_normalizes[x1.y2.example.vn-x1.y2.example.vn]
+FAILED tests/test_api.py::test_optional_domain_may_be_empty - AttributeError:...
+FAILED tests/test_api.py::test_deploy_rejects_malformed_domain[a.com\n---\nkind: ClusterRoleBinding]
+FAILED tests/test_api.py::test_deploy_rejects_malformed_domain
+FAILED tests/test_api.py::test_deploy_rejects_malformed_domain[shop example.com]
+FAILED tests/test_api.py::test_deploy_rejects_malformed_domain[shop.example.com/admin]
+FAILED tests/test_api.py::test_deploy_rejects_malformed_domain[shop.example.com:8080]
+FAILED tests/test_api.py::test_deploy_rejects_malformed_domain[{host: evil.com}]
+FAILED tests/test_api.py::test_deploy_rejects_malformed_domain['shop.example.com']
+FAILED tests/test_api.py::test_deploy_rejects_malformed_domain[-shop.example.com]
+FAILED tests/test_api.py::test_deploy_rejects_malformed_domain[shop-.example.com]
+FAILED tests/test_api.py::test_deploy_rejects_malformed_domain[shop..example.com]
+FAILED tests/test_api.py::test_deploy_rejects_malformed_domain[shop_1.example.com]
+FAILED tests/test_api.py::test_deploy_rejects_malformed_domain[*.example.com]
+FAILED tests/test_api.py::test_deploy_rejects_malformed_domain
+FAILED tests/test_api.py::test_deploy_rejects_malformed_domain[shop.example.123]
+FAILED tests/test_api.py::test_deploy_rejects_malformed_domain[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example.com]
+FAILED tests/test_api.py::test_deploy_rejects_malformed_domain
+FAILED tests/test_api.py::test_deploy_stores_normalized_domain - AssertionErr...
+FAILED tests/test_api.py::test_domain_check_rejects_trailing_newline - Assert...
+40 failed, 43 deselected, 2 warnings in 0.76s

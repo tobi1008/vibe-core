@@ -1,0 +1,48 @@
+# TC11 lần 1 (mã daaec47): dự án tc11-sql, MySQL, gói Nhỏ, tệp tc11_notes.sql hợp lệ, deploy qua giao diện lúc 18:59:58
+# Log pipeline (mật khẩu DB trong dòng lỗi đã được che bằng ***; bản gốc chứa mật khẩu thật)
+1:🚀 [INIT] Bắt đầu quy trình Deploy có Database: tc11-sql (MYSQL) - AI: HYDROGEN...
+3:=== [BẮT ĐẦU TRIỂN KHAI] tc11-sql (MYSQL) (AI Engine: HYDROGEN) ===
+17:[DB Backup] Đang nạp dữ liệu từ file (tc11-sql_tc11_notes.sql - 0.00 MB) vào MYSQL...
+18:[DB Backup] Đang kiểm tra cổng dịch vụ nội bộ của MYSQL...
+19:⚠️ [DB Backup] Pod chưa phản hồi truy vấn sau 75s, tiếp tục tiến hành sao chép file...
+20:[DB Backup] Chuẩn hóa mã lệnh SQL (lọc bỏ USE/CREATE DATABASE)...
+21:[DB Backup] Đang sao chép file backup (0.00 MB) vào tc11-sql-db-0...
+22:[DB Backup] Đang thực thi nạp dữ liệu vào Database 'tc11_sql_db'...
+23:   -> [CẢNH BÁO] Lỗi khi nạp file backup: Command 'kubectl exec tc11-sql-db-0 -n default -- /bin/sh -c "mysql -u tc11_sql -p'***' --force tc11_sql_db < /tmp/restore_1796990529.sql"' returned non-zero exit status 1.
+253:=== HOÀN TẤT TRIỂN KHAI ===
+255:DONE
+
+# Mốc khởi tạo MySQL (kubectl logs tc11-sql-db-0)
+2026-12-11T19:00:17.304816198+0 [Note] [Entrypoint]: Initializing database files
+2026-12-11T19:01:20.308064449+0 [Note] [Entrypoint]: Database files initialized
+2026-12-11T19:01:28.106399761+09Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Ver
+2026-12-11T19:02:22.214574134+0 [Note] [Entrypoint]: Creating user tc11_sql
+2026-12-11T19:02:26.018130209+0 [Note] [Entrypoint]: MySQL init process done. Ready for start up.
+2026-12-11T19:02:32.607428567+03Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Ver
+
+# Trạng thái database sau deploy lúc 19:10:56
++------------+------------+
+| TABLE_NAME | TABLE_ROWS |
++------------+------------+
+| notes      |          0 |
++------------+------------+
++---------------+
+| so_dong_notes |
++---------------+
+|             0 |
++---------------+
+# Ứng dụng đọc dữ liệu
+GET /api/health -> {"status":"ok","db":true,"version":"v1"}
+GET /api/notes  -> []
+
+# Mốc thời gian từng dòng log (watch.sh)
+2026-12-11 19:00:02 🚀 [INIT] Bắt đầu quy trình Deploy có Database: tc11-sql (MYSQL) - AI: HYDROGEN...
+2026-12-11 19:00:30 [DB Backup] Đang nạp dữ liệu từ file (tc11-sql_tc11_notes.sql - 0.00 MB) vào MYSQL...
+2026-12-11 19:00:30 [DB Backup] Đang kiểm tra cổng dịch vụ nội bộ của MYSQL...
+2026-12-11 19:02:09 ⚠️ [DB Backup] Pod chưa phản hồi truy vấn sau 75s, tiếp tục tiến hành sao chép file...
+2026-12-11 19:02:09 [DB Backup] Chuẩn hóa mã lệnh SQL (lọc bỏ USE/CREATE DATABASE)...
+2026-12-11 19:02:09 [DB Backup] Đang sao chép file backup (0.00 MB) vào tc11-sql-db-0...
+2026-12-11 19:02:10 [DB Backup] Đang thực thi nạp dữ liệu vào Database 'tc11_sql_db'...
+2026-12-11 19:02:11    -> [CẢNH BÁO] Lỗi khi nạp file backup: Command 'kubectl exec tc11-sql-db-0 -n default -- /bin/sh -c "mysql -u tc11_sql -p'***' --force tc11_sql_db < /tmp/restore_17969905
+2026-12-11 19:03:47 === HOÀN TẤT TRIỂN KHAI ===
+2026-12-11 19:03:47 DONE

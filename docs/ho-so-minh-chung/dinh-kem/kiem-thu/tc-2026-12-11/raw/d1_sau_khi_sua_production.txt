@@ -1,0 +1,13 @@
+# 2026-12-11 19:16:12 +0700 D1 trên máy chủ thật, mã e0b22ab. Gửi thẳng tới Vibe Core (127.0.0.1:8080) bằng API key, app_name tc-d1
+/api/deploy app_domain='a.com\n---\nkind: ClusterRoleBinding': HTTP 400 {"detail":"app_domain không hợp lệ: chỉ gồm chữ thường, số, dấu '-' và dấu chấm, ví dụ app.vibe.quyenlt.com."}
+/api/deploy app_domain='a.com\n': HTTP 400 {"detail":"app_domain không hợp lệ: chỉ gồm chữ thường, số, dấu '-' và dấu chấm, ví dụ app.vibe.quyenlt.com."}
+/api/deploy app_domain='shop example.com': HTTP 400 {"detail":"app_domain không hợp lệ: chỉ gồm chữ thường, số, dấu '-' và dấu chấm, ví dụ app.vibe.quyenlt.com."}
+/api/deploy app_domain='shop.example.com/admin': HTTP 400 {"detail":"app_domain không hợp lệ: chỉ gồm chữ thường, số, dấu '-' và dấu chấm, ví dụ app.vibe.quyenlt.com."}
+/api/deploy app_domain='shop.example.com:8080': HTTP 400 {"detail":"app_domain không hợp lệ: chỉ gồm chữ thường, số, dấu '-' và dấu chấm, ví dụ app.vibe.quyenlt.com."}
+/api/deploy app_domain='{host: evil.com}': HTTP 400 {"detail":"app_domain không hợp lệ: chỉ gồm chữ thường, số, dấu '-' và dấu chấm, ví dụ app.vibe.quyenlt.com."}
+/api/deploy app_domain='-shop.vibe.quyenlt.com': HTTP 400 {"detail":"app_domain không hợp lệ: chỉ gồm chữ thường, số, dấu '-' và dấu chấm, ví dụ app.vibe.quyenlt.com."}
+/api/deploy app_domain='*.vibe.quyenlt.com': HTTP 400 {"detail":"app_domain không hợp lệ: chỉ gồm chữ thường, số, dấu '-' và dấu chấm, ví dụ app.vibe.quyenlt.com."}
+/api/deploy app_domain='': HTTP 400 {"detail":"app_domain không hợp lệ: chỉ gồm chữ thường, số, dấu '-' và dấu chấm, ví dụ app.vibe.quyenlt.com."}
+/api/deploy-monorepo fe_domain chèn YAML: HTTP 400 {"detail":"fe_domain không hợp lệ: chỉ gồm chữ thường, số, dấu '-' và dấu chấm, ví dụ app.vibe.quyenlt.com."}
+Có log hoặc cấu hình tc-d1 được tạo không: không có log
+tc-d1 trong apps_config: False

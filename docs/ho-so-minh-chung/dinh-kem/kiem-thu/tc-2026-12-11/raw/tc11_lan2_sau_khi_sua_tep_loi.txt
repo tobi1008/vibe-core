@@ -1,0 +1,42 @@
+# TC11 lần 2 (mã e0b22ab): dự án tc11-sql-loi, MySQL, gói Nhỏ, engine Gemini 4 Neon, tệp tc11_loi.sql lỗi có chủ đích (câu 4 sai cú pháp, câu 6 tham chiếu bảng không tồn tại)
+# Mốc thời gian từng dòng log (watch.sh)
+2026-12-11 19:23:29 🚀 [INIT] Bắt đầu quy trình Deploy có Database: tc11-sql-loi (MYSQL) - AI: AGY...
+2026-12-11 19:23:37 [DB Backup] Đang nạp dữ liệu từ file (tc11-sql-loi_tc11_loi.sql - 0.00 MB) vào MYSQL...
+2026-12-11 19:23:37 [DB Backup] Đang chờ MYSQL nhận kết nối (tối đa 360 giây)...
+2026-12-11 19:25:47 ✅ [DB Backup] MYSQL đã nhận kết nối sau 129 giây.
+2026-12-11 19:25:47 [DB Backup] Chuẩn hóa mã lệnh SQL (lọc bỏ USE/CREATE DATABASE)...
+2026-12-11 19:25:47 [DB Backup] Đang sao chép file backup (0.00 MB) vào tc11-sql-loi-db-0...
+2026-12-11 19:25:47 [DB Backup] Đang thực thi nạp dữ liệu vào Database 'tc11_sql_loi_db'...
+2026-12-11 19:25:49 ⚠️ [DB Backup] File backup có 2 câu lệnh lỗi (mã thoát 0); các câu lệnh hợp lệ khác vẫn được nạp. Database hiện có 1 bảng. Lỗi đầu tiên:
+2026-12-11 19:27:22 === HOÀN TẤT TRIỂN KHAI ===
+2026-12-11 19:27:22 DONE
+
+# Báo cáo lỗi nạp .sql trong log pipeline
+[DB Backup] Đang thực thi nạp dữ liệu vào Database 'tc11_sql_loi_db'...
+⚠️ [DB Backup] File backup có 2 câu lệnh lỗi (mã thoát 0); các câu lệnh hợp lệ khác vẫn được nạp. Database hiện có 1 bảng. Lỗi đầu tiên:
+   ERROR 1064 (42000) at line 5: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'VALUES ('thieu dau dong ngoac')' at line 1
+   ERROR 1146 (42S02) at line 7: Table 'tc11_sql_loi_db.bang_khong_ton_tai' doesn't exist
+
+[5] Đang cấu hình ứng dụng...
+[AI (AGY)] Đang phân tích mã nguồn Backend và cấu hình kết nối DB...
+🤖 [Antigravity AI] Đang gửi yêu cầu tới Model [gemini-4-neon-low]...
+✅ [Antigravity AI] Model [gemini-4-neon-low] phản hồi thành công!
+✅ [AI (AGY)] Đã áp dụng thành công 1 file cấu hình Database!
+
+# Trạng thái database sau khi nạp, lúc 19:27:25
++---------------------------+
+| Tables_in_tc11_sql_loi_db |
++---------------------------+
+| notes                     |
++---------------------------+
++----+------------------------------+
+| id | content                      |
++----+------------------------------+
+|  1 | TC11 loi: dong truoc cau loi |
+|  2 | TC11 loi: dong sau cau loi   |
++----+------------------------------+
+# Ứng dụng
+GET /api/health -> {"status":"ok","db":true,"version":"v1"}
+GET /api/notes  -> [{"id":2,"content":"TC11 loi: dong sau cau loi","created_at":"2026-12-11T12:25:48.000Z"},{"id":1,"content":"TC11 loi: dong truoc cau loi","created_at":"2026-12-11T12:25:48.000Z"}]
+
+# Số chuỗi giống mật khẩu trong log pipeline: 0

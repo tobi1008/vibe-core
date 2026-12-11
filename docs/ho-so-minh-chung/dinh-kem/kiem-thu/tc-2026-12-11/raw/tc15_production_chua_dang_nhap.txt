@@ -1,0 +1,13 @@
+== 2026-12-11 19:07:42 +0700 TC15 trên https://vibe.quyenlt.com, không có cookie đăng nhập
+[1] POST /api/admin/impersonate chưa đăng nhập
+  HTTP 403
+  body: {"error":"Forbidden: Admin access required"}
+[2] DELETE /api/admin/impersonate chưa đăng nhập
+  HTTP 400
+  body: {"error":"Not currently in an impersonation session"}
+[3] Đăng nhập bằng token đăng nhập thay tự chế qua /api/auth/callback/credentials
+  HTTP 401 -> 
+  body: {"url":"https://vibe.quyenlt.com/api/auth/error?error=CredentialsSignin&provider=credentials"}
+  cookie phiên nhận được: 0
+[4] Kiểm tra phiên sau bước 3
+{}

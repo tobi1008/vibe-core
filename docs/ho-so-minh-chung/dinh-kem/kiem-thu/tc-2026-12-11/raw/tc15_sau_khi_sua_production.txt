@@ -1,0 +1,4 @@
+# 2026-12-11 19:33:16 +0700 TC15 sau khi sửa (FE 510cd85 đã lên Vercel), gọi https://vibe.quyenlt.com không có cookie đăng nhập
+POST /api/admin/impersonate {"userId":"test"} -> 401 {"error":"Unauthorized: chưa đăng nhập"}
+DELETE /api/admin/impersonate -> 400 {"error":"Not currently in an impersonation session"}
+GET /api/auth/session -> {}

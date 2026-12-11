@@ -1,0 +1,9 @@
+{
+ "time": "2026-12-11T18:58:23+07:00",
+ "victim_outside_extract": "/tmp/tc08v/config.js",
+ "victim_before": "module.exports = { host: \"127.0.0.1\" }\n",
+ "extract": "từ chối: Exception: Phát hiện liên kết tượng trưng trỏ ra ngoài thư mục dự án trong file nén: app.js -> /tmp/tc08v/config.js",
+ "files_left": "thư mục giải nén đã bị xóa",
+ "victim_after": "module.exports = { host: \"127.0.0.1\" }\n",
+ "victim_modified": false
+}

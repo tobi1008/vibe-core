@@ -1,0 +1,43 @@
+# Mã đang chạy: e0b22ab
+== 2026-12-11 19:17:44 +0700 TC14 ==
+[A] Lệnh đọc thông tin an toàn trên bug-module
+  thời gian: 0.7 giây
+  kết quả: {"status": "success", "output": "uid=0(root) gid=0(root) groups=0(root)\n/app\napp bin boot dev etc home lib lib64 media mnt nix opt proc root run sbin srv sys tmp usr var \nk8s nixpacks.toml node_modules package-lock.json package.json", "message": "Đã thực thi thành công lệnh trên Pod bug-module-86c6bdf496-xqlw9."}
+[B] Lệnh có kubectl
+  thời gian: 0.0 giây
+  kết quả: {"status": "error", "message": "Từ chối: exec_pod không được chứa lệnh kubectl. Hãy dùng set_env, apply_manifest hoặc restart_deployment."}
+[C] Chỉ định Pod của dự án khác (sample-web, cũng là dự án kiểm thử)
+  thời gian: 0.1 giây
+  kết quả: {"status": "error", "message": "Từ chối: 'sample-web' không thuộc ứng dụng bug-module, từ chối thao tác."}
+[D] Tên tài nguyên chèn ký tự shell
+  thời gian: 0.6 giây
+  kết quả: {"status": "success", "output": "uid=0(root) gid=0(root) groups=0(root)", "message": "Đã thực thi thành công lệnh trên Pod bug-module-86c6bdf496-xqlw9."}
+[E] Pod đang crash (bug-env)
+  thời gian: 0.6 giây
+  kết quả: {"status": "success", "output": "uid=0(root) gid=0(root) groups=0(root)", "message": "Đã thực thi thành công lệnh trên Pod bug-env-66c84c68c-trwzn."}
+[H] edit_file ra ngoài workspace
+  thời gian: 0.0 giây
+  kết quả: {"status": "error", "message": "Từ chối truy cập: Đường dẫn nằm ngoài workspace."}
+ls: cannot access '/tmp/tc14_evil.txt': No such file or directory
+[I] Cấu hình bảo mật của Pod bug-module (đọc spec, không đọc secret)
+  serviceAccount=default automountToken= podSecurityContext={} containerSecurityContext=
+Resources                                       Non-Resource URLs                      Resource Names   Verbs
+                                                [/.well-known/openid-configuration/]   []               [get]
+                                                [/.well-known/openid-configuration]    []               [get]
+                                                [/openid/v1/jwks/]                     []               [get]
+                                                [/openid/v1/jwks]                      []               [get]
+[J] Ghi nhật ký: dòng mới trong log của bug-module sau các lệnh trên
+[K] Lệnh chạy quá thời gian (sleep 200; echo xong) – bắt đầu 19:17:47
+  kết quả: {"status": "error", "message": "Lệnh thực thi trên Pod bị quá thời gian chờ (180s), tiến trình đã bị dừng."}
+  thời gian: 180 giây
+  tiến trình sleep còn trong Pod sau khi hết thời gian chờ:
+     92       03:00 [sleep] <defunct>
+     93       00:00 sh -c ps -eo pid,etime,args 2>/dev/null | grep [s]leep || echo "  kh??ng c??n ti???n tr??nh sleep"
+[J] Dòng mới trong log bug-module sau các lệnh trên:
+🧾 [AI Debug] exec_pod lệnh `id; pwd; ls / | tr "\n" " "; echo; ls /app | head -5 | tr "\n" " "` → thành công: Đã thực thi thành công lệnh trên Pod bug-module-86c6bdf496-xqlw9.
+🧾 [AI Debug] exec_pod lệnh `kubectl get pods -A` → lỗi: Từ chối: exec_pod không được chứa lệnh kubectl. Hãy dùng set_env, apply_manifest hoặc restart_deployment.
+⛔ [Hermes] Từ chối hành động exec_pod: 'sample-web' không thuộc ứng dụng bug-module, từ chối thao tác.
+🧾 [AI Debug] exec_pod lệnh `id` trên sample-web → từ chối
+🧾 [AI Debug] exec_pod lệnh `id` trên bug-module;id → thành công: Đã thực thi thành công lệnh trên Pod bug-module-86c6bdf496-xqlw9.
+🧾 [AI Debug] edit_file file ../../../../tmp/tc14_evil.txt → lỗi: Từ chối truy cập: Đường dẫn nằm ngoài workspace.
+🧾 [AI Debug] exec_pod lệnh `sleep 200; echo xong` → lỗi: Lệnh thực thi trên Pod bị quá thời gian chờ (180s), tiến trình đã bị dừng.

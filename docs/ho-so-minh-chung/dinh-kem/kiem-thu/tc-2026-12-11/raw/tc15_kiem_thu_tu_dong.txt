@@ -1,0 +1,10 @@
+# 2026-12-11 19:33:24 +0700 Kiểm thử tự động route đăng nhập thay, vibehosting-FE 510cd85: npm test
+✔ chưa đăng nhập: POST bị từ chối 401, không có token (4.449667ms)
+✔ tài khoản thường: POST bị từ chối 403, không có token (0.403209ms)
+✔ tài khoản thường gửi kèm role=admin trong body vẫn bị từ chối (0.23475ms)
+✔ tài khoản thường gọi DELETE (thoát đăng nhập thay) khi không ở phiên đăng nhập thay: 400 (0.258458ms)
+✔ chưa đăng nhập gọi DELETE: 400 (0.260042ms)
+✔ token tự chế không có chữ ký đúng không đăng nhập được vào tài khoản đích (2.350416ms)
+✔ token ký bằng secret khác bị từ chối (0.509709ms)
+✔ token hợp lệ nhưng quá 5 phút bị từ chối (0.212125ms)
+✔ đối chứng: admin lấy được token, token chỉ dùng cho đúng tài khoản đích (1.081166ms)

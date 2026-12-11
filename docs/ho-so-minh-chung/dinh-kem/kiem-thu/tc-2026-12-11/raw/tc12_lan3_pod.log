@@ -1,0 +1,13 @@
+# TC12 lần 3: mốc Pod lấy từ sự kiện K3s và trạng thái Pod (bộ theo dõi từng giây không chạy ở lần này)
+# Thời gian UTC; giờ Việt Nam = UTC+7
+2026-12-11T12:31:05Z   SuccessfulCreate        sample-notes-fe-6bdfb7b9ff                 Created pod: sample-notes-fe-6bdfb7b9ff-p6sjd
+2026-12-11T12:31:05Z   ScalingReplicaSet       sample-notes-fe                            Scaled up replica set sample-notes-fe-6bdfb7b9ff from 0 to 1
+2026-12-11T12:31:06Z   Pulling                 sample-notes-fe-6bdfb7b9ff-p6sjd           Pulling image "<docker-user>/sample-notes-fe:1796992241"
+2026-12-11T12:31:17Z   Started                 sample-notes-fe-6bdfb7b9ff-p6sjd           Container started
+2026-12-11T12:31:17Z   Created                 sample-notes-fe-6bdfb7b9ff-p6sjd           Container created
+2026-12-11T12:31:17Z   Pulled                  sample-notes-fe-6bdfb7b9ff-p6sjd           Successfully pulled image "<docker-user>/sample-notes-fe:1796992241" in 10.374s (10.374s including w
+2026-12-11T12:31:18Z   Unhealthy               sample-notes-fe-6bdfb7b9ff-p6sjd           Readiness probe failed: dial tcp 10.42.0.210:3000: connect: connection refused
+2026-12-11T12:31:20Z   Killing                 sample-notes-fe-77d4fb59d6-dg577           Stopping container sample-notes-fe
+2026-12-11T12:31:20Z   ScalingReplicaSet       sample-notes-fe                            Scaled down replica set sample-notes-fe-77d4fb59d6 from 1 to 0
+2026-12-11T12:31:20Z   SuccessfulDelete        sample-notes-fe-77d4fb59d6                 Deleted pod: sample-notes-fe-77d4fb59d6-dg577
+sample-notes-fe-6bdfb7b9ff-p6sjd tao=2026-12-11T12:31:05Z Ready=2026-12-11T12:31:20Z

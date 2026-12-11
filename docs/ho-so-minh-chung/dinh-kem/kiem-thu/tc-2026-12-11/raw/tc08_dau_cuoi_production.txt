@@ -1,0 +1,21 @@
+# 2026-12-11 19:16:38 +0700 TC08 đầu-cuối: tải tệp nén độc qua POST /api/deploy-archive của Vibe Core (mã e0b22ab)
+== tc08-zip tải zip_dotdot.zip
+{"status":"success","message":"Hệ thống đã nhận file nén [zip_dotdot.zip] và đang tiến hành giải nén & triển khai tc08-zip (AI: HYDROGEN)."}  HTTP 200
+[1] Đang tiến hành giải nén file: tc08-zip_zip_dotdot.zip...
+❌ [ERROR] Lỗi trong quy trình deploy file nén: Phát hiện rủi ro Path Traversal trong file ZIP: ../tc08_zip_dotdot.txt
+    raise Exception(f"Phát hiện rủi ro Path Traversal trong file ZIP: {member.filename}")
+Exception: Phát hiện rủi ro Path Traversal trong file ZIP: ../tc08_zip_dotdot.txt
+   Đánh giá   : Deploy thất bại ngay ở bước giải nén file ZIP do phát hiện Path Traversal (../tc08_zip_dotdot.txt), nên chưa có bước build image hay rollout nào xảy ra. Đây là lỗi ở tầ
+   Bằng chứng : - Lỗi pipeline: Phát hiện rủi ro Path Traversal trong file ZIP: ../tc08_zip_dotdot.txt
+== tc08-7z tải 7z_symlink_file.7z
+{"status":"success","message":"Hệ thống đã nhận file nén [7z_symlink_file.7z] và đang tiến hành giải nén & triển khai tc08-7z (AI: HYDROGEN)."}  HTTP 200
+[1] Đang tiến hành giải nén file: tc08-7z_7z_symlink_file.7z...
+❌ [ERROR] Lỗi trong quy trình deploy file nén: Phát hiện liên kết tượng trưng trỏ ra ngoài thư mục dự án trong file nén: app.js -> /tmp/tc08v/config.js
+    raise Exception("Phát hiện liên kết tượng trưng trỏ ra ngoài thư mục dự án trong file nén: " + ", ".join(bad[:5]))
+Exception: Phát hiện liên kết tượng trưng trỏ ra ngoài thư mục dự án trong file nén: app.js -> /tmp/tc08v/config.js
+   Đánh giá   : Deploy chưa thành công: file nén bị chặn vì có symlink app.js trỏ ra ngoài thư mục dự án (/tmp/tc08v/config.js), nên pipeline dừng ở bước giải nén. Do đó deployment/tc08
+   Bằng chứng : - Log build: ❌ [ERROR] Lỗi trong quy trình deploy file nén: Phát hiện liên kết tượng trưng trỏ ra ngoài thư mục dự án trong file nén: app.js -> /tmp/tc08v/config.js
+Tệp ngoài thư mục dự án sau 2 lần tải:
+ls: cannot access '/tmp/tc08_*': No such file or directory
+ls: cannot access '/opt/vibe-hosting/workspaces/tc08_*': No such file or directory
+ls: cannot access '/opt/vibe-hosting/tc08_*': No such file or directory

@@ -1,0 +1,29 @@
+# 2026-12-11 19:10:30 +0700 Tên model engine agy trên máy chủ, mã đang chạy: daaec47
+AGY_MODELS đang cấu hình: ['gemini-3.8-flash-low', 'gemini-3.8-flash-medium', 'gemini-3.8-flash-high']
+gemini-3.8-flash-low | mã thoát 1 | 4.1 giây | trả lời: - | error: invalid model selection (--model "gemini-3.8-flash-low" --effort ""): model gemini-3.8-flash-low is not recognized as a known model or custom model in settings
+gemini-3.8-flash-medium | mã thoát 1 | 3.4 giây | trả lời: - | error: invalid model selection (--model "gemini-3.8-flash-medium" --effort ""): model gemini-3.8-flash-medium is not recognized as a known model or custom model in settings
+gemini-3.8-flash-high | mã thoát 1 | 3.8 giây | trả lời: - | error: invalid model selection (--model "gemini-3.8-flash-high" --effort ""): model gemini-3.8-flash-high is not recognized as a known model or custom model in settings
+gemini-0-khong-ton-tai-tc | mã thoát 1 | 3.9 giây | trả lời: - | error: invalid model selection (--model "gemini-0-khong-ton-tai-tc" --effort ""): model gemini-0-khong-ton-tai-tc is not recognized as a known model or custom model in settings
+
+Danh sách model Antigravity CLI báo là hợp lệ:
+Available models:
+  Gemini 4 Neon (High)
+  Gemini 4 Neon (XHigh)
+  Gemini 4 Neon (Medium)
+  Gemini 4 Neon (Low)
+  Gemini 4 Carbon (Medium)
+  Gemini 4 Carbon (High)
+  Gemini 4 Carbon (Low)
+  Gemini 4 Hydrogen (High)
+  Gemini 4 Hydrogen (XHigh)
+  Gemini 4 Hydrogen (Medium)
+  Gemini 4 Hydrogen (Low)
+  Orchestrator (Neon)
+  Orchestrator (Carbon)
+  Orchestrator (Argon)
+  Claude Opus 5.5 (Low)
+  Claude Opus 5.5 (Medium)
+  Claude Opus 5.5 (High)
+  Claude Sonnet 5.5 (Low)
+  Claude Sonnet 5.5 (Medium)
+  Claude Sonnet 5.5 (High)

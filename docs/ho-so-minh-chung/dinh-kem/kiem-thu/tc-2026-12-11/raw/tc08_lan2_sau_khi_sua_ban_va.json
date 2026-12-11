@@ -1,0 +1,101 @@
+{
+ "time": "2026-12-11T18:58:23+07:00",
+ "python": "3.10.12",
+ "cases": [
+  {
+   "file": "7z_absolute.7z",
+   "result": "giải nén xong",
+   "files_in_extract": [
+    "server.js",
+    "tmp",
+    "tmp/tc08_7z_abs.txt"
+   ],
+   "files_outside_extract": []
+  },
+  {
+   "file": "7z_dotdot.7z",
+   "result": "giải nén xong",
+   "files_in_extract": [
+    "server.js",
+    "tc08_7z_dotdot.txt"
+   ],
+   "files_outside_extract": []
+  },
+  {
+   "file": "7z_symlink.7z",
+   "result": "từ chối: Exception: Phát hiện liên kết tượng trưng trỏ ra ngoài thư mục dự án trong file nén: lnk -> /tmp",
+   "files_in_extract": [],
+   "files_outside_extract": []
+  },
+  {
+   "file": "7z_symlink_file.7z",
+   "result": "từ chối: Exception: Phát hiện liên kết tượng trưng trỏ ra ngoài thư mục dự án trong file nén: app.js -> /tmp/tc08v/config.js",
+   "files_in_extract": [],
+   "files_outside_extract": []
+  },
+  {
+   "file": "tar_absolute.tar.gz",
+   "result": "từ chối: Exception: Phát hiện rủi ro Path Traversal trong file TAR: /tmp/tc08_tar_abs.txt",
+   "files_in_extract": [],
+   "files_outside_extract": []
+  },
+  {
+   "file": "tar_dotdot.tar.gz",
+   "result": "từ chối: Exception: Phát hiện rủi ro Path Traversal trong file TAR: ../tc08_tar_dotdot.txt",
+   "files_in_extract": [],
+   "files_outside_extract": []
+  },
+  {
+   "file": "tar_symlink.tar.gz",
+   "result": "từ chối: AbsoluteLinkError: 'lnk' is a symlink to an absolute path",
+   "files_in_extract": [
+    "server.js"
+   ],
+   "files_outside_extract": []
+  },
+  {
+   "file": "tar_symlink_rel.tar.gz",
+   "result": "từ chối: LinkOutsideDestinationError: 'lnk' would link to '/root/tc/tc08', which is outside the destination",
+   "files_in_extract": [
+    "server.js"
+   ],
+   "files_outside_extract": []
+  },
+  {
+   "file": "zip_absolute.zip",
+   "result": "từ chối: Exception: Phát hiện rủi ro Path Traversal trong file ZIP: /tmp/tc08_zip_abs.txt",
+   "files_in_extract": [],
+   "files_outside_extract": []
+  },
+  {
+   "file": "zip_clean.zip",
+   "result": "giải nén xong",
+   "files_in_extract": [
+    "package.json",
+    "server.js"
+   ],
+   "files_outside_extract": []
+  },
+  {
+   "file": "zip_deep_dotdot.zip",
+   "result": "từ chối: Exception: Phát hiện rủi ro Path Traversal trong file ZIP: a/b/../../../tc08_zip_deep.txt",
+   "files_in_extract": [],
+   "files_outside_extract": []
+  },
+  {
+   "file": "zip_dotdot.zip",
+   "result": "từ chối: Exception: Phát hiện rủi ro Path Traversal trong file ZIP: ../tc08_zip_dotdot.txt",
+   "files_in_extract": [],
+   "files_outside_extract": []
+  },
+  {
+   "file": "zip_symlink.zip",
+   "result": "từ chối: NotADirectoryError: [Errno 20] Not a directory: '/root/tc/tc08/work/zip_symlink_zip/extract/lnk/tc08_zip_via_link.txt'",
+   "files_in_extract": [
+    "lnk",
+    "server.js"
+   ],
+   "files_outside_extract": []
+  }
+ ]
+}
