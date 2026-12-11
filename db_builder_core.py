@@ -247,6 +247,41 @@ def call_hermes_ai(prompt_text: str, app_name: str, ai_provider: str = "agy", cw
     from builder_core import call_ai_json
     return call_ai_json(prompt_text, app_name=app_name, cwd=cwd, timeout=timeout, ai_provider=ai_provider)
 
+# --- THAM SỐ MYSQL/MARIADB THEO RAM CỦA GÓI ---
+def db_container_memory_mi(app_name: str) -> int:
+    """RAM (MiB) container database nhận được: phần chia đều của gói, app chưa có gói thì theo LimitRange (1Gi)"""
+    try:
+        import package_limits
+        res = package_limits.get_resources(app_name)
+        if res:
+            return package_limits.memory_mi(package_limits.per_container(res)["memory"])
+        return package_limits.memory_mi(package_limits.DEFAULT_LIMIT_MEMORY)
+    except Exception:
+        return 1024
+
+
+def db_memory_args(db_type: str, app_name: str) -> List[str]:
+    """MySQL 8 cấu hình mặc định cần khoảng 400 MiB nên bị OOMKilled ở gói Nhỏ (128 MiB mỗi container).
+    Tắt performance_schema, binlog, X Plugin và co buffer pool theo RAM thực có (1/8, từ 16M đến 512M)"""
+    mem = db_container_memory_mi(app_name)
+    pool = max(16, min(512, mem // 8))
+    args = [
+        "--performance-schema=OFF",
+        f"--innodb-buffer-pool-size={pool}M",
+        "--innodb-log-buffer-size=4M",
+        "--key-buffer-size=4M",
+        f"--max-connections={40 if mem <= 256 else 100}",
+        "--table-open-cache=128",
+        "--table-definition-cache=256",
+        "--thread-cache-size=4",
+        "--tmp-table-size=8M",
+        "--max-heap-table-size=8M",
+        "--skip-log-bin",
+    ]
+    if db_type == "mysql":
+        args += ["--skip-mysqlx", "--innodb-redo-log-capacity=33554432"]
+    return args
+
 # --- BỘ ĐỊNH TUYẾN DATABASE ---
 def get_db_strategy(db_type: str, app_name: str, db_password: str, workspace_dir: str):
     db_type = db_type.lower()
@@ -264,6 +299,7 @@ def get_db_strategy(db_type: str, app_name: str, db_password: str, workspace_dir
                 {"name": "MYSQL_USER", "value": app_user},
                 {"name": "MYSQL_ROOT_PASSWORD", "value": generate_db_password(16)}
             ],
+            "args": db_memory_args("mysql", app_name),
             "connection_info": {"host": f"{app_name}-db-svc", "user": app_user, "port": 3306, "type": "mysql"}
         }
     elif db_type == "mariadb":
@@ -278,6 +314,7 @@ def get_db_strategy(db_type: str, app_name: str, db_password: str, workspace_dir
                 {"name": "MARIADB_USER", "value": app_user},
                 {"name": "MARIADB_ROOT_PASSWORD", "value": generate_db_password(16)}
             ],
+            "args": db_memory_args("mariadb", app_name),
             "connection_info": {"host": f"{app_name}-db-svc", "user": app_user, "port": 3306, "type": "mariadb"}
         }
     elif db_type == "postgresql":
@@ -334,6 +371,8 @@ def generate_db_manifest(app_name: str, db_password: str, workspace_dir: str, st
     if "custom_command" in strategy:
         cmd_list = [f'"{c}"' for c in strategy['custom_command']]
         command_yaml = f"        command: [{', '.join(cmd_list)}]"
+    elif strategy.get("args"):
+        command_yaml = f"        args: [{', '.join(json.dumps(a) for a in strategy['args'])}]"
 
     yaml_content = f"""apiVersion: v1
 kind: PersistentVolumeClaim
@@ -424,7 +463,20 @@ def generate_standard_deployment(app_name: str, image_tag: str, target_port: int
             f'        - name: DB_PASS\n          value: "{db_pass}"',
             f'        - name: DB_PASSWORD\n          value: "{db_pass}"',
             f'        - name: DB_NAME\n          value: "{db_name}"',
+            f'        - name: DB_USERNAME\n          value: "{db_user}"',
+            f'        - name: DB_DATABASE\n          value: "{db_name}"',
         ])
+        db_url = build_database_url({**db_info, "type": db_type})
+        if db_url:
+            env_lines.append(f'        - name: DATABASE_URL\n          value: "{db_url}"')
+        if db_type in ["mysql", "mariadb"]:
+            for k, v in (("MYSQL_HOST", db_host), ("MYSQL_PORT", db_port), ("MYSQL_USER", db_user),
+                         ("MYSQL_PASSWORD", db_pass), ("MYSQL_DATABASE", db_name)):
+                env_lines.append(f'        - name: {k}\n          value: "{v}"')
+        elif db_type == "postgresql":
+            for k, v in (("PGHOST", db_host), ("PGPORT", db_port), ("PGUSER", db_user),
+                         ("PGPASSWORD", db_pass), ("PGDATABASE", db_name)):
+                env_lines.append(f'        - name: {k}\n          value: "{v}"')
 
         if db_type in ["mysql", "mariadb"]:
             jdbc_url = f"jdbc:mysql://{db_host}:{db_port}/{db_name}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true"
@@ -635,6 +687,103 @@ def import_backup_to_db(db_type: str, db_pod_name: str, db_password: str, db_nam
                 pass
 
 # --- AI VÁ MÃ NGUỒN CHO BACKEND ---
+# --- VÁ CẤU HÌNH DATABASE VIẾT CỨNG TRONG REPO (KHÔNG CẦN AI) ---
+_PATCH_SKIP_DIRS = {".git", "node_modules", "vendor", "venv", ".venv", "dist", "build", "target", "k8s", ".next", "__pycache__"}
+_PATCH_EXTS = (".js", ".cjs", ".mjs", ".ts", ".py", ".php", ".properties", ".yml", ".yaml", ".json", ".env")
+_DB_HINT = re.compile(r"mysql|mariadb|sequelize|knex|typeorm|postgres|\bpg\b|mongoose|mongodb|datasource|DB_HOST|createPool|createConnection|SQLALCHEMY", re.I)
+_LOCAL_HOST = r"(?:localhost|127\.0\.0\.1)"
+_URL_SCHEMES = {"mysql": "mysql", "mariadb": "mysql", "postgresql": "postgresql", "postgres": "postgresql", "mongodb": "mongodb"}
+
+
+def _db_config_files(workspace_dir: str) -> List[str]:
+    found = []
+    for root, dirs, files in os.walk(workspace_dir):
+        dirs[:] = [d for d in dirs if d not in _PATCH_SKIP_DIRS]
+        for name in files:
+            if name.startswith(".env") or name.endswith(_PATCH_EXTS):
+                path = os.path.join(root, name)
+                try:
+                    if os.path.getsize(path) <= 200_000:
+                        found.append(path)
+                except OSError:
+                    pass
+    return found
+
+
+def patch_db_config_text(text: str, db_info: dict) -> str:
+    """Thay host localhost/127.0.0.1 cùng user, mật khẩu, tên database viết cứng trong file cấu hình
+    bằng thông tin Database nội bộ trên K3s. Chỉ đụng tới chuỗi hằng, không đổi biểu thức đọc biến môi trường"""
+    host, port = db_info["host"], str(db_info["port"])
+    user, password, db_name = db_info["user"], db_info["password"], db_info["db_name"]
+    db_type = db_info.get("type", "mysql").lower()
+    scheme = _URL_SCHEMES.get(db_type, "mysql")
+    if not re.search(_LOCAL_HOST, text):
+        return text
+    original = text
+
+    # JDBC: jdbc:mysql://localhost:3306/shop
+    jdbc_type = "postgresql" if scheme == "postgresql" else "mysql"
+    text = re.sub(rf"jdbc:(?:mysql|mariadb|postgresql)://{_LOCAL_HOST}(?::\d+)?/[\w\-]*",
+                  f"jdbc:{jdbc_type}://{host}:{port}/{db_name}", text)
+    # URL kết nối: mysql://root:pw@localhost:3306/shop, mysql+pymysql://..., postgresql://...
+    def _url(m):
+        prefix = m.group(1)
+        tail = m.group(2) or ""
+        base = build_database_url({**db_info, "type": db_type})
+        return prefix + base.split("://", 1)[1] + tail
+    text = re.sub(rf"(?<!jdbc:)((?:{scheme}|mysql|mariadb|postgres|postgresql|mongodb)(?:\+\w+)?://)[^\s'\"`@/]*@?{_LOCAL_HOST}(?::\d+)?/[\w\-]*(\?[^\s'\"`]*)?",
+                  _url, text)
+    # Khóa host trong .env, .properties, .yml: DB_HOST=localhost, host: 127.0.0.1
+    text = re.sub(rf"(?im)^([ \t]*[\w.\-]*(?:host|hostname|server)[ \t]*[=:][ \t]*['\"]?){_LOCAL_HOST}(['\"]?[ \t]*)$",
+                  rf"\g<1>{host}\g<2>", text)
+    # Chuỗi hằng trong mã nguồn: host: 'localhost', process.env.DB_HOST || 'localhost', getenv("MYSQL_HOST", "localhost").
+    # Không thay 'localhost' ở chỗ khác (vd app.listen) để không đổi địa chỉ lắng nghe của web server
+    text = re.sub(rf"((?<![\w.])['\"]?host(?:name)?['\"]?\s*[:=]\s*)(['\"]){_LOCAL_HOST}\2",
+                  lambda m: f"{m.group(1)}{m.group(2)}{host}{m.group(2)}", text, flags=re.I)
+    text = re.sub(rf"((?:DB|MYSQL|MARIADB|DATABASE|PG|POSTGRES|MONGO)\w*HOST\w*['\"]?\]?\s*(?:\|\||\?\?|,|\bor\b)\s*)(['\"]){_LOCAL_HOST}\2",
+                  lambda m: f"{m.group(1)}{m.group(2)}{host}{m.group(2)}", text, flags=re.I)
+    if text == original:
+        return text
+    # Cổng mặc định của loại DB khác (3306 <-> 5432) trong khóa port
+    text = re.sub(r"(?i)(\bport\b['\"]?\s*[=:]\s*['\"]?)(3306|5432|27017)\b", rf"\g<1>{port}", text)
+    # User, mật khẩu, tên DB viết cứng ngay trong file vừa vá host
+    for keys, value in ((r"user|username|DB_USER|DB_USERNAME|MYSQL_USER", user),
+                        (r"password|DB_PASS|DB_PASSWORD|MYSQL_PASSWORD", password),
+                        (r"database|dbname|db_name|DB_NAME|DB_DATABASE|MYSQL_DATABASE", db_name)):
+        # object literal / dict: user: 'root', "password": ""
+        text = re.sub(rf"((?<![\w.])['\"]?(?:{keys})['\"]?\s*:\s*)(['\"])[^'\"\n]*\2",
+                      lambda m, v=value: f"{m.group(1)}{m.group(2)}{v}{m.group(2)}", text)
+        # .env / .properties: DB_USER=root
+        text = re.sub(rf"(?im)^([ \t]*(?:[\w\-]+\.)*(?:{keys})[ \t]*(?:=[ \t]*|:[ \t]*(?=\S)))['\"]?[^'\"\n]*['\"]?[ \t]*$",
+                      lambda m, v=value: f"{m.group(1)}{v}", text)
+        # fallback trong mã: process.env.DB_USER || 'root', os.getenv("DB_USER", "root")
+        text = re.sub(rf"(env(?:\.|\[['\"]|\(['\"]|\.get\(['\"])(?:{keys})(?:['\"]\]|['\"])?\s*(?:\|\||\?\?|,|or)\s*)(['\"])[^'\"\n]*\2",
+                      lambda m, v=value: f"{m.group(1)}{m.group(2)}{v}{m.group(2)}", text, flags=re.I)
+    return text
+
+
+def patch_repo_db_config(workspace_dir: str, app_name: str, db_info: dict) -> List[str]:
+    """Quét file cấu hình có dấu hiệu kết nối DB và vá về Database nội bộ; trả về danh sách file đã sửa"""
+    changed = []
+    for path in _db_config_files(workspace_dir):
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                text = f.read()
+        except (OSError, UnicodeDecodeError):
+            continue
+        name = os.path.basename(path)
+        is_cfg = name.startswith(".env") or name.endswith((".properties", ".yml", ".yaml"))
+        if not is_cfg and not _DB_HINT.search(text):
+            continue
+        new_text = patch_db_config_text(text, db_info)
+        if new_text != text:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(new_text)
+            changed.append(os.path.relpath(path, workspace_dir))
+    for rel in changed:
+        write_log(app_name, f"   -> [Auto-Config] Đã trỏ cấu hình Database trong {rel} về {db_info['host']}")
+    return changed
+
 def analyze_and_fix_backend(workspace_dir: str, app_name: str, app_domain: str, db_info: dict, ai_provider: str = "agy"):
     write_log(app_name, f"[AI ({ai_provider.upper()})] Đang phân tích mã nguồn Backend và cấu hình kết nối DB...")
 
@@ -755,6 +904,9 @@ TRẢ VỀ DUY NHẤT ĐỐI TƯỢNG JSON (Không Markdown):
                 pass
         else:
             setup_opensource_env(workspace_dir, app_name, app_domain, db_info)
+
+    # Cả khi AI đã sửa, file cấu hình khác trong repo vẫn có thể còn localhost:3306 viết cứng
+    patch_repo_db_config(workspace_dir, app_name, db_info)
 
     detected_port = detect_app_port(workspace_dir, ai_port)
     write_log(app_name, f"   -> Cổng hoạt động của Backend: {detected_port}")
