@@ -1278,3 +1278,22 @@ def test_every_remediation_action_is_audited(monkeypatch):
     assert "kubectl get pods -A" in audit[1] and "→ lỗi" in audit[1]
     assert "trên shop-be → từ chối" in audit[2]
     assert "biến JWT_SECRET" in audit[3] and "s3cr3t" not in audit[3] and env["status"] == "success"
+
+
+def test_exec_pod_runs_under_timeout_wrapper(monkeypatch):
+    """TC14: lệnh exec_pod chạy dưới giới hạn thời gian ngay trong Pod, hết giờ thì báo lỗi và tiến trình bị dừng"""
+    calls = []
+    monkeypatch.setattr(hermes_agent_router, "write_log", lambda *a, **k: None)
+    monkeypatch.setattr(hermes_agent_router.subprocess, "check_output", lambda cmd, **k: "blog-be-7d9fbc6c5d-x2k4p")
+
+    def run(cmd, **k):
+        calls.append(cmd)
+        if "exec" in cmd and "sleep 999" in cmd:
+            return __import__("subprocess").CompletedProcess(cmd, 137, "", "__vibe_exec_timeout__\n")
+        return __import__("subprocess").CompletedProcess(cmd, 0, "", "")
+    monkeypatch.setattr(hermes_agent_router.subprocess, "run", run)
+    res = hermes_agent_router.execute_remediation_action(
+        "blog", RemediationAction(action_type="exec_pod", command="sleep 999", description="x"))
+    exec_cmd = calls[-1]
+    assert exec_cmd[-5:] == ["sh", "-c", hermes_agent_router.EXEC_POD_WRAPPER, "sh", "sleep 999"]
+    assert res["status"] == "error" and "tiến trình đã bị dừng" in res["message"]

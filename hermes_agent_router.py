@@ -33,6 +33,16 @@ ACTION_PRIORITY = {
     "rebuild": 6,            # Đi kèm với edit_file
 }
 
+EXEC_POD_TIMEOUT = 180
+# Chạy lệnh của exec_pod dưới `timeout` nếu image có lệnh này (coreutils/busybox); không có thì tự đặt hẹn giờ
+# bằng shell: hết giờ thì kill cả nhóm tiến trình của lệnh.
+EXEC_POD_WRAPPER = (
+    f'if command -v timeout >/dev/null 2>&1; then timeout -s KILL {EXEC_POD_TIMEOUT} sh -c "$1"; rc=$?; '
+    f'else set -m; sh -c "$1" & pid=$!; ( sleep {EXEC_POD_TIMEOUT}; kill -9 -$pid 2>/dev/null ) & w=$!; wait $pid; rc=$?; kill $w 2>/dev/null; fi; '
+    '[ $rc -eq 124 ] || [ $rc -eq 137 ] && echo __vibe_exec_timeout__ >&2; exit $rc'
+)
+
+
 class RemediationAction(BaseModel):
     action_type: str
     target: Optional[str] = None
@@ -666,10 +676,13 @@ def _execute_remediation_action(app_name: str, action: RemediationAction) -> Dic
                     "message": f"Pod '{pod_name}' đang bị crash hoặc chưa Ready, không thể mở kết nối Shell."
                 }
 
+            # Giới hạn thời gian ngay trong Pod: hết giờ thì tiến trình bị dừng, không chạy tiếp sau khi API đã báo timeout
             exec_res = subprocess.run(
-                ["kubectl", "exec", pod_name, "-n", K8S_NAMESPACE, "--", "sh", "-c", safe_command],
-                capture_output=True, text=True, timeout=180
+                ["kubectl", "exec", pod_name, "-n", K8S_NAMESPACE, "--", "sh", "-c", EXEC_POD_WRAPPER, "sh", safe_command],
+                capture_output=True, text=True, timeout=EXEC_POD_TIMEOUT + 15
             )
+            if exec_res.returncode in (124, 137) and "__vibe_exec_timeout__" in (exec_res.stderr or ""):
+                return {"status": "error", "message": f"Lệnh thực thi trên Pod bị quá thời gian chờ ({EXEC_POD_TIMEOUT}s), tiến trình đã bị dừng."}
 
             raw_out = (exec_res.stdout or "").strip()
             raw_err = (exec_res.stderr or "").strip()
@@ -689,7 +702,7 @@ def _execute_remediation_action(app_name: str, action: RemediationAction) -> Dic
             }
 
         except subprocess.TimeoutExpired:
-            return {"status": "error", "message": "Lệnh thực thi trên Pod bị quá thời gian chờ (Timeout 180s)."}
+            return {"status": "error", "message": f"Lệnh thực thi trên Pod bị quá thời gian chờ ({EXEC_POD_TIMEOUT}s)."}
         except Exception as e:
             return {"status": "error", "message": f"Lỗi thực thi lệnh Pod: {str(e)}"}
 
