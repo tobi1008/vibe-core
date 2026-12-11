@@ -100,12 +100,38 @@ def normalize(resources: Dict[str, Any]) -> Dict[str, Any]:
             "allow_database": bool(resources.get("allow_database", True)), "parts": parts}
 
 
-def per_container(limits: Dict[str, Any]) -> Dict[str, str]:
-    """CPU/RAM đã phân bổ cho CẢ app (frontend gửi), chia đều cho các workload của app (parts: web, backend,
-    frontend, database...). Tối thiểu 10m / 32Mi mỗi container"""
+# MySQL 8 đã tinh chỉnh vẫn bị OOMKilled dưới khoảng 110 MiB (đo trên VPS: chết ở 85 MiB, chạy ổn ở 128 MiB)
+DB_MIN_MEMORY_MI = int(os.getenv("DB_MIN_MEMORY_MI", "128"))
+
+
+def per_container(limits: Dict[str, Any], role: str = "app", has_db: bool = False) -> Dict[str, str]:
+    """CPU/RAM đã phân bổ cho CẢ app (frontend gửi), chia cho các workload của app (parts: web, backend,
+    frontend, database...). Tối thiểu 10m / 32Mi mỗi container. App có database thì container database được
+    ưu tiên tối thiểu DB_MIN_MEMORY_MI, các workload còn lại chia phần RAM còn lại, tổng không vượt gói"""
     parts = max(1, int(limits.get("parts", 1) or 1))
-    return {"cpu": f"{max(10, cpu_millis(limits['cpu']) // parts)}m",
-            "memory": f"{max(32, memory_mi(limits['memory']) // parts)}Mi"}
+    total = memory_mi(limits["memory"])
+    cpu = f"{max(10, cpu_millis(limits['cpu']) // parts)}m"
+    even = total // parts
+    if not has_db or parts < 2:
+        return {"cpu": cpu, "memory": f"{max(32, even)}Mi"}
+    db_mem = max(even, min(DB_MIN_MEMORY_MI, total - 32 * (parts - 1)))
+    if role == "db":
+        return {"cpu": cpu, "memory": f"{max(32, db_mem)}Mi"}
+    return {"cpu": cpu, "memory": f"{max(32, (total - db_mem) // (parts - 1))}Mi"}
+
+
+def is_db_workload(kind: str, name: str) -> bool:
+    return str(kind).lower() == "statefulset" and str(name or "").endswith("-db")
+
+
+def _db_exists(app_name: str) -> bool:
+    """Database của app luôn được apply trước web/backend, nên kiểm tra StatefulSet <app>-db là đủ"""
+    try:
+        res = subprocess.run(["kubectl", "get", "statefulset", f"{base_app_name(app_name)}-db", "-o", "name"],
+                             capture_output=True, text=True, timeout=20)
+    except Exception:
+        return False
+    return res.returncode == 0 and bool(res.stdout.strip())
 
 
 def requests_for(limits: Dict[str, Any]) -> Dict[str, str]:
@@ -171,8 +197,9 @@ def _existing_pvc_size(name: str) -> Optional[str]:
     return res.stdout.strip() or None
 
 
-def _apply_container_limits(containers: List[Dict[str, Any]], app_limits: Dict[str, Any]) -> None:
-    limits = per_container(app_limits)
+def _apply_container_limits(containers: List[Dict[str, Any]], app_limits: Dict[str, Any],
+                            role: str = "app", has_db: bool = False) -> None:
+    limits = per_container(app_limits, role, has_db)
     req = requests_for(limits)
     for c in containers or []:
         if not isinstance(c, dict):
@@ -183,6 +210,7 @@ def _apply_container_limits(containers: List[Dict[str, Any]], app_limits: Dict[s
 def enforce_docs(app_name: str, docs: List[Any], limits: Dict[str, Any]) -> bool:
     """Ghi đè resources trong các document YAML; trả về True nếu có thay đổi"""
     changed = False
+    has_db = None
     for doc in docs:
         if not isinstance(doc, dict):
             continue
@@ -190,8 +218,15 @@ def enforce_docs(app_name: str, docs: List[Any], limits: Dict[str, Any]) -> bool
         spec = doc.get("spec") or {}
         if kind in ("Deployment", "StatefulSet"):
             pod = ((spec.get("template") or {}).get("spec")) or {}
-            _apply_container_limits(pod.get("containers"), limits)
-            _apply_container_limits(pod.get("initContainers"), limits)
+            role = "db" if is_db_workload(kind, (doc.get("metadata") or {}).get("name")) else "app"
+            if role == "db":
+                app_has_db = True
+            else:
+                if has_db is None:
+                    has_db = _db_exists(app_name)
+                app_has_db = has_db
+            _apply_container_limits(pod.get("containers"), limits, role, app_has_db)
+            _apply_container_limits(pod.get("initContainers"), limits, role, app_has_db)
             changed = True
         elif kind == "PersistentVolumeClaim":
             name = (doc.get("metadata") or {}).get("name") or ""
@@ -245,7 +280,8 @@ def exceeds_limits(app_name: str, manifest_yaml: str) -> Optional[str]:
     limits = get_resources(app_name)
     if not limits:
         return None
-    limits = per_container(limits)
+    # Kiểm tra theo phần lớn nhất một container được nhận (container database của app có database)
+    limits = per_container(limits, "db", True)
     max_cpu, max_mem = cpu_millis(limits["cpu"]), memory_mi(limits["memory"])
     for doc in yaml.safe_load_all(manifest_yaml):
         if not isinstance(doc, dict) or doc.get("kind") not in ("Deployment", "StatefulSet"):
@@ -268,11 +304,12 @@ def apply_to_running(app_name: str, namespace: str, workloads: List[str]) -> Lis
     app_limits = get_resources(app_name)
     if not app_limits:
         return []
-    limits = per_container(app_limits)
-    req = requests_for(limits)
+    has_db = any(is_db_workload("statefulset", n) for n in workloads) or _db_exists(app_name)
     updated = []
     for kind in ("deployment", "statefulset"):
         for name in sorted(workloads):
+            limits = per_container(app_limits, "db" if is_db_workload(kind, name) else "app", has_db)
+            req = requests_for(limits)
             res = subprocess.run(
                 ["kubectl", "set", "resources", f"{kind}/{name}", "-n", namespace,
                  f"--limits=cpu={limits['cpu']},memory={limits['memory']}",

@@ -254,7 +254,7 @@ def db_container_memory_mi(app_name: str) -> int:
         import package_limits
         res = package_limits.get_resources(app_name)
         if res:
-            return package_limits.memory_mi(package_limits.per_container(res)["memory"])
+            return package_limits.memory_mi(package_limits.per_container(res, "db", True)["memory"])
         return package_limits.memory_mi(package_limits.DEFAULT_LIMIT_MEMORY)
     except Exception:
         return 1024

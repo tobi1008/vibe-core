@@ -165,3 +165,21 @@ def test_app_allocation_split_across_workloads(paths, no_kubectl):
     assert "vượt gói" in pl.exceeds_limits("shop", AI_MANIFEST.replace('cpu: "4", memory: 8Gi', "cpu: 400m, memory: 128Mi"))
     with pytest.raises(pl.LimitsError):
         pl.normalize({"cpu": "500m", "memory": "512Mi", "parts": 0})
+
+
+def test_database_container_gets_memory_floor(paths, no_kubectl):
+    # Gói Nhỏ fullstack: 256Mi chia 3 thành phần, MySQL cần tối thiểu 128Mi, web/backend chia phần còn lại
+    limits = {"cpu": "250m", "memory": "256Mi", "db_storage": "1Gi", "parts": 3}
+    assert pl.per_container(limits, "db", True)["memory"] == "128Mi"
+    assert pl.per_container(limits, "app", True)["memory"] == "64Mi"
+    assert pl.per_container(limits)["memory"] == "85Mi"
+    # Gói lớn: chia đều vẫn hơn mức sàn thì giữ chia đều
+    big = {"cpu": "1000m", "memory": "1024Mi", "db_storage": "1Gi", "parts": 2}
+    assert pl.per_container(big, "db", True)["memory"] == pl.per_container(big, "app", True)["memory"] == "512Mi"
+
+
+def test_enforce_uses_db_floor_for_db_statefulset(paths, no_kubectl):
+    pl.save_resources("shop", {"cpu": "250m", "memory": "256Mi", "db_storage": "1Gi", "parts": 2})
+    db = "apiVersion: apps/v1\nkind: StatefulSet\nmetadata: {name: shop-db}\nspec:\n  template:\n    spec:\n      containers:\n      - {name: db, image: mysql:8.0}\n"
+    docs = list(yaml.safe_load_all(pl.enforce_text("shop", db)))
+    assert docs[0]["spec"]["template"]["spec"]["containers"][0]["resources"]["limits"]["memory"] == "128Mi"
