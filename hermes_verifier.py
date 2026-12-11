@@ -16,6 +16,7 @@ import os
 import re
 import subprocess
 import time
+from datetime import datetime, timezone
 from typing import Any, Callable, Dict, List, Optional
 
 import app_scope
@@ -31,7 +32,12 @@ ROLLOUT_TIMEOUT = int(os.getenv("VERIFY_ROLLOUT_TIMEOUT", "600"))
 ROLLOUT_POLL_SECONDS = 15
 # Pod không có readinessProbe được coi là Ready ngay khi container vừa chạy, kể cả khi vài giây sau
 # lệnh start lỗi (vd "npx: command not found"). Theo dõi thêm một lúc rồi mới kết luận ổn định.
-STABILITY_SECONDS = int(os.getenv("VERIFY_STABILITY_SECONDS", "20"))
+# Pod phải chạy liên tục STABILITY_SECONDS không crash mới được coi là ổn định. App crash chậm
+# (nạp dữ liệu lớn, chờ DB) có thể chết sau 30-40s khi máy chủ tải cao, nên 20s cố định là không đủ.
+# App crash rồi tự hồi phục (chờ MySQL khởi tạo) được theo dõi tới STABILITY_MAX_SECONDS.
+STABILITY_SECONDS = int(os.getenv("VERIFY_STABILITY_SECONDS", "45"))
+STABILITY_MAX_SECONDS = int(os.getenv("VERIFY_STABILITY_MAX_SECONDS", "180"))
+STABILITY_POLL_SECONDS = 5
 HERMES_VERIFY_ENABLED = os.getenv("HERMES_VERIFY", "1") != "0"
 HERMES_VERIFY_TIMEOUT = int(os.getenv("HERMES_VERIFY_TIMEOUT", "45"))
 HERMES_VERIFY_MAX_MODELS = 3
@@ -169,28 +175,71 @@ def _live_pods(info: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 def wait_for_stability(workload: str) -> set:
     """
-    Sau khi rollout báo thành công, chờ STABILITY_SECONDS rồi kiểm tra lại:
-    container bị restart, crash hoặc số Pod Ready tụt xuống => không ổn định.
+    Sau khi rollout báo thành công, theo dõi Pod mỗi STABILITY_POLL_SECONDS giây.
+    Ổn định = mọi container Running, Ready và giữ nguyên số lần restart liên tục STABILITY_SECONDS.
+    Crash thì đếm lại từ đầu; quá STABILITY_MAX_SECONDS mà chưa ổn định => trả về lý do.
+    Thời gian tính bằng tổng số giây đã chờ để test thay được _sleep.
     """
     if STABILITY_SECONDS <= 0:
         return set()
     before = collect_workload(workload, with_logs=False)
     baseline = {(p["name"], c["name"]): c["restarts"] for p in _live_pods(before) for c in p["containers"]}
-    _sleep(STABILITY_SECONDS)
+    if not _crashing(before) and _min_uptime(before) >= STABILITY_SECONDS:
+        return set()  # Pod đã chạy liên tục đủ lâu (vd. workload kiểm tra sau trong cùng app)
+    last_restarts = dict(baseline)
+    waited = 0
+    healthy_for = 0
+    restarted = False
+    while True:
+        poll = min(STABILITY_POLL_SECONDS, STABILITY_SECONDS)
+        _sleep(poll)
+        waited += poll
 
-    after = collect_workload(workload, with_logs=False)
-    if not after["found"]:
-        return {"NotFound"}
-    reasons = set()
-    for p in _live_pods(after):
+        after = collect_workload(workload, with_logs=False)
+        if not after["found"]:
+            return {"NotFound"}
+        reasons = set()
+        restarted_now = False
+        for p in _live_pods(after):
+            for c in p["containers"]:
+                key = (p["name"], c["name"])
+                if c.get("state") in ("waiting", "terminated") and c.get("reason") in APP_CRASH_REASONS | FAIL_FAST_REASONS:
+                    reasons.add(c["reason"])
+                if c["restarts"] > last_restarts.get(key, baseline.get(key, 0)):
+                    restarted_now = True
+                last_restarts[key] = c["restarts"]
+        if after["ready_replicas"] < (after["replicas"] or 1):
+            reasons.add("NotReady")
+        restarted = restarted or restarted_now
+
+        if reasons or restarted_now:
+            healthy_for = 0
+        else:
+            healthy_for += poll
+            if max(healthy_for, _min_uptime(after)) >= STABILITY_SECONDS:
+                return set()
+        if waited >= STABILITY_MAX_SECONDS:
+            return reasons | ({"Restarted"} if restarted else set()) or {"NotStable"}
+
+
+def _crashing(info: Dict[str, Any]) -> bool:
+    if not info.get("found") or info.get("ready_replicas", 0) < (info.get("replicas") or 1):
+        return True
+    return any(c.get("state") != "running" or not c.get("ready") for p in _live_pods(info) for c in p["containers"])
+
+
+def _min_uptime(info: Dict[str, Any]) -> float:
+    """Số giây ngắn nhất mà các container đã chạy liên tục, 0 nếu thiếu startedAt"""
+    uptimes = []
+    now = datetime.now(timezone.utc)
+    for p in _live_pods(info):
         for c in p["containers"]:
-            if c.get("state") in ("waiting", "terminated") and c.get("reason") in APP_CRASH_REASONS | FAIL_FAST_REASONS:
-                reasons.add(c["reason"])
-            if c["restarts"] > baseline.get((p["name"], c["name"]), 0):
-                reasons.add("Restarted")
-    if after["ready_replicas"] < (after["replicas"] or 1):
-        reasons.add("NotReady")
-    return reasons
+            try:
+                started = datetime.fromisoformat(c["started_at"].replace("Z", "+00:00"))
+            except (KeyError, AttributeError, ValueError):
+                return 0
+            uptimes.append(max(0.0, (now - started).total_seconds()))
+    return min(uptimes) if uptimes else 0
 
 
 def _sleep(seconds: float) -> None:
@@ -217,6 +266,9 @@ def _container_states(pod: Dict[str, Any]) -> List[Dict[str, Any]]:
             entry["exit_code"] = state["terminated"].get("exitCode")
         else:
             entry["state"] = "running"
+            started_at = (state.get("running") or {}).get("startedAt")
+            if started_at:
+                entry["started_at"] = started_at
         if last:
             entry["last_terminated"] = {"reason": last.get("reason"), "exit_code": last.get("exitCode")}
         states.append(entry)

@@ -249,3 +249,60 @@ def test_no_old_version_note_when_nothing_is_running(paths, kube):
 def test_healthy_deploy_has_no_old_version_note(paths, kube):
     report = hermes_verifier.verify_deployment("shop", ["deployment/shop"])
     assert report["note"] is None
+
+
+def _poll_script(kube, app, timeline):
+    """timeline[i] = danh sách Pod sau lần chờ thứ i; hết timeline thì giữ trạng thái cuối"""
+    calls = {"n": 0}
+
+    def fake_sleep(seconds):
+        i = min(calls["n"], len(timeline) - 1)
+        calls["n"] += 1
+        pods = timeline[i]
+        kube.pods = {f"app={app}": pods}
+        ready = all(c["ready"] for p in pods for c in p["status"]["containerStatuses"])
+        kube.workloads = {f"deployment/{app}": {
+            "spec": {"replicas": 1, "selector": {"matchLabels": {"app": app}}},
+            "status": {"readyReplicas": 1 if ready else 0}}}
+    return fake_sleep, calls
+
+
+def test_pod_that_crashes_after_30s_is_not_healthy(paths, kube, monkeypatch):
+    # Tình huống thực tế (bug-oom): Node nạp 640 MiB, máy chủ tải cao nên ~40s sau khi Ready mới bị OOMKilled
+    kube.pods = {"app=oom": [pod("oom-1", ready=True)]}
+    healthy = [pod("oom-1", ready=True)]
+    crashed = [pod("oom-1", "CrashLoopBackOff", restarts=1, last_reason="OOMKilled")]
+    fake_sleep, _ = _poll_script(kube, "oom", [healthy] * 7 + [crashed])
+    monkeypatch.setattr(hermes_verifier, "_sleep", fake_sleep)
+
+    ok = hermes_verifier.finalize_pipeline("oom", ["deployment/oom"], success_lines=["=== [HOÀN TẤT] ok ==="])
+    assert not ok
+    assert log_lines(paths, "oom")[-1] == "ERROR"
+    assert "không ổn định" in hermes_verifier.load_report("oom")["workloads"][0]["rollout"]
+
+
+def test_pod_that_recovers_after_restarts_is_healthy(paths, kube, monkeypatch):
+    # Tình huống thực tế (sample-api): backend crash vài lần trong lúc MySQL khởi tạo lần đầu rồi chạy ổn định
+    kube.pods = {"app=api": [pod("api-1", ready=True)]}
+    timeline = [[pod("api-1", "CrashLoopBackOff", restarts=n)] for n in (1, 2, 3)] + [[pod("api-1", ready=True, restarts=3)]]
+    fake_sleep, calls = _poll_script(kube, "api", timeline)
+    monkeypatch.setattr(hermes_verifier, "_sleep", fake_sleep)
+
+    assert hermes_verifier.finalize_pipeline("api", ["deployment/api"])
+    assert log_lines(paths, "api")[-1] == "DONE"
+    # 3 lần crash + 9 lần x 5s chạy liên tục mới đủ 45s
+    assert calls["n"] == 3 + hermes_verifier.STABILITY_SECONDS // hermes_verifier.STABILITY_POLL_SECONDS
+
+
+def test_pod_running_long_enough_needs_no_extra_wait(paths, kube, monkeypatch):
+    # Workload kiểm tra sau trong app fullstack: Pod đã chạy đủ lâu trong lúc chờ workload trước
+    p = pod("db-0", ready=True)
+    p["status"]["containerStatuses"][0]["state"] = {"running": {"startedAt": "2020-01-01T00:00:00Z"}}
+    kube.pods = {"app=db": [p]}
+    kube.workloads = {"deployment/db": {"spec": {"replicas": 1, "selector": {"matchLabels": {"app": "db"}}},
+                                        "status": {"readyReplicas": 1}}}
+
+    def no_sleep(seconds):
+        raise AssertionError("không được chờ thêm")
+    monkeypatch.setattr(hermes_verifier, "_sleep", no_sleep)
+    assert hermes_verifier.wait_for_stability("deployment/db") == set()
