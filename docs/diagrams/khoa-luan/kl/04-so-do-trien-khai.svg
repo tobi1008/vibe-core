@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="850" viewBox="0 50 1720 850"><defs><marker id="a333333" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#333333"/></marker><marker id="s333333" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#333333"/></marker><marker id="ab85450" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#b85450"/></marker><marker id="sb85450" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#b85450"/></marker><marker id="a3b6fb6" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#3b6fb6"/></marker><marker id="s3b6fb6" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#3b6fb6"/></marker><marker id="a82b366" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#82b366"/></marker><marker id="s82b366" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#82b366"/></marker><marker id="ad79b00" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#d79b00"/></marker><marker id="sd79b00" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#d79b00"/></marker><marker id="a777777" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#777777"/></marker><marker id="s777777" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#777777"/></marker><marker id="tri" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#333"/></marker><marker id="open" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#333" stroke-width="1.3"/></marker></defs><rect width="1720" height="900" fill="#ffffff"/>
+<path d="M40,104 L54,90 L304,90 L304,206 L290,220 L290,104 Z" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
+<line x1="290" y1="104" x2="304" y2="90" stroke="#666666" stroke-width="1.5"/>
+<rect x="40" y="104" width="250" height="116" fill="#fafafa" stroke="#666666" stroke-width="1.5"/>
+<text x="165.0" y="124" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555" text-anchor="middle" font-style="italic">«device»</text>
+<text x="165.0" y="144" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#111" text-anchor="middle" font-weight="bold">Máy người dùng</text>
+<rect x="60" y="165" width="210" height="40" rx="7" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<text x="165.0" y="189.725" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle">Trình duyệt web</text>
+<path d="M40,314 L54,300 L304,300 L304,456 L290,470 L290,314 Z" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
+<line x1="290" y1="314" x2="304" y2="300" stroke="#6c8ebf" stroke-width="1.5"/>
+<rect x="40" y="314" width="250" height="156" fill="#f4f8fe" stroke="#6c8ebf" stroke-width="1.5"/>
+<text x="165.0" y="334" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555" text-anchor="middle" font-style="italic">«cloud»</text>
+<text x="165.0" y="354" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#111" text-anchor="middle" font-weight="bold">Vercel</text>
+<rect x="58" y="375" width="214" height="76" rx="3" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/>
+<rect x="248" y="383" width="14" height="18" fill="#fff" stroke="#6c8ebf"/><rect x="244" y="386" width="8" height="4" fill="#fff" stroke="#6c8ebf"/><rect x="244" y="394" width="8" height="4" fill="#fff" stroke="#6c8ebf"/>
+<text x="157.0" y="400.175" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#666" text-anchor="middle" font-style="italic">«artifact»</text>
+<text x="157.0" y="417.725" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">Vibe Hosting FE</text>
+<text x="157.0" y="435.27500000000003" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle">Next.js 16</text>
+<path d="M40,554 L54,540 L304,540 L304,676 L290,690 L290,554 Z" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
+<line x1="290" y1="554" x2="304" y2="540" stroke="#6c8ebf" stroke-width="1.5"/>
+<rect x="40" y="554" width="250" height="136" fill="#f4f8fe" stroke="#6c8ebf" stroke-width="1.5"/>
+<text x="165.0" y="574" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555" text-anchor="middle" font-style="italic">«cloud»</text>
+<text x="165.0" y="594" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#111" text-anchor="middle" font-weight="bold">Neon</text>
+<path d="M80,620 A85.0,10 0 0 1 250,620 L250,664 A85.0,10 0 0 1 80,664 Z" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
+<path d="M80,620 A85.0,10 0 0 0 250,620" fill="none" stroke="#d6b656" stroke-width="1.5"/>
+<text x="165.0" y="642.95" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">PostgreSQL</text>
+<text x="165.0" y="660.5" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle">Prisma schema</text>
+<polyline points="165,220 165,300" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#a333333)"/>
+<text x="177" y="265" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#444" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">HTTPS</text>
+<polyline points="165,470 165,540" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#a333333)"/>
+<text x="177" y="510" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#444" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">TLS · Prisma</text>
+<path d="M380,104 L394,90 L994,90 L994,716 L980,730 L980,104 Z" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.5"/>
+<line x1="980" y1="104" x2="994" y2="90" stroke="#9673a6" stroke-width="1.5"/>
+<rect x="380" y="104" width="600" height="626" fill="#f9f5fb" stroke="#9673a6" stroke-width="1.5"/>
+<text x="680.0" y="124" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555" text-anchor="middle" font-style="italic">«node»</text>
+<text x="680.0" y="144" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#111" text-anchor="middle" font-weight="bold">Nút quản lý (VPS Ubuntu)</text>
+<rect x="400" y="160" width="560" height="200" rx="4" fill="#ffffff" stroke="#9673a6" stroke-dasharray="5,4"/>
+<text x="680" y="180" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#666" text-anchor="middle" font-style="italic">«execution environment» systemd · Python venv</text>
+<rect x="420" y="195" width="250" height="70" rx="3" fill="#ffffff" stroke="#9673a6" stroke-width="1.5"/>
+<rect x="646" y="203" width="14" height="18" fill="#fff" stroke="#9673a6"/><rect x="642" y="206" width="8" height="4" fill="#fff" stroke="#9673a6"/><rect x="642" y="214" width="8" height="4" fill="#fff" stroke="#9673a6"/>
+<text x="537.0" y="217.17499999999998" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#666" text-anchor="middle" font-style="italic">«artifact»</text>
+<text x="537.0" y="234.725" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">Vibe Core API</text>
+<text x="537.0" y="252.27499999999998" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle">vibe-api.service · :8080</text>
+<rect x="690" y="195" width="250" height="70" rx="3" fill="#ffffff" stroke="#d79b00" stroke-width="1.5"/>
+<rect x="916" y="203" width="14" height="18" fill="#fff" stroke="#d79b00"/><rect x="912" y="206" width="8" height="4" fill="#fff" stroke="#d79b00"/><rect x="912" y="214" width="8" height="4" fill="#fff" stroke="#d79b00"/>
+<text x="807.0" y="217.17499999999998" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#666" text-anchor="middle" font-style="italic">«artifact»</text>
+<text x="807.0" y="234.725" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">Hermes Agent</text>
+<text x="807.0" y="252.27499999999998" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle">Butler · Verifier · Monitor</text>
+<rect x="420" y="285" width="520" height="58" rx="7" fill="#ffffff" stroke="#9673a6" stroke-width="1.5"/>
+<text x="680.0" y="310.1" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">/opt/vibe-hosting</text>
+<text x="680.0" y="327.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">apps_config.json · workspace · logs · báo cáo Hermes</text>
+<rect x="400" y="385" width="270" height="70" rx="3" fill="#ffffff" stroke="#9673a6" stroke-width="1.5"/>
+<rect x="646" y="393" width="14" height="18" fill="#fff" stroke="#9673a6"/><rect x="642" y="396" width="8" height="4" fill="#fff" stroke="#9673a6"/><rect x="642" y="404" width="8" height="4" fill="#fff" stroke="#9673a6"/>
+<text x="527.0" y="407.175" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#666" text-anchor="middle" font-style="italic">«execution env»</text>
+<text x="527.0" y="424.725" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">Docker Engine + Nixpacks</text>
+<text x="527.0" y="442.27500000000003" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle">build image</text>
+<rect x="690" y="385" width="270" height="70" rx="3" fill="#ffffff" stroke="#d79b00" stroke-width="1.5"/>
+<rect x="936" y="393" width="14" height="18" fill="#fff" stroke="#d79b00"/><rect x="932" y="396" width="8" height="4" fill="#fff" stroke="#d79b00"/><rect x="932" y="404" width="8" height="4" fill="#fff" stroke="#d79b00"/>
+<text x="817.0" y="407.175" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#666" text-anchor="middle" font-style="italic">«execution env»</text>
+<text x="817.0" y="424.725" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">Hermes LLM (hermes-proxy)</text>
+<text x="817.0" y="442.27500000000003" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle">bộ não · 127.0.0.1:8645</text>
+<rect x="400" y="475" width="560" height="110" rx="4" fill="#fffaf1" stroke="#d79b00" stroke-dasharray="5,4"/>
+<text x="680" y="495" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#8a5a00" text-anchor="middle" font-style="italic">«sandbox» user vibe-ai (không token, KUBECONFIG=/dev/null)</text>
+<rect x="420" y="505" width="250" height="66" rx="3" fill="#ffffff" stroke="#d79b00" stroke-width="1.5"/>
+<rect x="646" y="513" width="14" height="18" fill="#fff" stroke="#d79b00"/><rect x="642" y="516" width="8" height="4" fill="#fff" stroke="#d79b00"/><rect x="642" y="524" width="8" height="4" fill="#fff" stroke="#d79b00"/>
+<text x="537.0" y="533.95" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#666" text-anchor="middle" font-style="italic">«artifact»</text>
+<text x="537.0" y="551.5" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">Antigravity CLI (agy)</text>
+<rect x="690" y="505" width="250" height="66" rx="3" fill="#ffffff" stroke="#d79b00" stroke-width="1.5"/>
+<rect x="916" y="513" width="14" height="18" fill="#fff" stroke="#d79b00"/><rect x="912" y="516" width="8" height="4" fill="#fff" stroke="#d79b00"/><rect x="912" y="524" width="8" height="4" fill="#fff" stroke="#d79b00"/>
+<text x="807.0" y="533.95" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#666" text-anchor="middle" font-style="italic">«artifact»</text>
+<text x="807.0" y="551.5" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">Claude Code CLI</text>
+<rect x="400" y="605" width="270" height="70" rx="3" fill="#ffffff" stroke="#9673a6" stroke-width="1.5"/>
+<rect x="646" y="613" width="14" height="18" fill="#fff" stroke="#9673a6"/><rect x="642" y="616" width="8" height="4" fill="#fff" stroke="#9673a6"/><rect x="642" y="624" width="8" height="4" fill="#fff" stroke="#9673a6"/>
+<text x="527.0" y="627.1750000000001" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#666" text-anchor="middle" font-style="italic">«artifact»</text>
+<text x="527.0" y="644.725" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">kubectl</text>
+<text x="527.0" y="662.2750000000001" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle">~/.kube/config (chỉ root đọc)</text>
+<rect x="690" y="605" width="270" height="70" rx="3" fill="#ffffff" stroke="#9673a6" stroke-width="1.5"/>
+<rect x="936" y="613" width="14" height="18" fill="#fff" stroke="#9673a6"/><rect x="932" y="616" width="8" height="4" fill="#fff" stroke="#9673a6"/><rect x="932" y="624" width="8" height="4" fill="#fff" stroke="#9673a6"/>
+<text x="817.0" y="627.1750000000001" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#666" text-anchor="middle" font-style="italic">«script»</text>
+<text x="817.0" y="644.725" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">update.sh</text>
+<text x="817.0" y="662.2750000000001" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle">GitHub Actions SSH → restart</text>
+<path d="M1080,104 L1094,90 L1694,90 L1694,716 L1680,730 L1680,104 Z" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+<line x1="1680" y1="104" x2="1694" y2="90" stroke="#82b366" stroke-width="1.5"/>
+<rect x="1080" y="104" width="600" height="626" fill="#f5faf4" stroke="#82b366" stroke-width="1.5"/>
+<text x="1380.0" y="124" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555" text-anchor="middle" font-style="italic">«node»</text>
+<text x="1380.0" y="144" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#111" text-anchor="middle" font-weight="bold">Nút tính toán (VPS Ubuntu)</text>
+<rect x="1100" y="160" width="560" height="550" rx="4" fill="#ffffff" stroke="#82b366" stroke-dasharray="5,4"/>
+<text x="1380" y="180" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#666" text-anchor="middle" font-style="italic">«execution environment» K3s single-node · UFW chỉ mở 6443 cho nút quản lý</text>
+<rect x="1120" y="195" width="250" height="66" rx="3" fill="#ffffff" stroke="#82b366" stroke-width="1.5"/>
+<rect x="1346" y="203" width="14" height="18" fill="#fff" stroke="#82b366"/><rect x="1342" y="206" width="8" height="4" fill="#fff" stroke="#82b366"/><rect x="1342" y="214" width="8" height="4" fill="#fff" stroke="#82b366"/>
+<text x="1237.0" y="215.17499999999998" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#666" text-anchor="middle" font-style="italic">«component»</text>
+<text x="1237.0" y="232.725" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">K3s API Server</text>
+<text x="1237.0" y="250.27499999999998" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle">:6443</text>
+<rect x="1390" y="195" width="250" height="66" rx="3" fill="#ffffff" stroke="#82b366" stroke-width="1.5"/>
+<rect x="1616" y="203" width="14" height="18" fill="#fff" stroke="#82b366"/><rect x="1612" y="206" width="8" height="4" fill="#fff" stroke="#82b366"/><rect x="1612" y="214" width="8" height="4" fill="#fff" stroke="#82b366"/>
+<text x="1507.0" y="215.17499999999998" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#666" text-anchor="middle" font-style="italic">«component»</text>
+<text x="1507.0" y="232.725" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">Traefik Ingress</text>
+<text x="1507.0" y="250.27499999999998" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle">:80 / :443</text>
+<rect x="1120" y="280" width="250" height="66" rx="3" fill="#ffffff" stroke="#82b366" stroke-width="1.5"/>
+<rect x="1346" y="288" width="14" height="18" fill="#fff" stroke="#82b366"/><rect x="1342" y="291" width="8" height="4" fill="#fff" stroke="#82b366"/><rect x="1342" y="299" width="8" height="4" fill="#fff" stroke="#82b366"/>
+<text x="1237.0" y="300.175" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#666" text-anchor="middle" font-style="italic">«component»</text>
+<text x="1237.0" y="317.725" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">cert-manager</text>
+<text x="1237.0" y="335.27500000000003" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle">ClusterIssuer letsencrypt-prod</text>
+<rect x="1390" y="280" width="250" height="66" rx="3" fill="#ffffff" stroke="#82b366" stroke-width="1.5"/>
+<rect x="1616" y="288" width="14" height="18" fill="#fff" stroke="#82b366"/><rect x="1612" y="291" width="8" height="4" fill="#fff" stroke="#82b366"/><rect x="1612" y="299" width="8" height="4" fill="#fff" stroke="#82b366"/>
+<text x="1507.0" y="300.175" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#666" text-anchor="middle" font-style="italic">«component»</text>
+<text x="1507.0" y="317.725" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">LimitRange</text>
+<text x="1507.0" y="335.27500000000003" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle">NetworkPolicy theo app</text>
+<rect x="1120" y="370" width="520" height="320" rx="6" fill="#f5faf4" stroke="#82b366"/>
+<text x="1380" y="392" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3d6b2c" text-anchor="middle" font-weight="bold">namespace default · mỗi ứng dụng</text>
+<rect x="1140" y="410" width="230" height="70" rx="3" fill="#ffffff" stroke="#82b366" stroke-width="1.5"/>
+<rect x="1346" y="418" width="14" height="18" fill="#fff" stroke="#82b366"/><rect x="1342" y="421" width="8" height="4" fill="#fff" stroke="#82b366"/><rect x="1342" y="429" width="8" height="4" fill="#fff" stroke="#82b366"/>
+<text x="1247.0" y="432.175" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#666" text-anchor="middle" font-style="italic">«pod»</text>
+<text x="1247.0" y="449.725" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">Pod &lt;app&gt;</text>
+<text x="1247.0" y="467.27500000000003" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle">Deployment · image app</text>
+<rect x="1390" y="410" width="230" height="70" rx="3" fill="#ffffff" stroke="#82b366" stroke-width="1.5"/>
+<rect x="1596" y="418" width="14" height="18" fill="#fff" stroke="#82b366"/><rect x="1592" y="421" width="8" height="4" fill="#fff" stroke="#82b366"/><rect x="1592" y="429" width="8" height="4" fill="#fff" stroke="#82b366"/>
+<text x="1497.0" y="432.175" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#666" text-anchor="middle" font-style="italic">«service»</text>
+<text x="1497.0" y="449.725" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">Service &lt;app&gt;</text>
+<text x="1497.0" y="467.27500000000003" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle">ClusterIP</text>
+<rect x="1140" y="500" width="230" height="70" rx="3" fill="#ffffff" stroke="#82b366" stroke-width="1.5"/>
+<rect x="1346" y="508" width="14" height="18" fill="#fff" stroke="#82b366"/><rect x="1342" y="511" width="8" height="4" fill="#fff" stroke="#82b366"/><rect x="1342" y="519" width="8" height="4" fill="#fff" stroke="#82b366"/>
+<text x="1247.0" y="522.1750000000001" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#666" text-anchor="middle" font-style="italic">«ingress»</text>
+<text x="1247.0" y="539.725" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">Ingress &lt;app&gt;</text>
+<text x="1247.0" y="557.2750000000001" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle">TLS &lt;app&gt;-tls</text>
+<rect x="1390" y="500" width="230" height="70" rx="3" fill="#ffffff" stroke="#82b366" stroke-width="1.5"/>
+<rect x="1596" y="508" width="14" height="18" fill="#fff" stroke="#82b366"/><rect x="1592" y="511" width="8" height="4" fill="#fff" stroke="#82b366"/><rect x="1592" y="519" width="8" height="4" fill="#fff" stroke="#82b366"/>
+<text x="1497.0" y="522.1750000000001" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#666" text-anchor="middle" font-style="italic">«pod»</text>
+<text x="1497.0" y="539.725" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">Pod &lt;app&gt;-db</text>
+<text x="1497.0" y="557.2750000000001" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle">StatefulSet</text>
+<path d="M1420,600 A85.0,10 0 0 1 1590,600 L1590,650 A85.0,10 0 0 1 1420,650 Z" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+<path d="M1420,600 A85.0,10 0 0 0 1590,600" fill="none" stroke="#82b366" stroke-width="1.5"/>
+<text x="1505.0" y="625.95" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">PVC</text>
+<text x="1505.0" y="643.5" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle">local-path</text>
+<rect x="1140" y="590" width="230" height="70" rx="3" fill="#ffffff" stroke="#82b366" stroke-width="1.5"/>
+<rect x="1346" y="598" width="14" height="18" fill="#fff" stroke="#82b366"/><rect x="1342" y="601" width="8" height="4" fill="#fff" stroke="#82b366"/><rect x="1342" y="609" width="8" height="4" fill="#fff" stroke="#82b366"/>
+<text x="1247.0" y="612.1750000000001" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#666" text-anchor="middle" font-style="italic">«config»</text>
+<text x="1247.0" y="629.725" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle" font-weight="bold">Secret / ConfigMap</text>
+<text x="1247.0" y="647.2750000000001" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#111" text-anchor="middle">regcred · env DB</text>
+<ellipse cx="240" cy="820" rx="100" ry="30" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
+<text x="240" y="825.25" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#111" text-anchor="middle" font-weight="bold">GitHub</text>
+<ellipse cx="560" cy="820" rx="100" ry="30" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
+<text x="560" y="825.25" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#111" text-anchor="middle" font-weight="bold">Telegram API</text>
+<ellipse cx="880" cy="820" rx="120" ry="30" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
+<text x="880" y="825.25" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#111" text-anchor="middle" font-weight="bold">LLM bên ngoài</text>
+<ellipse cx="1200" cy="820" rx="110" ry="30" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
+<text x="1200" y="825.25" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#111" text-anchor="middle" font-weight="bold">Docker Hub</text>
+<ellipse cx="1520" cy="820" rx="120" ry="30" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
+<text x="1520" y="825.25" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#111" text-anchor="middle" font-weight="bold">Let&#x27;s Encrypt</text>
+<polyline points="290,413 380,413" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#a333333)"/>
+<text x="335" y="388" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#444" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">HTTPS REST</text>
+<text x="335" y="403" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#444" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">X-API-Key</text>
+<polyline points="985,230 1080,230" fill="none" stroke="#b85450" stroke-width="1.5" marker-end="url(#ab85450)"/>
+<text x="1032" y="205" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#b85450" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">kubectl</text>
+<text x="1032" y="220" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#b85450" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">HTTPS :6443</text>
+<polyline points="290,155 335,155 335,70 1530,70 1530,90" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#a333333)"/>
+<text x="930" y="63" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#444" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">HTTPS tới tên miền ứng dụng (Traefik)</text>
+<polyline points="240,790 240,760 500,760 500,730" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#a333333)" marker-start="url(#s333333)"/>
+<text x="370" y="752" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#444" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">webhook · git</text>
+<polyline points="560,790 560,730" fill="none" stroke="#3b6fb6" stroke-width="1.5" marker-end="url(#a3b6fb6)" marker-start="url(#s3b6fb6)"/>
+<text x="572" y="765" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#3b6fb6" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">long polling</text>
+<polyline points="880,790 880,730" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#a333333)" marker-start="url(#s333333)"/>
+<text x="868" y="765" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#444" text-anchor="end" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">HTTPS</text>
+<polyline points="965,730 965,765 1150,765 1150,790" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#a333333)"/>
+<text x="1058" y="757" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#444" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">docker push</text>
+<polyline points="1250,790 1250,730" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#a333333)"/>
+<text x="1262" y="765" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#444" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">pull image</text>
+<polyline points="1520,790 1520,730" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#a333333)" marker-start="url(#s333333)"/>
+<text x="1532" y="765" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#444" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">ACME</text></svg>

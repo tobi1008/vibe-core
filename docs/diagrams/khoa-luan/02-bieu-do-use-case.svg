@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1010" viewBox="0 0 1500 1010"><defs><marker id="a333333" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#333333"/></marker><marker id="s333333" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#333333"/></marker><marker id="ab85450" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#b85450"/></marker><marker id="sb85450" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#b85450"/></marker><marker id="a3b6fb6" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#3b6fb6"/></marker><marker id="s3b6fb6" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#3b6fb6"/></marker><marker id="a82b366" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#82b366"/></marker><marker id="s82b366" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#82b366"/></marker><marker id="ad79b00" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#d79b00"/></marker><marker id="sd79b00" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#d79b00"/></marker><marker id="a777777" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#777777"/></marker><marker id="s777777" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#777777"/></marker><marker id="tri" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#333"/></marker><marker id="open" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#333" stroke-width="1.3"/></marker></defs><rect width="1500" height="1010" fill="#ffffff"/><text x="750.0" y="34" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#111" text-anchor="middle" font-weight="bold">BIỂU ĐỒ USE CASE TỔNG QUÁT CỦA VIBE HOSTING</text>
+<rect x="270" y="70" width="960" height="910" rx="12" fill="#fbfbfb" stroke="#555" stroke-width="1.6"/>
+<text x="750" y="98" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#111" text-anchor="middle" font-weight="bold">Hệ thống Vibe Hosting</text>
+<ellipse cx="470" cy="150" rx="150" ry="27" fill="#eaf2fc" stroke="#6c8ebf" stroke-width="1.5"/>
+<text x="470" y="154.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">Đăng nhập, liên kết GitHub</text>
+<ellipse cx="470" cy="235" rx="150" ry="27" fill="#f3ecf6" stroke="#9673a6" stroke-width="1.5"/>
+<text x="470" y="239.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">Tạo dự án và triển khai</text>
+<ellipse cx="470" cy="320" rx="150" ry="27" fill="#f3ecf6" stroke="#9673a6" stroke-width="1.5"/>
+<text x="470" y="324.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">Theo dõi log triển khai</text>
+<ellipse cx="470" cy="405" rx="150" ry="27" fill="#f3ecf6" stroke="#9673a6" stroke-width="1.5"/>
+<text x="470" y="409.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">Bật / tắt CI/CD tự động</text>
+<ellipse cx="470" cy="490" rx="150" ry="27" fill="#f3ecf6" stroke="#9673a6" stroke-width="1.5"/>
+<text x="470" y="494.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">Xem lịch sử, rollback</text>
+<ellipse cx="470" cy="575" rx="150" ry="27" fill="#f3ecf6" stroke="#9673a6" stroke-width="1.5"/>
+<text x="470" y="579.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">Sửa mã trực tuyến</text>
+<ellipse cx="470" cy="660" rx="150" ry="27" fill="#fff3e0" stroke="#d79b00" stroke-width="1.5"/>
+<text x="470" y="664.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">AI Debug: chẩn đoán, sửa lỗi</text>
+<ellipse cx="470" cy="745" rx="150" ry="27" fill="#fff3e0" stroke="#d79b00" stroke-width="1.5"/>
+<text x="470" y="749.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">Xem báo cáo Hermes Check</text>
+<ellipse cx="470" cy="830" rx="150" ry="27" fill="#fff3e0" stroke="#d79b00" stroke-width="1.5"/>
+<text x="470" y="834.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">Chat Hermes qua Telegram</text>
+<ellipse cx="470" cy="915" rx="150" ry="27" fill="#f3ecf6" stroke="#9673a6" stroke-width="1.5"/>
+<text x="470" y="919.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">Xóa ứng dụng</text>
+<ellipse cx="860" cy="175" rx="140" ry="27" fill="#f3ecf6" stroke="#9673a6" stroke-width="1.5"/>
+<text x="860" y="179.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">Triển khai kèm database</text>
+<ellipse cx="860" cy="245" rx="140" ry="27" fill="#f3ecf6" stroke="#9673a6" stroke-width="1.5"/>
+<text x="860" y="249.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">Fullstack 2 repo / monorepo</text>
+<ellipse cx="860" cy="315" rx="140" ry="27" fill="#f3ecf6" stroke="#9673a6" stroke-width="1.5"/>
+<text x="860" y="319.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">CMS mã nguồn mở / tệp nén</text>
+<ellipse cx="860" cy="405" rx="140" ry="27" fill="#fff3e0" stroke="#d79b00" stroke-width="1.5"/>
+<text x="860" y="409.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">AI tự sửa lỗi build</text>
+<ellipse cx="860" cy="490" rx="140" ry="27" fill="#fff3e0" stroke="#d79b00" stroke-width="1.5"/>
+<text x="860" y="494.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">Kiểm tra sau triển khai</text>
+<ellipse cx="860" cy="660" rx="140" ry="27" fill="#fff3e0" stroke="#d79b00" stroke-width="1.5"/>
+<text x="860" y="664.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">Duyệt hành động AI đề xuất</text>
+<ellipse cx="1030" cy="770" rx="125" ry="27" fill="#eef7ec" stroke="#82b366" stroke-width="1.5"/>
+<text x="1030" y="774.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">Quản lý người dùng</text>
+<ellipse cx="1030" cy="845" rx="125" ry="27" fill="#eef7ec" stroke="#82b366" stroke-width="1.5"/>
+<text x="1030" y="849.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">Quản lý gói hosting</text>
+<ellipse cx="1030" cy="920" rx="125" ry="27" fill="#eef7ec" stroke="#82b366" stroke-width="1.5"/>
+<text x="1030" y="924.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">Xem nhật ký, tài nguyên</text>
+<ellipse cx="860" cy="575" rx="140" ry="27" fill="#f3ecf6" stroke="#9673a6" stroke-width="1.5"/>
+<text x="860" y="579.55" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#111" text-anchor="middle">Build lại khi có push</text>
+<circle cx="140" cy="420" r="13" fill="#fff" stroke="#333" stroke-width="1.6"/><line x1="140" y1="433" x2="140" y2="465" stroke="#333" stroke-width="1.6"/><line x1="120" y1="444" x2="160" y2="444" stroke="#333" stroke-width="1.6"/><line x1="140" y1="465" x2="124" y2="488" stroke="#333" stroke-width="1.6"/><line x1="140" y1="465" x2="156" y2="488" stroke="#333" stroke-width="1.6"/>
+<text x="140" y="510" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle" font-weight="bold">Người dùng</text>
+<circle cx="1360" cy="800" r="13" fill="#fff" stroke="#333" stroke-width="1.6"/><line x1="1360" y1="813" x2="1360" y2="845" stroke="#333" stroke-width="1.6"/><line x1="1340" y1="824" x2="1380" y2="824" stroke="#333" stroke-width="1.6"/><line x1="1360" y1="845" x2="1344" y2="868" stroke="#333" stroke-width="1.6"/><line x1="1360" y1="845" x2="1376" y2="868" stroke="#333" stroke-width="1.6"/>
+<text x="1360" y="890" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle" font-weight="bold">Quản trị viên</text>
+<circle cx="1360" cy="470" r="13" fill="#fff" stroke="#333" stroke-width="1.6"/><line x1="1360" y1="483" x2="1360" y2="515" stroke="#333" stroke-width="1.6"/><line x1="1340" y1="494" x2="1380" y2="494" stroke="#333" stroke-width="1.6"/><line x1="1360" y1="515" x2="1344" y2="538" stroke="#333" stroke-width="1.6"/><line x1="1360" y1="515" x2="1376" y2="538" stroke="#333" stroke-width="1.6"/>
+<text x="1360" y="560" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle" font-weight="bold">GitHub</text>
+<polyline points="160,450 320,150" fill="none" stroke="#333333" stroke-width="1.2"/>
+<polyline points="160,450 320,235" fill="none" stroke="#333333" stroke-width="1.2"/>
+<polyline points="160,450 320,320" fill="none" stroke="#333333" stroke-width="1.2"/>
+<polyline points="160,450 320,405" fill="none" stroke="#333333" stroke-width="1.2"/>
+<polyline points="160,450 320,490" fill="none" stroke="#333333" stroke-width="1.2"/>
+<polyline points="160,450 320,575" fill="none" stroke="#333333" stroke-width="1.2"/>
+<polyline points="160,450 320,660" fill="none" stroke="#333333" stroke-width="1.2"/>
+<polyline points="160,450 320,745" fill="none" stroke="#333333" stroke-width="1.2"/>
+<polyline points="160,450 320,830" fill="none" stroke="#333333" stroke-width="1.2"/>
+<polyline points="160,450 320,915" fill="none" stroke="#333333" stroke-width="1.2"/>
+<polyline points="1340,830 1155,770" fill="none" stroke="#333333" stroke-width="1.2"/>
+<polyline points="1340,830 1155,845" fill="none" stroke="#333333" stroke-width="1.2"/>
+<polyline points="1340,830 1155,920" fill="none" stroke="#333333" stroke-width="1.2"/>
+<polyline points="1340,500 1000,575" fill="none" stroke="#333333" stroke-width="1.2"/>
+<text x="1360" y="920" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555" text-anchor="middle" font-style="italic">(có mọi quyền</text>
+<text x="1360" y="937" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555" text-anchor="middle" font-style="italic">của Người dùng)</text>
+<line x1="720" y1="175" x2="620" y2="235" stroke="#333" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="670.0" y="200.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«extend»</text>
+<line x1="720" y1="245" x2="620" y2="235" stroke="#333" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="670.0" y="235.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«extend»</text>
+<line x1="720" y1="315" x2="620" y2="235" stroke="#333" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="670.0" y="270.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«extend»</text>
+<line x1="620" y1="235" x2="720" y2="405" stroke="#333" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="670.0" y="315.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«include»</text>
+<line x1="620" y1="235" x2="720" y2="490" stroke="#333" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="670.0" y="357.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«include»</text>
+<line x1="720" y1="575" x2="1000" y2="490" stroke="#333" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="860.0" y="527.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«include»</text>
+<line x1="620" y1="405" x2="720" y2="575" stroke="#333" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="670.0" y="485.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«extend»</text>
+<line x1="720" y1="660" x2="620" y2="660" stroke="#333" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="670.0" y="655.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«extend»</text></svg>

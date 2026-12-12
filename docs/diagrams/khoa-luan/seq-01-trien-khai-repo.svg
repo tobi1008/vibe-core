@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1400" viewBox="0 0 1500 1400">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#222"/></marker><marker id="op" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#222" stroke-width="1.2"/></marker></defs>
+<rect width="1500" height="1400" fill="#ffffff"/>
+<text x="750.0" y="34" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle">SƠ ĐỒ TUẦN TỰ UML: TRIỂN KHAI ỨNG DỤNG TỪ REPO GITHUB</text>
+<line x1="90" y1="116" x2="90" y2="1370" stroke="#888" stroke-dasharray="5,4"/>
+<circle cx="90" cy="64" r="8" fill="#fff" stroke="#333" stroke-width="1.4"/><line x1="90" y1="72" x2="90" y2="90" stroke="#333" stroke-width="1.4"/><line x1="79" y1="78" x2="101" y2="78" stroke="#333" stroke-width="1.4"/><line x1="90" y1="90" x2="81" y2="102" stroke="#333" stroke-width="1.4"/><line x1="90" y1="90" x2="99" y2="102" stroke="#333" stroke-width="1.4"/>
+<text x="90" y="116" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Người dùng</text>
+<line x1="255" y1="116" x2="255" y2="1370" stroke="#888" stroke-dasharray="5,4"/>
+<rect x="200.0" y="70" width="110" height="50" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.4"/>
+<text x="255" y="90" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Giao diện Web</text>
+<text x="255" y="105" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(Next.js)</text>
+<line x1="420" y1="116" x2="420" y2="1370" stroke="#888" stroke-dasharray="5,4"/>
+<rect x="365.0" y="70" width="110" height="50" rx="4" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.4"/>
+<text x="420" y="90" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Vibe Core API</text>
+<text x="420" y="105" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(FastAPI)</text>
+<line x1="585" y1="116" x2="585" y2="1370" stroke="#888" stroke-dasharray="5,4"/>
+<rect x="530.0" y="70" width="110" height="50" rx="4" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.4"/>
+<text x="585" y="90" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Builder</text>
+<text x="585" y="105" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(deploy_app)</text>
+<line x1="750" y1="116" x2="750" y2="1370" stroke="#888" stroke-dasharray="5,4"/>
+<rect x="695.0" y="70" width="110" height="35" rx="4" fill="#f5f5f5" stroke="#666666" stroke-width="1.4"/>
+<text x="750" y="90" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">GitHub</text>
+<line x1="915" y1="116" x2="915" y2="1370" stroke="#888" stroke-dasharray="5,4"/>
+<rect x="833.8125" y="70" width="162.375" height="65" rx="4" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.4"/>
+<text x="915" y="90" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">AI Engine</text>
+<text x="915" y="105" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(Antigravity / Claude</text>
+<text x="915" y="120" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">/ Hermes)</text>
+<line x1="1080" y1="116" x2="1080" y2="1370" stroke="#888" stroke-dasharray="5,4"/>
+<rect x="1025.0" y="70" width="110" height="35" rx="4" fill="#f5f5f5" stroke="#666666" stroke-width="1.4"/>
+<text x="1080" y="90" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Docker Hub</text>
+<line x1="1245" y1="116" x2="1245" y2="1370" stroke="#888" stroke-dasharray="5,4"/>
+<rect x="1187.875" y="70" width="114.25000000000001" height="35" rx="4" fill="#d5e8d4" stroke="#82b366" stroke-width="1.4"/>
+<text x="1245" y="90" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">K3s API Server</text>
+<line x1="1410" y1="116" x2="1410" y2="1370" stroke="#888" stroke-dasharray="5,4"/>
+<rect x="1355.0" y="70" width="110" height="50" rx="4" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.4"/>
+<text x="1410" y="90" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Hermes Agent</text>
+<text x="1410" y="105" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(Verifier)</text>
+<rect x="415" y="260" width="10" height="116" fill="#f3f3f3" stroke="#555"/>
+<rect x="1405" y="896" width="10" height="276" fill="#f3f3f3" stroke="#555"/>
+<rect x="580" y="408" width="10" height="764" fill="#f3f3f3" stroke="#555"/>
+<rect x="515" y="540" width="470" height="186" fill="none" stroke="#555" stroke-width="1"/>
+<path d="M515,540 h42.400000000000006 v14 l-8,8 h-34.400000000000006 Z" fill="#eeeeee" stroke="#555"/>
+<text x="521" y="555" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="start" font-weight="bold" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">loop</text>
+<text x="565.4" y="555" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#333" text-anchor="start" font-style="italic" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[tối đa 3 lần, đến khi build thành công]</text>
+<rect x="515" y="1050" width="965" height="120" fill="none" stroke="#555" stroke-width="1"/>
+<path d="M515,1050 h35.8 v14 l-8,8 h-27.799999999999997 Z" fill="#eeeeee" stroke="#555"/>
+<text x="521" y="1065" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="start" font-weight="bold" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">alt</text>
+<text x="558.8" y="1065" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#333" text-anchor="start" font-style="italic" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[Pod mới Ready]</text>
+<line x1="515" y1="1114" x2="1480" y2="1114" stroke="#555" stroke-dasharray="6,4"/>
+<text x="523" y="1129" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#333" text-anchor="start" font-style="italic" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[Pod chưa Ready hoặc pipeline lỗi]</text>
+<rect x="20" y="1188" width="470" height="94" fill="none" stroke="#555" stroke-width="1"/>
+<path d="M20,1188 h42.400000000000006 v14 l-8,8 h-34.400000000000006 Z" fill="#eeeeee" stroke="#555"/>
+<text x="26" y="1203" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="start" font-weight="bold" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">loop</text>
+<text x="70.4" y="1203" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#333" text-anchor="start" font-style="italic" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[mỗi vài giây đến khi gặp DONE / ERROR]</text>
+<line x1="95" y1="170" x2="250" y2="170" stroke="#222" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="172.5" y="164" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1. Nhập repo, tên app, tên miền, AI</text>
+<polyline points="260,198 294,198 294,218 262,218" fill="none" stroke="#222" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="302" y="212" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2. Kiểm tra quyền, tên app, gói tài nguyên</text>
+<line x1="260" y1="250" x2="415" y2="250" stroke="#222" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="337.5" y="244" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">3. POST /api/deploy (X-API-Key)</text>
+<polyline points="425,278 459,278 459,298 427,298" fill="none" stroke="#222" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="467" y="292" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">4. Kiểm tra tên app, tên miền, URL repo</text>
+<line x1="425" y1="330" x2="580" y2="330" stroke="#222" stroke-width="1.2" marker-end="url(#op)"/>
+<text x="502.5" y="324" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">5. Chạy nền deploy_app()</text>
+<line x1="415" y1="364" x2="260" y2="364" stroke="#222" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#op)"/>
+<text x="337.5" y="358" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">6. 200: đang triển khai</text>
+<line x1="250" y1="398" x2="95" y2="398" stroke="#222" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#op)"/>
+<text x="172.5" y="392" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">7. Mở trang log triển khai</text>
+<line x1="590" y1="432" x2="745" y2="432" stroke="#222" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="667.5" y="426" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">8. git clone repo</text>
+<line x1="745" y1="466" x2="590" y2="466" stroke="#222" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#op)"/>
+<text x="667.5" y="460" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">9. Mã nguồn</text>
+<polyline points="590,494 624,494 624,514 592,514" fill="none" stroke="#222" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="632" y="508" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">10. Vá localhost → 0.0.0.0, đọc cấu trúc dự án</text>
+<line x1="590" y1="576" x2="910" y2="576" stroke="#222" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="750.0" y="570" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">11. Prompt: mã nguồn (+ log lỗi build lần trước)</text>
+<line x1="910" y1="610" x2="590" y2="610" stroke="#222" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#op)"/>
+<text x="750.0" y="604" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">12. JSON: nixpacks.toml, deployment/service/ingress, auto_patches</text>
+<polyline points="590,638 624,638 624,658 592,658" fill="none" stroke="#222" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="632" y="652" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">13. Ghi cấu hình, áp bản vá trong workspace</text>
+<polyline points="590,684 624,684 624,704 592,704" fill="none" stroke="#222" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="632" y="698" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">14. nixpacks build image &lt;user&gt;/&lt;app&gt;:&lt;tag&gt;</text>
+<line x1="590" y1="750" x2="1075" y2="750" stroke="#222" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="832.5" y="744" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">15. docker push image</text>
+<line x1="1075" y1="784" x2="590" y2="784" stroke="#222" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#op)"/>
+<text x="832.5" y="778" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">16. Đẩy thành công</text>
+<line x1="590" y1="818" x2="1240" y2="818" stroke="#222" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="915.0" y="812" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">17. kubectl apply deployment, service, ingress</text>
+<line x1="1240" y1="852" x2="590" y2="852" stroke="#222" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#op)"/>
+<text x="915.0" y="846" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">18. Tài nguyên đã tạo / cập nhật</text>
+<line x1="590" y1="886" x2="1405" y2="886" stroke="#222" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="997.5" y="880" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">19. finalize_pipeline(app, workloads)</text>
+<line x1="1405" y1="920" x2="1250" y2="920" stroke="#222" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="1327.5" y="914" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">20. Chờ rollout, lấy trạng thái Pod, sự kiện, log</text>
+<line x1="1250" y1="954" x2="1405" y2="954" stroke="#222" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#op)"/>
+<text x="1327.5" y="948" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">21. Trạng thái workload</text>
+<line x1="1405" y1="988" x2="920" y2="988" stroke="#222" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="1162.5" y="982" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">22. Hỏi Hermes LLM: phân tích nguyên nhân</text>
+<line x1="920" y1="1022" x2="1405" y2="1022" stroke="#222" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#op)"/>
+<text x="1162.5" y="1016" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">23. Tóm tắt, gợi ý</text>
+<line x1="1405" y1="1086" x2="590" y2="1086" stroke="#222" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#op)"/>
+<text x="997.5" y="1080" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">24. Báo cáo healthy → ghi DONE vào log</text>
+<line x1="1405" y1="1146" x2="590" y2="1146" stroke="#222" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#op)"/>
+<text x="997.5" y="1140" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">25. Báo cáo lỗi → ghi ERROR vào log</text>
+<line x1="260" y1="1224" x2="415" y2="1224" stroke="#222" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="337.5" y="1218" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">26. GET /api/logs/{app}</text>
+<line x1="415" y1="1258" x2="260" y2="1258" stroke="#222" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#op)"/>
+<text x="337.5" y="1252" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">27. Log triển khai + báo cáo Hermes</text>
+<line x1="250" y1="1306" x2="95" y2="1306" stroke="#222" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#op)"/>
+<text x="172.5" y="1300" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">28. Hiện kết quả và https://&lt;tên miền&gt;</text>
+</svg>
