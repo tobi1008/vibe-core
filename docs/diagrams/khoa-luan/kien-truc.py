@@ -66,7 +66,7 @@ c.component(1140, 590, 230, 70, ["Secret / ConfigMap", "regcred · env DB"], "gr
 # ngoài
 c.ellipse(240, 820, 100, 30, ["GitHub"])
 c.ellipse(560, 820, 100, 30, ["Telegram API"], "blue")
-c.ellipse(880, 820, 120, 30, ["LLM bên ngoài"])
+c.ellipse(880, 820, 140, 30, ["LLM bên ngoài của Hermes"])
 c.ellipse(1200, 820, 110, 30, ["Docker Hub"])
 c.ellipse(1520, 820, 120, 30, ["Let's Encrypt"])
 

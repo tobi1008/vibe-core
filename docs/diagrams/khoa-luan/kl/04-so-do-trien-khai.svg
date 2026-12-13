@@ -141,8 +141,8 @@
 <text x="240" y="825.25" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#111" text-anchor="middle" font-weight="bold">GitHub</text>
 <ellipse cx="560" cy="820" rx="100" ry="30" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
 <text x="560" y="825.25" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#111" text-anchor="middle" font-weight="bold">Telegram API</text>
-<ellipse cx="880" cy="820" rx="120" ry="30" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
-<text x="880" y="825.25" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#111" text-anchor="middle" font-weight="bold">LLM bên ngoài</text>
+<ellipse cx="880" cy="820" rx="140" ry="30" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
+<text x="880" y="825.25" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#111" text-anchor="middle" font-weight="bold">LLM bên ngoài của Hermes</text>
 <ellipse cx="1200" cy="820" rx="110" ry="30" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
 <text x="1200" y="825.25" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#111" text-anchor="middle" font-weight="bold">Docker Hub</text>
 <ellipse cx="1520" cy="820" rx="120" ry="30" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
