@@ -32,4 +32,5 @@ for f in 0[2-4]*.svg seq-*.svg; do rsvg-convert -z 2 "$f" -o "${f%.svg}.png"; do
 - `boxlib.py`: vẽ khối theo phong cách draw.io (khung nhóm màu xanh dương / tím / cam / xanh lá).
 - `seqlib.py`: vẽ sơ đồ tuần tự UML (lifeline, activation, khối loop / alt / opt).
 - `../system-overview.py`: hình 01. `kien-truc.py`: hình 02–04. `sequences.py`: 4 sơ đồ tuần tự. `uml-graphviz.py`: sơ đồ lớp (Graphviz).
+- `pipeline.py`: Hình 11, sơ đồ hoạt động pipeline triển khai (`06-pipeline-trien-khai.png`), khổ dọc.
 - `kl/`: bản chèn vào khóa luận (bỏ dòng tiêu đề trong ảnh vì khóa luận đã có chú thích) cho Hình 8, 10, 12, 14.
