@@ -20,7 +20,7 @@
 <rect x="708.8125" y="70" width="162.375" height="65" rx="4" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.4"/>
 <text x="790" y="90" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">AI Engine</text>
 <text x="790" y="105" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(Antigravity / Claude</text>
-<text x="790" y="120" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">/ Hermes)</text>
+<text x="790" y="120" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">/ Gemini Hydrogen)</text>
 <line x1="965" y1="116" x2="965" y2="1036" stroke="#888" stroke-dasharray="5,4"/>
 <rect x="894.125" y="70" width="141.75" height="50" rx="4" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.4"/>
 <text x="965" y="90" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">App Scope</text>

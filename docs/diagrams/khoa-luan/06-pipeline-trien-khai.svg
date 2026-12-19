@@ -26,7 +26,7 @@
 <text x="290.0" y="393.25" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#111" text-anchor="middle" font-weight="bold">AI sinh nixpacks.toml + manifest</text>
 <polyline points="290,411 290,427" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#a333333)"/>
 <rect x="165.0" y="427" width="250" height="46" rx="7" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
-<text x="290.0" y="455.25" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#111" text-anchor="middle">Kiểm tra manifest, áp gói</text>
+<text x="290.0" y="455.25" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#111" text-anchor="middle">Ghi đè image, gói tài nguyên</text>
 <polyline points="290,473 290,555" fill="none" stroke="#333333" stroke-width="1.5" marker-end="url(#a333333)"/>
 <rect x="165.0" y="555" width="250" height="46" rx="7" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
 <text x="290.0" y="583.25" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#111" text-anchor="middle">Build image (Nixpacks)</text>

@@ -18,7 +18,7 @@ def tbl(nid, title, rows, color="#e8e8e8", extra=""):
 s = ['digraph ERD { rankdir=LR; nodesep=0.45; ranksep=1.0; node[shape=plain, fontname="Arial", fontsize=13];',
      'edge[fontname="Arial", fontsize=12, color="#444444", arrowsize=0.9, dir=both, arrowtail=tee, arrowhead=crow, taillabel="1", headlabel="n", labeldistance=1.8, labelangle=35];']
 for n, r in ents.items(): s.append(tbl(n, n, r))
-s.append(tbl("cfg", "apps_config.json – Vibe Core", ["key: app_name", "repo_url / be_repo_url / fe_repo_url", "arch_type, db_type, db_password", "auto_cicd, github_owner"], "#edf1fa", 'STYLE="dashed"'))
+s.append(tbl("cfg", "apps_config.json – Vibe Core", ["key: app_name", "repo_url / be_repo_url / fe_repo_url", "deploy_type, db_type, ai_provider", "auto_cicd, primary_github_owner"], "#edf1fa", 'STYLE="dashed"'))
 s += ["Package -> User;", "User -> Project;", "User -> ActivityLog;", "User -> AppAllocation;",
       'Project -> cfg [style=dashed, dir=none, taillabel="", headlabel="", label="app_name\\nliên kết logic"];', "}"]
 open("hinh_3_erd.dot", "w").write("\n".join(s))

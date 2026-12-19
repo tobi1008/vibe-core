@@ -69,8 +69,8 @@
 <text x="670.0" y="235.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«extend»</text>
 <line x1="720" y1="315" x2="620" y2="235" stroke="#333" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#open)"/>
 <text x="670.0" y="270.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«extend»</text>
-<line x1="620" y1="235" x2="720" y2="405" stroke="#333" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#open)"/>
-<text x="670.0" y="315.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«include»</text>
+<line x1="720" y1="405" x2="620" y2="235" stroke="#333" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="670.0" y="315.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«extend»</text>
 <line x1="620" y1="235" x2="720" y2="490" stroke="#333" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#open)"/>
 <text x="670.0" y="357.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«include»</text>
 <line x1="720" y1="575" x2="1000" y2="490" stroke="#333" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#open)"/>

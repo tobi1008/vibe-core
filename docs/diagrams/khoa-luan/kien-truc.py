@@ -61,7 +61,7 @@ c.component(1390, 410, 230, 70, ["Service <app>", "ClusterIP"], "green", "«serv
 c.component(1140, 500, 230, 70, ["Ingress <app>", "TLS <app>-tls"], "green", "«ingress»")
 c.component(1390, 500, 230, 70, ["Pod <app>-db", "StatefulSet"], "green", "«pod»")
 c.cylinder(1420, 590, 170, 70, ["PVC", "local-path"], "green")
-c.component(1140, 590, 230, 70, ["Secret / ConfigMap", "regcred · env DB"], "green", "«config»")
+c.component(1140, 590, 230, 70, ["Secret", "regcred"], "green", "«config»")
 
 # ngoài
 c.ellipse(240, 820, 100, 30, ["GitHub"])
@@ -231,7 +231,7 @@ def rel(a, b, label):  # <<extend>> / <<include>> nét đứt, mũi tên mở
 rel("db", "deploy", "«extend»")
 rel("fs", "deploy", "«extend»")
 rel("cms", "deploy", "«extend»")
-rel("deploy", "autofix", "«include»")
+rel("autofix", "deploy", "«extend»")
 rel("deploy", "verify", "«include»")
 rel("ci_run", "verify", "«include»")
 rel("cicd", "ci_run", "«extend»")
