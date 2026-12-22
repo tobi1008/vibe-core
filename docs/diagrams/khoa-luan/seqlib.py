@@ -22,7 +22,7 @@ def _w(s, size):  # ước lượng bề rộng chữ
 
 
 class Seq:
-    def __init__(self, title, participants, col_w=170, top=70, fs=12, hs=12.5):
+    def __init__(self, title, participants, col_w=170, top=70, fs=12, hs=12.5, step=34, lead=100, tail=60):
         """participants: list (id, nhãn, loại); nhãn có thể chứa \\n."""
         self.title = title
         self.fs, self.hs = fs, hs  # cỡ chữ thông điệp, cỡ chữ đầu cột
@@ -30,7 +30,8 @@ class Seq:
         self.col_w = col_w
         self.x = {p[0]: 90 + i * col_w for i, p in enumerate(participants)}
         self.top = top
-        self.y = top + 100
+        self.y = top + lead
+        self.step, self.tail = step, tail  # khoảng cách giữa hai thông điệp, lề dưới
         self.items = []
         self.frags = []
         self.n = 0
@@ -42,20 +43,20 @@ class Seq:
         self.n += 1
         return f"{self.n}. {label}"
 
-    def msg(self, a, b, label, number=True, async_=False, step=34):
+    def msg(self, a, b, label, number=True, async_=False, step=None):
         label = self._num(label) if number else label
         self.items.append(("msg", a, b, label, self.y, async_))
-        self.y += step
+        self.y += step or self.step
 
-    def ret(self, a, b, label, number=True, step=34):
+    def ret(self, a, b, label, number=True, step=None):
         label = self._num(label) if number else label
         self.items.append(("ret", a, b, label, self.y))
-        self.y += step
+        self.y += step or self.step
 
     def self_msg(self, a, label, number=True):
         label = self._num(label) if number else label
         self.items.append(("self", a, label, self.y))
-        self.y += 46
+        self.y += self.step + 12
 
     def note(self, a, b, text, color="#fffde7"):
         lines = text.split("\n")
@@ -89,7 +90,7 @@ class Seq:
     # ---------- xuất ----------
     def save(self, path):
         W = 90 + (len(self.parts) - 1) * self.col_w + 90
-        H = self.y + 60
+        H = self.y + self.tail
         o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
              '<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">'
              '<path d="M0,1 L9,5 L0,9 Z" fill="#222"/></marker>'
@@ -106,7 +107,7 @@ class Seq:
         # lifeline + head
         for pid, label, kind in self.parts:
             x = self.x[pid]
-            o.append(f'<line x1="{x}" y1="{self.top+46}" x2="{x}" y2="{H-30}" stroke="#888" stroke-dasharray="5,4"/>')
+            o.append(f'<line x1="{x}" y1="{self.top+46}" x2="{x}" y2="{H-self.tail/2}" stroke="#888" stroke-dasharray="5,4"/>')
             fill, stroke = COLORS[kind]
             lines = label.split("\n")
             if kind == "actor":
