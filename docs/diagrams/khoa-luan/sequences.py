@@ -21,14 +21,14 @@ s = Seq("SƠ ĐỒ TUẦN TỰ UML: TRIỂN KHAI ỨNG DỤNG TỪ REPO GITHUB",
     ("api", "Vibe Core API\n(FastAPI)", "be"),
     ("bd", "Builder\n(deploy_app)", "be"),
     ("gh", "GitHub", "ext"),
-    ("ai", "AI Engine\n(Antigravity / Claude\n/ Gemini Hydrogen)", "ai"),
+    ("ai", "AI Engine\n(Antigravity,\nClaude, Hydrogen)", "ai"),
     ("dh", "Docker Hub", "ext"),
     ("k3s", "K3s API Server", "k8s"),
     ("vf", "Hermes Agent\n(Verifier)", "ai"),
-], col_w=165)
-s.msg("u", "fe", "Nhập repo, tên app, tên miền, AI")
+], col_w=132, fs=16, hs=14)
+s.msg("u", "fe", "Nhập repo, tên app")
 s.self_msg("fe", "Kiểm tra quyền, tên app, gói tài nguyên")
-s.msg("fe", "api", "POST /api/deploy (X-API-Key)")
+s.msg("fe", "api", "POST /api/deploy")
 s.activate("api")
 s.self_msg("api", "Kiểm tra tên app, tên miền, URL repo")
 s.msg("api", "bd", "Chạy nền deploy_app()", async_=True)
@@ -40,10 +40,10 @@ s.msg("bd", "gh", "git clone repo")
 s.ret("gh", "bd", "Mã nguồn")
 s.self_msg("bd", "Vá localhost → 0.0.0.0, đọc cấu trúc dự án")
 s.frag_begin("loop", "tối đa 3 lần, đến khi build thành công", "bd", "ai")
-s.msg("bd", "ai", "Prompt: mã nguồn (+ log lỗi build lần trước)")
-s.ret("ai", "bd", "JSON: nixpacks.toml, deployment/service/ingress, auto_patches")
-s.self_msg("bd", "Ghi cấu hình, áp bản vá trong workspace")
-s.self_msg("bd", "nixpacks build image <user>/<app>:<tag>")
+s.msg("bd", "ai", "Mã nguồn (+ log lỗi lần trước)")
+s.ret("ai", "bd", "JSON: cấu hình, manifest, bản vá")
+s.self_msg("bd", "Ghi cấu hình, áp bản vá")
+s.self_msg("bd", "nixpacks build image")
 s.frag_end()
 s.msg("bd", "dh", "docker push image")
 s.ret("dh", "bd", "Đẩy thành công")
@@ -51,9 +51,9 @@ s.msg("bd", "k3s", "kubectl apply deployment, service, ingress")
 s.ret("k3s", "bd", "Tài nguyên đã tạo / cập nhật")
 s.msg("bd", "vf", "finalize_pipeline(app, workloads)")
 s.activate("vf")
-s.msg("vf", "k3s", "Chờ rollout, lấy trạng thái Pod, sự kiện, log")
-s.ret("k3s", "vf", "Trạng thái workload")
-s.msg("vf", "ai", "Hỏi Hermes LLM: phân tích nguyên nhân")
+s.msg("vf", "k3s", "Chờ rollout, theo dõi 45 giây")
+s.ret("k3s", "vf", "Trạng thái Pod, log")
+s.msg("vf", "ai", "Hỏi Hermes LLM giải thích")
 s.ret("ai", "vf", "Tóm tắt, gợi ý")
 s.frag_begin("alt", "Pod mới Ready", "bd", "vf")
 s.ret("vf", "bd", "Báo cáo healthy → ghi DONE vào log")
@@ -80,18 +80,18 @@ s = Seq("SƠ ĐỒ TUẦN TỰ UML: CI/CD TỰ ĐỘNG KHI LẬP TRÌNH VIÊN PU
     ("dh", "Docker Hub", "ext"),
     ("k3s", "K3s API Server", "k8s"),
     ("dep", "Deployment", "k8s"),
-    ("pod", "Pod phiên bản mới", "k8s"),
+    ("pod", "Pod mới", "k8s"),
     ("vf", "Hermes Agent\n(Verifier)", "ai"),
-], col_w=160)
-s.msg("dev", "gh", "git push lên nhánh main")
-s.msg("gh", "api", "POST /api/webhooks/github/{app}")
+], col_w=132, fs=16, hs=14)
+s.msg("dev", "gh", "git push")
+s.msg("gh", "api", "POST webhook")
 s.activate("api")
 s.self_msg("api", "Xác minh chữ ký X-Hub-Signature-256")
-s.frag_begin("alt", "chữ ký sai hoặc Auto CI/CD tắt", "gh", "api")
+s.frag_begin("alt", "sai chữ ký / tắt CI/CD", "gh", "api")
 s.ret("api", "gh", "401 / ignored")
 s.frag_else("hợp lệ")
-s.msg("api", "ci", "Chạy nền redeploy_app(app, branch, repo)", async_=True)
-s.ret("api", "gh", "200: pipeline đã kích hoạt")
+s.msg("api", "ci", "Chạy nền redeploy_app", async_=True)
+s.ret("api", "gh", "200: đã nhận")
 s.frag_end()
 s.deactivate("api")
 s.activate("ci")
@@ -102,11 +102,11 @@ s.ret("gh", "ci", "Mã nguồn mới")
 s.self_msg("ci", "nixpacks build image tag mới (timestamp)")
 s.msg("ci", "dh", "docker push image mới")
 s.ret("dh", "ci", "Đẩy thành công")
-s.msg("ci", "k3s", "kubectl set image (bổ sung readinessProbe nếu thiếu)")
-s.msg("k3s", "dep", "Cập nhật template Deployment")
-s.msg("dep", "pod", "Rolling update: tạo Pod mới")
-s.ret("pod", "dep", "readinessProbe đạt → Ready")
-s.ret("dep", "k3s", "Gỡ Pod cũ, lưu lượng sang Pod mới")
+s.msg("ci", "k3s", "set image + readinessProbe")
+s.msg("k3s", "dep", "Cập nhật")
+s.msg("dep", "pod", "Tạo Pod mới")
+s.ret("pod", "dep", "Pod Ready")
+s.ret("dep", "k3s", "Gỡ Pod cũ")
 s.msg("ci", "vf", "finalize_pipeline()")
 s.msg("vf", "k3s", "rollout status, trạng thái Pod, sự kiện")
 s.ret("k3s", "vf", "Kết quả rollout")
@@ -123,7 +123,7 @@ s = Seq("SƠ ĐỒ TUẦN TỰ UML: AI DEBUG CHẨN ĐOÁN VÀ SỬA LỖI CÓ D
     ("fe", "Giao diện Web\n(tab AI Debug)", "fe"),
     ("api", "Vibe Core\n(AI Debug Router)", "be"),
     ("k3s", "K3s API Server", "k8s"),
-    ("ai", "AI Engine\n(Antigravity / Claude\n/ Gemini Hydrogen)", "ai"),
+    ("ai", "AI Engine\n(Antigravity,\nClaude, Hydrogen)", "ai"),
     ("sc", "App Scope\n(kiểm tra phạm vi)", "be"),
     ("gh", "GitHub", "ext"),
 ], col_w=175)

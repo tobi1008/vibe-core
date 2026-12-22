@@ -11,4 +11,5 @@ User -> Project;
 User -> ActivityLog;
 User -> AppAllocation;
 Project -> cfg [style=dashed, dir=none, taillabel="", headlabel="", label="app_name\nliên kết logic"];
+Project:e -> AppAllocation:e [style=dashed, dir=none, constraint=false, labelangle=-35, taillabel="1", headlabel="0..1", label="app_name = appName\nliên kết logic"];
 }

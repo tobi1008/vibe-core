@@ -20,5 +20,6 @@ s = ['digraph ERD { rankdir=LR; nodesep=0.45; ranksep=1.0; node[shape=plain, fon
 for n, r in ents.items(): s.append(tbl(n, n, r))
 s.append(tbl("cfg", "apps_config.json – Vibe Core", ["key: app_name", "repo_url / be_repo_url / fe_repo_url", "deploy_type, db_type, ai_provider", "auto_cicd, primary_github_owner"], "#edf1fa", 'STYLE="dashed"'))
 s += ["Package -> User;", "User -> Project;", "User -> ActivityLog;", "User -> AppAllocation;",
-      'Project -> cfg [style=dashed, dir=none, taillabel="", headlabel="", label="app_name\\nliên kết logic"];', "}"]
+      'Project -> cfg [style=dashed, dir=none, taillabel="", headlabel="", label="app_name\\nliên kết logic"];',
+      'Project:e -> AppAllocation:e [style=dashed, dir=none, constraint=false, labelangle=-35, taillabel="1", headlabel="0..1", label="app_name = appName\\nliên kết logic"];', "}"]
 open("hinh_3_erd.dot", "w").write("\n".join(s))

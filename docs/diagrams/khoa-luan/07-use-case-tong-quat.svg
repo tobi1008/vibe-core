@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="860" viewBox="0 0 1120 860"><defs><marker id="a333333" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#333333"/></marker><marker id="s333333" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#333333"/></marker><marker id="ab85450" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#b85450"/></marker><marker id="sb85450" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#b85450"/></marker><marker id="a3b6fb6" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#3b6fb6"/></marker><marker id="s3b6fb6" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#3b6fb6"/></marker><marker id="a82b366" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#82b366"/></marker><marker id="s82b366" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#82b366"/></marker><marker id="ad79b00" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#d79b00"/></marker><marker id="sd79b00" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#d79b00"/></marker><marker id="a777777" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#777777"/></marker><marker id="s777777" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M10,1 L1,5 L10,9 Z" fill="#777777"/></marker><marker id="tri" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#333"/></marker><marker id="open" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#333" stroke-width="1.3"/></marker></defs><rect width="1120" height="860" fill="#ffffff"/><rect x="150" y="12" width="790" height="836" rx="12" fill="#fcfcfc" stroke="#222" stroke-width="1.6"/>
+<text x="545" y="38" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#111" text-anchor="middle" font-weight="bold">Hệ thống Vibe Hosting</text>
+<line x1="87" y1="349" x2="185" y2="78" stroke="#444" stroke-width="1.2"/>
+<line x1="87" y1="349" x2="185" y2="128" stroke="#444" stroke-width="1.2"/>
+<line x1="87" y1="349" x2="185" y2="178" stroke="#444" stroke-width="1.2"/>
+<line x1="87" y1="349" x2="185" y2="228" stroke="#444" stroke-width="1.2"/>
+<line x1="87" y1="349" x2="185" y2="278" stroke="#444" stroke-width="1.2"/>
+<line x1="87" y1="349" x2="185" y2="328" stroke="#444" stroke-width="1.2"/>
+<line x1="87" y1="349" x2="185" y2="378" stroke="#444" stroke-width="1.2"/>
+<line x1="87" y1="349" x2="185" y2="428" stroke="#444" stroke-width="1.2"/>
+<line x1="87" y1="349" x2="185" y2="478" stroke="#444" stroke-width="1.2"/>
+<line x1="87" y1="349" x2="185" y2="528" stroke="#444" stroke-width="1.2"/>
+<line x1="87" y1="349" x2="185" y2="578" stroke="#444" stroke-width="1.2"/>
+<line x1="87" y1="349" x2="185" y2="628" stroke="#444" stroke-width="1.2"/>
+<polyline points="87,349 175,53 475,53 635,75" fill="none" stroke="#444" stroke-width="1.2"/>
+<polyline points="87,349 175,103 475,103 635,125" fill="none" stroke="#444" stroke-width="1.2"/>
+<polyline points="87,349 175,153 475,153 635,175" fill="none" stroke="#444" stroke-width="1.2"/>
+<polyline points="87,349 175,653 475,653 635,715" fill="none" stroke="#444" stroke-width="1.2"/>
+<polyline points="87,349 175,663 475,663 635,775" fill="none" stroke="#444" stroke-width="1.2"/>
+<line x1="87" y1="749" x2="185" y2="698" stroke="#444" stroke-width="1.2"/>
+<line x1="87" y1="749" x2="185" y2="748" stroke="#444" stroke-width="1.2"/>
+<line x1="87" y1="749" x2="185" y2="798" stroke="#444" stroke-width="1.2"/>
+<line x1="915" y1="75" x2="1013" y2="159" stroke="#444" stroke-width="1.2"/>
+<line x1="915" y1="125" x2="1013" y2="159" stroke="#444" stroke-width="1.2"/>
+<line x1="915" y1="175" x2="1013" y2="159" stroke="#444" stroke-width="1.2"/>
+<line x1="915" y1="225" x2="1013" y2="159" stroke="#444" stroke-width="1.2"/>
+<line x1="915" y1="715" x2="1013" y2="749" stroke="#444" stroke-width="1.2"/>
+<line x1="915" y1="775" x2="1013" y2="749" stroke="#444" stroke-width="1.2"/>
+<polyline points="465,378 663,488.0" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#a333333)"/>
+<text x="548.16" y="423.3" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«include»</text>
+<polyline points="465,428 663,494.0" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#a333333)"/>
+<text x="548.16" y="453.98" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«include»</text>
+<polyline points="465,478 663,500.0" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#a333333)"/>
+<text x="548.16" y="484.66" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«include»</text>
+<polyline points="465,528 663,506.0" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#a333333)"/>
+<text x="548.16" y="515.34" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«include»</text>
+<polyline points="465,578 663,512.0" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#a333333)"/>
+<text x="548.16" y="546.02" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«include»</text>
+<polyline points="465,628 663,518.0" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#a333333)"/>
+<text x="548.16" y="576.7" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«include»</text>
+<ellipse cx="775" cy="503" rx="110" ry="19" fill="white" stroke="#222" stroke-width="1.4" stroke-dasharray="6,4"/>
+<text x="775" y="508" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">Chọn AI Engine</text>
+<ellipse cx="325" cy="78" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="325" y="83" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC01 Đăng ký / Đăng nhập</text>
+<ellipse cx="325" cy="128" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="325" y="133" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC08 Theo dõi log</text>
+<ellipse cx="325" cy="178" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="325" y="183" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC10 Lịch sử và rollback</text>
+<ellipse cx="325" cy="228" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="325" y="233" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC13 Xóa ứng dụng</text>
+<ellipse cx="325" cy="278" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="325" y="283" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC18 Gắn key AI riêng</text>
+<ellipse cx="325" cy="328" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="325" y="333" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC21 Tài nguyên và tên miền</text>
+<ellipse cx="325" cy="378" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="325" y="383" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC03 Triển khai repo đơn</text>
+<ellipse cx="325" cy="428" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="325" y="433" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC04 Triển khai kèm CSDL</text>
+<ellipse cx="325" cy="478" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="325" y="483" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC05 Fullstack / monorepo</text>
+<ellipse cx="325" cy="528" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="325" y="533" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC06 Triển khai CMS</text>
+<ellipse cx="325" cy="578" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="325" y="583" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC07 Triển khai từ tệp nén</text>
+<ellipse cx="325" cy="628" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="325" y="633" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC12 AI Debug</text>
+<ellipse cx="325" cy="698" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="325" y="703" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC14 Quản lý người dùng</text>
+<ellipse cx="325" cy="748" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="325" y="753" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC15 Đăng nhập thay</text>
+<ellipse cx="325" cy="798" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="325" y="803" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC17 Quản lý gói hosting</text>
+<ellipse cx="775" cy="75" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="775" y="80" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC02 Liên kết GitHub</text>
+<ellipse cx="775" cy="125" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="775" y="130" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC09 Bật, tắt CI/CD</text>
+<ellipse cx="775" cy="175" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="775" y="180" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC11 Sửa mã và push GitHub</text>
+<ellipse cx="775" cy="225" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="775" y="230" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC16 Tự build lại khi push</text>
+<ellipse cx="775" cy="715" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="775" y="720" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC19 Chat với Hermes</text>
+<ellipse cx="775" cy="775" rx="140" ry="19" fill="white" stroke="#222" stroke-width="1.4"/>
+<text x="775" y="780" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#111" text-anchor="middle">UC20 Giám sát và cảnh báo</text>
+<line x1="65" y1="716" x2="65" y2="430" stroke="#444" stroke-width="1.2"/>
+<polygon points="65,414 56,431 74,431" fill="white" stroke="#222" stroke-width="1.4"/>
+<circle cx="65" cy="330" r="10" fill="white" stroke="#222" stroke-width="1.6"/>
+<line x1="65" y1="340" x2="65" y2="366" stroke="#222" stroke-width="1.2"/>
+<line x1="49" y1="349" x2="81" y2="349" stroke="#222" stroke-width="1.2"/>
+<line x1="65" y1="366" x2="52" y2="386" stroke="#222" stroke-width="1.2"/>
+<line x1="65" y1="366" x2="78" y2="386" stroke="#222" stroke-width="1.2"/>
+<text x="65" y="406" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#111" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Người dùng</text>
+<circle cx="65" cy="730" r="10" fill="white" stroke="#222" stroke-width="1.6"/>
+<line x1="65" y1="740" x2="65" y2="766" stroke="#222" stroke-width="1.2"/>
+<line x1="49" y1="749" x2="81" y2="749" stroke="#222" stroke-width="1.2"/>
+<line x1="65" y1="766" x2="52" y2="786" stroke="#222" stroke-width="1.2"/>
+<line x1="65" y1="766" x2="78" y2="786" stroke="#222" stroke-width="1.2"/>
+<text x="65" y="806" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#111" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Quản trị viên</text>
+<circle cx="1035" cy="140" r="10" fill="white" stroke="#222" stroke-width="1.6"/>
+<line x1="1035" y1="150" x2="1035" y2="176" stroke="#222" stroke-width="1.2"/>
+<line x1="1019" y1="159" x2="1051" y2="159" stroke="#222" stroke-width="1.2"/>
+<line x1="1035" y1="176" x2="1022" y2="196" stroke="#222" stroke-width="1.2"/>
+<line x1="1035" y1="176" x2="1048" y2="196" stroke="#222" stroke-width="1.2"/>
+<text x="1035" y="216" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#111" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">GitHub</text>
+<circle cx="1035" cy="730" r="10" fill="white" stroke="#222" stroke-width="1.6"/>
+<line x1="1035" y1="740" x2="1035" y2="766" stroke="#222" stroke-width="1.2"/>
+<line x1="1019" y1="749" x2="1051" y2="749" stroke="#222" stroke-width="1.2"/>
+<line x1="1035" y1="766" x2="1022" y2="786" stroke="#222" stroke-width="1.2"/>
+<line x1="1035" y1="766" x2="1048" y2="786" stroke="#222" stroke-width="1.2"/>
+<text x="1035" y="806" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#111" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Telegram</text></svg>

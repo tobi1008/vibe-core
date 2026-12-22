@@ -22,9 +22,10 @@ def _w(s, size):  # ước lượng bề rộng chữ
 
 
 class Seq:
-    def __init__(self, title, participants, col_w=170, top=70):
+    def __init__(self, title, participants, col_w=170, top=70, fs=12, hs=12.5):
         """participants: list (id, nhãn, loại); nhãn có thể chứa \\n."""
         self.title = title
+        self.fs, self.hs = fs, hs  # cỡ chữ thông điệp, cỡ chữ đầu cột
         self.parts = participants
         self.col_w = col_w
         self.x = {p[0]: 90 + i * col_w for i, p in enumerate(participants)}
@@ -58,7 +59,7 @@ class Seq:
 
     def note(self, a, b, text, color="#fffde7"):
         lines = text.split("\n")
-        h = 12 + 16 * len(lines)
+        h = 12 + (self.fs + 4) * len(lines)
         self.items.append(("note", a, b, lines, self.y - 8, h, color))
         self.y += h + 14
 
@@ -72,11 +73,11 @@ class Seq:
     # ---------- khối alt / loop / opt ----------
     def frag_begin(self, kind, cond, a, b):
         self.frags.append({"kind": kind, "cond": cond, "a": a, "b": b, "y0": self.y - 6, "else": []})
-        self.y += 30
+        self.y += 26 + self.fs
 
     def frag_else(self, cond):
         self.frags[-1]["else"].append((self.y - 6, cond))
-        self.y += 26
+        self.y += 22 + self.fs
 
     def frag_end(self):
         f = self.frags.pop()
@@ -115,14 +116,14 @@ class Seq:
                          f'<line x1="{x-11}" y1="{cy+14}" x2="{x+11}" y2="{cy+14}" stroke="#333" stroke-width="1.4"/>'
                          f'<line x1="{x}" y1="{cy+26}" x2="{x-9}" y2="{cy+38}" stroke="#333" stroke-width="1.4"/>'
                          f'<line x1="{x}" y1="{cy+26}" x2="{x+9}" y2="{cy+38}" stroke="#333" stroke-width="1.4"/>')
-                text(x, self.top + 46, lines[0], 12.5, bold=True)
+                text(x, self.top + 46, lines[0], self.hs, bold=True)
                 continue
-            bw = max(110, max(_w(s, 12.5) for s in lines) + 18)
+            bw = max(110, max(_w(s, self.hs) for s in lines) + 14)
             bh = 20 + 15 * len(lines)
             o.append(f'<rect x="{x-bw/2}" y="{self.top}" width="{bw}" height="{bh}" rx="4" fill="{fill}" '
                      f'stroke="{stroke}" stroke-width="1.4"/>')
             for i, s in enumerate(lines):
-                text(x, self.top + 20 + i * 15, s, 12.5, bold=(i == 0))
+                text(x, self.top + 20 + i * 15, s, self.hs, bold=(i == 0))
 
         # activation
         for pid, spans in self.act.items():
@@ -138,13 +139,13 @@ class Seq:
             x1 = max(self.x[f["a"]], self.x[f["b"]]) + 70 - depth * 8
             o.append(f'<rect x="{x0}" y="{f["y0"]}" width="{x1-x0}" height="{f["y1"]-f["y0"]}" '
                      f'fill="none" stroke="#555" stroke-width="1"/>')
-            lw = _w(f["kind"], 12) + 16
-            o.append(f'<path d="M{x0},{f["y0"]} h{lw} v14 l-8,8 h{-(lw-8)} Z" fill="#eeeeee" stroke="#555"/>')
-            text(x0 + 6, f["y0"] + 15, f["kind"], 12, "start", True)
-            text(x0 + lw + 8, f["y0"] + 15, f"[{f['cond']}]", 12, "start", italic=True, color="#333")
+            lw = _w(f["kind"], self.fs) + 16
+            o.append(f'<path d="M{x0},{f["y0"]} h{lw} v{self.fs} l-8,8 h{-(lw-8)} Z" fill="#eeeeee" stroke="#555"/>')
+            text(x0 + 6, f["y0"] + self.fs + 2, f["kind"], self.fs, "start", True)
+            text(x0 + lw + 8, f["y0"] + self.fs + 2, f"[{f['cond']}]", self.fs, "start", italic=True, color="#333")
             for ye, cond in f["else"]:
                 o.append(f'<line x1="{x0}" y1="{ye}" x2="{x1}" y2="{ye}" stroke="#555" stroke-dasharray="6,4"/>')
-                text(x0 + 8, ye + 15, f"[{cond}]", 12, "start", italic=True, color="#333")
+                text(x0 + 8, ye + self.fs + 3, f"[{cond}]", self.fs, "start", italic=True, color="#333")
 
         for it in self.items:
             k = it[0]
@@ -157,22 +158,22 @@ class Seq:
                 dash = ' stroke-dasharray="6,4"' if k == "ret" else ""
                 mk = "op" if (k == "ret" or (k == "msg" and it[5])) else "ar"
                 o.append(f'<line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}" stroke="#222" stroke-width="1.2"{dash} marker-end="url(#{mk})"/>')
-                text((x1 + x2) / 2, y - 6, label, 12)
+                text(max((x1 + x2) / 2, _w(label, self.fs) * 0.45 + 8), y - 6, label, self.fs)
             elif k == "self":
                 a, label, y = it[1], it[2], it[3]
                 x = self.x[a] + 5
                 o.append(f'<polyline points="{x},{y-6} {x+34},{y-6} {x+34},{y+14} {x+2},{y+14}" fill="none" '
                          f'stroke="#222" stroke-width="1.2" marker-end="url(#ar)"/>')
-                text(x + 42, y + 8, label, 12, "start")
+                text(x + 40, y + 8, label, self.fs, "start")
             elif k == "note":
                 a, b, lines, y, h, color = it[1:]
                 xa, xb = sorted((self.x[a], self.x[b]))
                 x0 = xa - 60
                 w = xb - xa + 120
-                w = max(w, max(_w(s, 12) for s in lines) + 24)
+                w = max(w, max(_w(s, self.fs) for s in lines) + 16)
                 o.append(f'<path d="M{x0},{y} h{w-10} l10,10 v{h-10} h{-w} Z" fill="{color}" stroke="#b8a64b"/>')
                 for i, s in enumerate(lines):
-                    text(x0 + 10, y + 17 + i * 16, s, 12, "start", color="#333")
+                    text(x0 + 10, y + self.fs + 5 + i * (self.fs + 4), s, self.fs, "start", color="#333")
         o.append("</svg>")
         with open(path, "w", encoding="utf-8") as fh:
             fh.write("\n".join(o))
