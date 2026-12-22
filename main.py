@@ -927,8 +927,11 @@ async def github_webhook(app_name: str, request: Request, background_tasks: Back
         return {"status": "ignored", "message": "Auto CI/CD đang tắt."}
 
     if "commits" in payload or "ref" in payload:
-        branch = payload.get("ref", "refs/heads/main").split("/")[-1]
-        
+        ref = payload.get("ref") or "refs/heads/main"
+        if not ref.startswith("refs/heads/"):
+            return {"status": "ignored", "message": "Chỉ build lại khi push lên nhánh, bỏ qua tag."}
+        branch = ref[len("refs/heads/"):]
+
         # Trích xuất URL của kho lưu trữ vừa push để CI/CD nhận diện đúng component cần build
         repo_info = payload.get("repository", {})
         triggered_repo_url = repo_info.get("clone_url") or repo_info.get("html_url") or ""

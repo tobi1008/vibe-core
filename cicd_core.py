@@ -401,8 +401,7 @@ def _run_redeploy(
             should_rebuild_be = (
                 norm_comp in ["be", "backend", "server", "api"]
                 or (not triggered_clean)
-                or (be_origin and be_origin in triggered_clean)
-                or (triggered_clean in be_origin)
+                or be_origin == triggered_clean
             )
 
             if should_rebuild_be:
@@ -415,8 +414,7 @@ def _run_redeploy(
             should_rebuild_fe = (
                 norm_comp in ["fe", "frontend", "client", "web"]
                 or (not triggered_clean)
-                or (fe_origin and fe_origin in triggered_clean)
-                or (triggered_clean in fe_origin)
+                or fe_origin == triggered_clean
             )
 
             if should_rebuild_fe:

@@ -427,7 +427,7 @@ Tạo file `.env` trong thư mục gốc (đã nằm trong `.gitignore`).
 | Biến | Bắt buộc | Mô tả |
 |---|---|---|
 | `VIBE_API_KEY` | Có | Khóa API trong header `X-API-Key` (`openssl rand -hex 32`). |
-| `GITHUB_WEBHOOK_SECRET` | Khuyến nghị | Secret xác minh webhook GitHub, trùng với frontend. |
+| `GITHUB_WEBHOOK_SECRET` | Bắt buộc nếu dùng CI/CD | Secret xác minh webhook GitHub, trùng với frontend; thiếu thì mọi webhook bị từ chối. |
 | `AI_KEYS_SECRET` | Khuyến nghị | Khóa mã hóa API key AI của người dùng; bỏ trống thì dẫn xuất từ `VIBE_API_KEY`. |
 | `MAX_UPLOAD_MB` | Không | Dung lượng tối đa một request upload. Mặc định `500`. |
 | `DOCKER_PASSWORD` | Không | Token Docker Hub quyền Read/Write/Delete để xóa image; bỏ trống thì dùng `docker login` sẵn có. |

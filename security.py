@@ -150,10 +150,11 @@ def validate_repo_url(repo_url: Optional[str]) -> str:
 def verify_github_signature(body: bytes, signature_header: Optional[str]) -> bool:
     """
     Xác minh header X-Hub-Signature-256 của GitHub.
-    Nếu chưa cấu hình GITHUB_WEBHOOK_SECRET thì bỏ qua (tương thích các webhook cũ).
+    Chưa cấu hình GITHUB_WEBHOOK_SECRET thì từ chối mọi webhook, không chạy khi chưa xác minh được nguồn gửi.
     """
     if not GITHUB_WEBHOOK_SECRET:
-        return True
+        print("⚠️ [WEBHOOK] Chưa cấu hình GITHUB_WEBHOOK_SECRET, từ chối webhook.", flush=True)
+        return False
     if not signature_header or not signature_header.startswith("sha256="):
         return False
     expected = "sha256=" + hmac.new(GITHUB_WEBHOOK_SECRET.encode(), body, hashlib.sha256).hexdigest()

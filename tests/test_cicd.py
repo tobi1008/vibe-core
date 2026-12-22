@@ -69,7 +69,6 @@ def test_fullstack_rebuilds_only_pushed_component(paths, rebuilt):
     assert rebuilt == ["frontend"]
 
 
-@pytest.mark.xfail(strict=True, reason="BUG: so khớp repo bằng substring => push 'shop-web' rebuild nhầm cả backend 'shop'")
 def test_fullstack_repo_name_prefix_does_not_match(paths, rebuilt):
     git_repo(paths.ws / "shop-be", "https://github.com/me/shop.git")
     git_repo(paths.ws / "shop-fe", "https://github.com/me/shop-web.git")

@@ -54,10 +54,11 @@ def test_github_signature_valid_and_invalid(monkeypatch):
     assert not security.verify_github_signature(body, "sha1=abc")
 
 
-def test_github_signature_skipped_without_secret(monkeypatch):
-    # Hành vi hiện tại: không cấu hình secret => chấp nhận mọi request
+def test_github_signature_rejected_without_secret(monkeypatch):
+    # Chưa cấu hình secret thì không xác minh được nguồn gửi => từ chối mọi webhook
     monkeypatch.setattr(security, "GITHUB_WEBHOOK_SECRET", "")
-    assert security.verify_github_signature(b"{}", None)
+    assert not security.verify_github_signature(b"{}", None)
+    assert not security.verify_github_signature(b"{}", _sign("", b"{}"))
 
 
 def test_redact_secrets():

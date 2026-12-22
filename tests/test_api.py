@@ -318,7 +318,15 @@ def test_manual_redeploy_defaults(client, rec):
 
 # ---------- Webhook ----------
 
-def _push(client, body: dict, secret: str = ""):
+HOOK_SECRET = "hook"
+
+
+@pytest.fixture
+def hook_secret(monkeypatch):
+    monkeypatch.setattr(security, "GITHUB_WEBHOOK_SECRET", HOOK_SECRET)
+
+
+def _push(client, body: dict, secret: str = HOOK_SECRET):
     raw = json.dumps(body).encode()
     headers = {"Content-Type": "application/json", "X-API-Key": ""}
     if secret:
@@ -331,7 +339,7 @@ PUSH = {"ref": "refs/heads/main", "repository": {"clone_url": "https://github.co
 
 def test_webhook_requires_valid_signature(client, rec, monkeypatch):
     monkeypatch.setattr(security, "GITHUB_WEBHOOK_SECRET", "hook")
-    assert _push(client, PUSH).status_code == 401
+    assert _push(client, PUSH, secret="").status_code == 401
     assert _push(client, PUSH, secret="wrong").status_code == 401
     assert rec["redeploy_app"].calls == []
 
@@ -341,26 +349,31 @@ def test_webhook_requires_valid_signature(client, rec, monkeypatch):
     assert args == ("shop", "main", "https://github.com/u/shop.git")
 
 
-def test_webhook_ignored_when_auto_cicd_off(client, rec):
+def test_webhook_rejected_when_secret_not_configured(client, rec):
+    assert _push(client, PUSH).status_code == 401
+    assert rec["redeploy_app"].calls == []
+
+
+def test_webhook_ignored_when_auto_cicd_off(client, rec, hook_secret):
     main.save_app_config("shop", {"auto_cicd": False})
     assert _push(client, PUSH).json()["status"] == "ignored"
     assert rec["redeploy_app"].calls == []
 
 
-def test_webhook_rejects_bad_json(client, rec):
-    res = client.post("/api/webhooks/github/shop", content=b"not json", headers={"X-API-Key": ""})
+def test_webhook_rejects_bad_json(client, rec, hook_secret):
+    sig = "sha256=" + hmac.new(HOOK_SECRET.encode(), b"not json", hashlib.sha256).hexdigest()
+    res = client.post("/api/webhooks/github/shop", content=b"not json",
+                      headers={"X-API-Key": "", "X-Hub-Signature-256": sig})
     assert res.status_code == 400
 
 
-@pytest.mark.xfail(strict=True, reason="BUG: nhánh có dấu '/' (feature/login) bị cắt còn 'login'")
-def test_webhook_branch_with_slash(client, rec):
+def test_webhook_branch_with_slash(client, rec, hook_secret):
     _push(client, {**PUSH, "ref": "refs/heads/feature/login"})
     args, _ = rec["redeploy_app"].calls[0]
     assert args[1] == "feature/login"
 
 
-@pytest.mark.xfail(strict=True, reason="BUG: push tag (refs/tags/v1.0) vẫn kích hoạt redeploy với branch 'v1.0'")
-def test_webhook_ignores_tag_push(client, rec):
+def test_webhook_ignores_tag_push(client, rec, hook_secret):
     _push(client, {**PUSH, "ref": "refs/tags/v1.0"})
     assert rec["redeploy_app"].calls == []
 
